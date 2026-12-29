@@ -17,6 +17,8 @@ test('2027 regulated tariff, day and night, waiting and surcharge',()=>{
  assert.ok(Math.abs(calc(10,'night')-37.9)<1e-8);
  assert.ok(Math.abs(calc(20,'day',true,60)-121.2)<1e-8);
  assert.throws(()=>calc(-1),RangeError);
+ assert.ok(Math.abs(calc(168)-479.6)<1e-8);
+ assert.ok(Math.abs(calc(500)-1409.2)<1e-8);
 });
 test('all local HTML asset paths exist; no external embeds or scripts',async()=>{
  for(const page of ['index.html','imprint.html','privacy.html','find-us.html']){
@@ -30,13 +32,29 @@ test('all local HTML asset paths exist; no external embeds or scripts',async()=>
 });
 test('local frontend is non-live, all languages work and no network request is made',async()=>{
  const nodes=new Map();
- function node(id){if(!nodes.has(id))nodes.set(id,{value:({distance:'10',waiting:'0'}[id]||''),checked:false,hidden:false,textContent:'',classList:{toggle(){}},addEventListener(){},setAttribute(){},querySelector(){return node('button')},querySelectorAll(){return []}});return nodes.get(id)}
+ function node(id){if(!nodes.has(id))nodes.set(id,{value:({distance:'10',distanceKm:'10',waiting:'0'}[id]||''),checked:false,hidden:false,textContent:'',classList:{toggle(){}},addEventListener(){},setAttribute(){},querySelector(){return node('button')},querySelectorAll(){return []}});return nodes.get(id)}
  let requestCount=0;
  const ctx=vm.createContext({console,URL,URLSearchParams,Intl,Date,Number,Object,Set,Math,Promise,setTimeout,CustomEvent:class{},location:{hostname:'localhost',protocol:'http:',href:'http://localhost:5173/?lang=en',search:'?lang=en'},history:{replaceState(){}},document:{getElementById:node,createElement:()=>node('preview'),body:{prepend(){}},documentElement:{},querySelectorAll(){return []},addEventListener(){},dispatchEvent(){}},window:{CT_CONFIG:{live:true}},fetch(){requestCount++;throw Error('Network forbidden')}});
  vm.runInContext(await readFile(new URL('../js/tariff.js',import.meta.url),'utf8'),ctx);
  vm.runInContext(await readFile(new URL('../js/redesign.js',import.meta.url),'utf8'),ctx);
  assert.equal(ctx.window.CTS.live,false);
  assert.equal(ctx.window.CTS.lang,'en');
+ assert.equal(node('estimatedFare').textContent,'€37.20');
+ node('distanceKm').value='168';vm.runInContext('syncFareDistance()',ctx);
+ assert.equal(node('estimatedFare').textContent,'€479.60');
+ assert.equal(node('distance').max,'300');
+ node('distanceKm').value='500';vm.runInContext('syncFareDistance()',ctx);
+ assert.equal(node('estimatedFare').textContent,'€1,409.20');
+ assert.equal(node('distance').max,'500');
+ assert.equal(node('distance').value,'500');
+ node('distanceKm').value='-1';vm.runInContext('syncFareDistance()',ctx);
+ assert.equal(node('estimatedFare').textContent,'—');
+ assert.equal(node('distanceError').hidden,false);
+ node('distanceKm').value='';vm.runInContext('syncFareDistance()',ctx);
+ assert.equal(node('estimatedFare').textContent,'—');
+ node('distanceKm').value='10';vm.runInContext('syncFareDistance()',ctx);
+ assert.equal(node('estimatedFare').textContent,'€37.20');
+
  const future=new Date(Date.now()+86400000*2);const valid={name:'Test',phone:'+49 1234567',pickup:'A',dropoff:'B',datetime:ctx.window.CTS.berlinNow(future),passengers:'2',vehicle:'',notes:''};
  assert.equal(ctx.window.CTS.validated(valid),true);
  assert.equal(ctx.window.CTS.normalizeDate('2027-02-30T12:00'),'');
@@ -66,6 +84,7 @@ test('local HTTP server serves website and blocks source secrets',async()=>{
   assert.equal(res?.status,200);
   assert.match(await res.text(),/Nova/);
   assert.equal((await fetch('http://127.0.0.1:'+port+'/js/tariff.js')).status,200);
+  const paypal=await fetch('http://127.0.0.1:'+port+'/images/payments/paypal.svg');assert.equal(paypal.status,200);assert.equal(paypal.headers.get('content-type'),'image/svg+xml');
   assert.equal((await fetch('http://127.0.0.1:'+port+'/.git/config')).status,404);
   assert.equal((await fetch('http://127.0.0.1:'+port+'/.env.example')).status,404);
   assert.equal((await fetch('http://127.0.0.1:'+port+'/api/chat')).status,404);
@@ -222,4 +241,15 @@ test('Places API is opt-in, rejects cross-origin requests and only sends address
   };
   const result=await places(make());assert.equal(result.status,200);assert.deepEqual(await result.json(),{suggestions:['Trierer Straße, Saarbrücken']});
  }finally{globalThis.fetch=oldFetch;if(oldEnabled===undefined)delete process.env.CTS_PLACES_ENABLED;else process.env.CTS_PLACES_ENABLED=oldEnabled;if(oldKey===undefined)delete process.env.GOOGLE_PLACES_API_KEY;else process.env.GOOGLE_PLACES_API_KEY=oldKey}
+});
+
+test('payment section preserves original payment options, vouchers and honest trust information',async()=>{
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const block=html.slice(html.indexOf('id="payment"'),html.indexOf('id="faq"'));
+ for(const key of ['paymentCash','paymentCard','paymentContactless','paymentPaypalDesc','paymentDB','paymentNoCard','paymentReceipt'])assert.match(block,new RegExp('data-i="'+key+'"'));
+ assert.doesNotMatch(block,/<form|<input|<iframe|<script/);
+ assert.match(block,/href="tel:\+4915560777077"/);
+ const translations=await readFile(new URL('../js/redesign.js',import.meta.url),'utf8');
+ assert.equal((translations.match(/paymentKicker:/g)||[]).length,3);
+ assert.match(html,/href="#payment"/);
 });

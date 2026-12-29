@@ -5,7 +5,7 @@ import {resolve,extname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url)), port=Number(process.env.PORT||5173);
 const allowed=new Set(['index.html','imprint.html','privacy.html','find-us.html','css','js','images']);
-const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.avif':'image/avif','.jpg':'image/jpeg','.webp':'image/webp'};
+const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.avif':'image/avif','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml'};
 createServer(async(req,res)=>{
  try{const u=new URL(req.url,'http://localhost');const path=decodeURIComponent(u.pathname);
  if(path==='/api/places'){

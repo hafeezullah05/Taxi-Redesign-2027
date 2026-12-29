@@ -361,12 +361,18 @@ Object.assign(dict.de,{airportRevealFare:'Fahrpreis ca.'});Object.assign(dict.en
 Object.assign(dict.de,{transferPass:'DEIN TRANSFER-PASS',passFrom:'VON',passTo:'NACH',passNote:'Transferanfrage, kein Flugticket.'});
 Object.assign(dict.en,{transferPass:'YOUR TRANSFER PASS',passFrom:'FROM',passTo:'TO',passNote:'Transfer request, not an airline ticket.'});
 Object.assign(dict.fr,{transferPass:'VOTRE PASS TRANSFERT',passFrom:'DÉPART',passTo:'ARRIVÉE',passNote:'Demande de transfert, pas un billet d’avion.'});
+Object.assign(dict.de,{paymentKicker:'ZAHLUNGSARTEN',paymentTitle:'Bezahlen. Ganz entspannt.',paymentIntro:'Bar, mit Karte, kontaktlos oder per PayPal. Wähle die Zahlungsart, die zu dir passt.',paymentNoCard:'Keine Kartendaten online nötig',paymentNoCardDesc:'Für deine Fahrtanfrage werden keine Zahlungsdaten abgefragt.',paymentReceipt:'Beleg auf Wunsch',paymentReceiptDesc:'Praktisch für Geschäftsreisen und deine Unterlagen.',paymentCash:'Bargeld',paymentCashDesc:'Euro-Bargeld',paymentCard:'Kartenzahlung',paymentCardDesc:'Mit Karte bezahlen',paymentContactless:'Kontaktlos',paymentContactlessDesc:'Einfaches Tap-to-pay',paymentPaypalDesc:'Bei der Anfrage angeben',paymentDB:'Deutsche Bahn Gutscheine',paymentDBDesc:'Wir akzeptieren DB-Gutscheine für berechtigte Bahn-zu-Taxi-Fahrten. Bitte bei der Anfrage angeben.',paymentQuestion:'Fragen zu deiner Zahlungsart?',paymentAsk:'Ruf uns an ↗',paymentLink:'Zahlungsarten ansehen ↗',faqPayA:'Bar, Karte, kontaktlos und PayPal sind möglich. DB-Gutscheine bitte bei der Anfrage angeben.'});
+Object.assign(dict.en,{paymentKicker:'PAYMENT METHODS',paymentTitle:'Your ride. Your way to pay.',paymentIntro:'Cash, card, contactless or PayPal. Choose the payment method that works for you.',paymentNoCard:'No card details needed online',paymentNoCardDesc:'We do not ask for payment details when you request a taxi.',paymentReceipt:'Receipts on request',paymentReceiptDesc:'Convenient for business trips and your own records.',paymentCash:'Cash',paymentCashDesc:'Euro cash',paymentCard:'Card',paymentCardDesc:'Pay by card',paymentContactless:'Contactless',paymentContactlessDesc:'Easy tap-to-pay',paymentPaypalDesc:'Mention when booking',paymentDB:'Deutsche Bahn vouchers',paymentDBDesc:'We accept DB vouchers for eligible train-to-taxi journeys. Please mention your voucher when booking.',paymentQuestion:'Questions about payment?',paymentAsk:'Call us ↗',paymentLink:'View payment methods ↗',faqPayA:'We accept cash, card, contactless and PayPal. Please mention DB vouchers when requesting your ride.'});
+Object.assign(dict.fr,{paymentKicker:'MOYENS DE PAIEMENT',paymentTitle:'Votre trajet. Votre façon de payer.',paymentIntro:'Espèces, carte, sans contact ou PayPal. Choisissez le moyen de paiement qui vous convient.',paymentNoCard:'Aucune donnée de carte en ligne',paymentNoCardDesc:'Aucune donnée de paiement n’est demandée lors de votre demande de taxi.',paymentReceipt:'Reçu sur demande',paymentReceiptDesc:'Pratique pour vos déplacements professionnels et vos justificatifs.',paymentCash:'Espèces',paymentCashDesc:'Espèces en euros',paymentCard:'Carte bancaire',paymentCardDesc:'Paiement par carte',paymentContactless:'Sans contact',paymentContactlessDesc:'Paiement rapide sans contact',paymentPaypalDesc:'À signaler lors de la demande',paymentDB:'Bons Deutsche Bahn',paymentDBDesc:'Nous acceptons les bons DB pour les trajets train-taxi éligibles. Veuillez le signaler lors de votre demande.',paymentQuestion:'Une question sur le paiement ?',paymentAsk:'Appelez-nous ↗',paymentLink:'Voir les moyens de paiement ↗',faqPayA:'Espèces, carte, sans contact et PayPal sont acceptés. Veuillez signaler les bons DB lors de votre demande.'});
 Object.assign(dict.de,{quickContact:'Kontakt',quickEmail:'E-Mail',backTop:'Nach oben'});
 Object.assign(dict.en,{quickContact:'Contact',quickEmail:'Email',backTop:'Back to top'});
 Object.assign(dict.fr,{quickContact:'Contact',quickEmail:'E-mail',backTop:'Retour en haut'});
 Object.assign(dict.de,{placesConsent:'Google Maps Adressvorschläge nutzen (optional)',placesNotice:'Wenn aktiviert, wird deine Adresseingabe an Google übermittelt. Manuelle Eingabe bleibt möglich.',placesUnavailable:'Google-Vorschläge sind derzeit nicht verfügbar. Manuelle Eingabe möglich.',placesLocal:'Lokale Ziele',placesResults:'Adressvorschläge',preview:'Lokale Vorschau – Buchungsanfragen werden nicht versendet.'});
 Object.assign(dict.en,{placesConsent:'Use Google Maps address suggestions (optional)',placesNotice:'When enabled, typed address text is sent to Google. Manual entry remains available.',placesUnavailable:'Google suggestions are unavailable. You can still enter addresses manually.',placesLocal:'Local destinations',placesResults:'Address suggestions',preview:'Local preview – booking requests are not sent.'});
 Object.assign(dict.fr,{placesConsent:'Utiliser les suggestions Google Maps (facultatif)',placesNotice:'Si activé, le texte saisi est envoyé à Google. La saisie manuelle reste possible.',placesUnavailable:'Suggestions Google indisponibles. La saisie manuelle reste possible.',placesLocal:'Destinations locales',placesResults:'Suggestions d’adresse',preview:'Aperçu local – aucune demande de réservation envoyée.'});
+Object.assign(dict.de,{fareDistanceSlider:'Entfernung in Kilometern',distanceHelp:'Regler nutzen oder jede gewünschte Entfernung in km eingeben.',distanceError:'Bitte eine gültige, nicht negative Entfernung eingeben.',fareLongTrip:'Für Fahrten außerhalb des Pflichtfahrgebiets dient der Betrag nur zur Planung. Bitte den tatsächlichen Preis vorab anfragen.'});
+Object.assign(dict.en,{fareDistanceSlider:'Distance in kilometres',distanceHelp:'Use the slider or enter any distance in km.',distanceError:'Enter a valid, non-negative distance.',fareLongTrip:'For trips outside the compulsory tariff area, this amount is a planning estimate only. Request the actual fare in advance.'});
+Object.assign(dict.fr,{fareDistanceSlider:'Distance en kilomètres',distanceHelp:'Utilisez le curseur ou saisissez la distance souhaitée en km.',distanceError:'Saisissez une distance valide et positive ou nulle.',fareLongTrip:'Hors de la zone tarifaire obligatoire, ce montant est uniquement indicatif. Demandez le prix réel à l’avance.'});
 const $ = id => document.getElementById(id);
 const htmlKeys = new Set(['heroTitle','servicesTitle','bookingTitle','fleetTitle','fareTitle','contactTitle','journeyTitle','airportTitle']);
 let current = 'de', period = 'day';
@@ -387,12 +393,32 @@ function setLang(lang){
  document.title={de:'City Taxi Saarbrücken — Deine Fahrt. Ganz entspannt.',en:'City Taxi Saarbrücken — Your ride, made easy',fr:'City Taxi Saarbrücken — Votre trajet sans souci'}[current];
  fare();document.dispatchEvent(new CustomEvent('city-language',{detail:current}));
 }
-function fare(){const km=Number($('distance').value);$('distanceValue').textContent=km.toLocaleString(current)+' km';$('estimatedFare').textContent=new Intl.NumberFormat(current==='en'?'en-IE':current,{style:'currency',currency:'EUR'}).format(CityTariff.estimate(km,period,$('largeVehicle').checked,Math.min(180,Math.max(0,Number($('waiting').value)||0))));}
+function fare(){
+ const field=$('distanceKm'),raw=field.value.trim(),km=Number(raw);
+ const valid=raw!==''&&Number.isFinite(km)&&km>=0;
+ const price=valid?CityTariff.estimate(km,period,$('largeVehicle').checked,Math.min(180,Math.max(0,Number($('waiting').value)||0))):NaN;
+ const usable=valid&&Number.isFinite(price);
+ field.setAttribute('aria-invalid',String(!usable));
+ $('distanceError').hidden=usable;
+ $('distanceError').textContent=usable?'':t('distanceError');
+ $('distanceMax').textContent=Number($('distance').max||300).toLocaleString(current)+' km';
+ $('estimatedFare').textContent=usable?new Intl.NumberFormat(current==='en'?'en-IE':current,{style:'currency',currency:'EUR'}).format(price):'—';
+}
+function syncFareDistance(){
+ const field=$('distanceKm'),slider=$('distance'),km=Number(field.value);
+ if(field.value.trim()!==''&&Number.isFinite(km)&&km>=0&&Number.isFinite(km*3.4)){
+  slider.max=String(Math.max(300,Math.ceil(km/100)*100));
+  slider.value=String(km);
+ }
+ fare();
+}
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
 $('menuToggle').addEventListener('click',()=>{let open=$('mobileNav').hidden;$('mobileNav').hidden=!open;$('menuToggle').setAttribute('aria-expanded',String(open))});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mobileNav').hidden){$('mobileNav').hidden=true;$('menuToggle').setAttribute('aria-expanded','false');$('menuToggle').focus()}});
 $('mobileNav').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{$('mobileNav').hidden=true;$('menuToggle').setAttribute('aria-expanded','false')}));
-['distance','largeVehicle','waiting'].forEach(id=>$(id).addEventListener('input',fare));
+$('distance').addEventListener('input',()=>{$('distanceKm').value=$('distance').value;fare()});
+$('distanceKm').addEventListener('input',syncFareDistance);
+['largeVehicle','waiting'].forEach(id=>$(id).addEventListener('input',fare));
 ['day','night'].forEach(p=>$(p).addEventListener('click',()=>{period=p;['day','night'].forEach(x=>{$(x).classList.toggle('selected',x===p);$(x).setAttribute('aria-pressed',String(x===p))});fare()}));
 $('day').setAttribute('aria-pressed','true');$('night').setAttribute('aria-pressed','false');
 $('year').textContent='2027';

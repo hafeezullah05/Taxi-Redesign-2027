@@ -141,3 +141,6 @@ npm run dev
 Google receives address queries only when the customer enables suggestions. The preview does not submit bookings. Google integration is a paid external service; manual entry remains available.
 
 Fleet background: [Alte Brücke Saarbrücken](https://commons.wikimedia.org/wiki/File:20201019_Alte_Br%C3%BCcke_Saarbr%C3%BCcken.jpg), Flocci Nivis, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped by browser with color overlay.
+
+### Fare calculator and payment information
+The distance slider starts at 300 km and expands as customers type longer distances in the numeric field; no 100 km cap is imposed. The calculator remains a planning estimate, not a quotation. The payment section restores the methods advertised in the original City Taxi website (cash, card, contactless, PayPal and DB vouchers), and uses the original repository's PayPal and DB images. Payment information is informational only: the booking form does not collect card details or process payments. Confirm actual methods, voucher conditions and receipt arrangements before production launch.
