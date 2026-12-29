@@ -23,8 +23,9 @@
    close();const query=input.value.trim();if(query.length<2)return;
    const near=local.filter(x=>normalize(query).split(/\s+/).every(word=>normalize(x).includes(word)));
    render(near,false);
-   if(!enabled||!consent.checked||query.length<3||query.length>160)return;
+   if(!window.CTS.googleAllowed?.()||!enabled||!consent.checked||query.length<3||query.length>160)return;
    timer=setTimeout(async()=>{
+    if(!window.CTS.googleAllowed?.()||!enabled||!consent.checked)return;
     controller=new AbortController();const signal=controller.signal;
     try{const r=await fetch('/api/places',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input:query,lang:window.CTS.lang}),signal});if(!r.ok)throw Error();const data=await r.json();if(!signal.aborted&&input.value.trim()===query&&document.activeElement===input&&enabled&&consent.checked&&data.suggestions?.length)render(data.suggestions,true);}
     catch{if(!signal.aborted)status.textContent=t('placesUnavailable');}
@@ -35,11 +36,11 @@
   return {close};
  });
  byId('bookingForm').addEventListener('reset',()=>{
-  revision++;enabled=false;fields.forEach(f=>f.close());status.textContent='';
+  fields.forEach(f=>f.close());
  });
- consent.addEventListener('change',async()=>{
+ document.addEventListener('city-consent',async()=>{
   const request=++revision;enabled=false;fields.forEach(f=>f.close());status.textContent='';
-  if(!consent.checked)return;
+  if(!window.CTS.googleAllowed?.()||!consent.checked)return;
   try{if(location.protocol==='file:')throw Error();const r=await fetch('/api/places',{cache:'no-store'});const d=await r.json();if(request!==revision||!consent.checked)return;enabled=r.ok&&d.enabled===true;if(!enabled)status.textContent=t('placesUnavailable');}
   catch{if(request===revision&&consent.checked)status.textContent=t('placesUnavailable');}
  });

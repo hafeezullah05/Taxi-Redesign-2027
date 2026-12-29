@@ -150,3 +150,8 @@ The distance slider starts at 300 km and expands as customers type longer distan
 
 ### Interactive journey explorer
 Select city, airport, business, medical or school transport to reveal service-specific choices. City and airport routes can prefill the booking form; receipt, return-trip and recurring-ride requests can be carried into booking notes without requesting health or children's personal information in the explorer. An existing address is only replaced after explicit confirmation. No submission takes place until the customer completes the booking form. Imagery for business, medical and school transport is reused from the original City Taxi repository and is illustrative; local airport and landmark credits are preserved.
+
+## Cookie and privacy choices
+The first-visit banner is in the page flow. Essential only and Allow Google Maps have the same emphasis. The form checkbox and footer settings control the same optional service. Local address suggestions and manual requests work without it. Google queries remain gated by the server configuration and consent. Nova uses a separate prompt.
+
+A versioned localStorage preference (citytaxi.privacy) holds only a boolean, a version and an expiry up to 180 days away. No trip data or unique visitor ID is stored. Changing the choice closes suggestions and cancels outstanding queries. Bump the preference version if its purpose changes. Review all production integrations, the notice and retention period before release.

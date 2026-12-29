@@ -43,7 +43,25 @@
  </div>
  <nav id="mobileNav" class="mobile-nav" data-i-label="mainNavLabel" aria-label="Hauptnavigation" hidden><a href="#journey" data-i="navCity">Stadtfahrten</a><a href="#services" data-i="navServices">Leistungen</a><a href="#airports" data-i="navAirport">Flughäfen</a><a href="#fares" data-i="navFares">Tarife</a><a href="#booking" data-i="navBook">Fahrt buchen</a><a href="#contact" data-i="navContact">Kontakt</a></nav>
 </header>
-<main id="main">
+<aside id="cookieBanner" class="cookie-banner" aria-labelledby="cookieTitle" hidden>
+ <div id="cookieContent" class="cookie-content">
+  <div class="cookie-intro">
+   <h2 id="cookieTitle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5z"/><path d="m8.5 11.5 2.3 2.3 4.7-5"/></svg><span data-i="cookieTitle">Cookies &amp; Datenschutz</span></h2>
+   <p data-i="cookieText">Wir nutzen keine Tracking-Cookies. Für optionale Adressvorschläge senden wir deine Eingaben und die Sprache an Google Maps. Du kannst Adressen auch selbst eingeben.</p>
+   <small><span data-i="cookieNote">Deine Wahl gilt in diesem Browser bis zu 180 Tage. Du kannst sie unten ändern.</span> <a href="privacy.html" data-i="privacy">Datenschutz</a></small>
+   <strong id="cookieCurrent" hidden></strong>
+  </div>
+  <div class="cookie-actions">
+   <button id="cookieReject" type="button" data-i="cookieReject">Nur notwendige</button>
+   <button id="cookieAllow" type="button" data-i="cookieAllow">Google Maps erlauben</button>
+  </div>
+ </div>
+</aside>
+<p class="sr-only" role="status" id="cookieFeedback"></p>
+<dialog id="cookieDialog" aria-labelledby="cookieTitle">
+ <button type="button" id="cookieClose" data-i-label="cookieClose" aria-label="Schließen">×</button>
+</dialog>
+<main id="main" tabindex="-1">
 <section class="hero shell" id="home">
  <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span><span data-i="heroKicker">DEIN TAXI IN SAARBRÜCKEN</span></div><h1 data-i="heroTitle">Taxi Saarbrücken.<br><em>Rund um die Uhr.</em></h1><p class="hero-intro" data-i="heroDesc">Vom Stadtzentrum zum Flughafen. Vom Termin nach Hause. Wir bringen dich entspannt ans Ziel – zu jeder Uhrzeit.</p><div class="hero-actions"><a class="button button-dark" href="#booking"><span data-i="heroBook">Fahrt anfragen</span><span aria-hidden="true" class="arrow">↗</span></a><a class="button button-text" href="tel:+4915560777077"><span data-i="heroCall">Direkt anrufen</span><span aria-hidden="true">↗</span></a></div><div class="hero-bottom"><a class="hero-airport" href="#airports"><span data-i="heroAirport">Flughafentransfers & Preise ansehen</span> <span aria-hidden="true">↗</span></a></div></div>
  <div class="hero-art" id="fleetStage" role="group" data-i-label="fleetStage" aria-label="Unsere Flotte">
@@ -187,7 +205,7 @@
   <form id="bookingForm" method="post" aria-labelledby="bookHeading"><noscript><p>Bitte aktiviere JavaScript oder ruf uns an: +49 155 607 770 77.</p></noscript>
    <div class="form-grid">
     <h3 class="form-section-title span-2" data-i="tripDetails">Deine Strecke</h3>
-    <div class="span-2 places-consent"><label><input id="placesConsent" type="checkbox"> <span data-i="placesConsent">Google Maps Adressvorschläge nutzen (optional)</span></label><p data-i="placesNotice">Wenn aktiviert, wird deine Adresseingabe an Google übermittelt. Manuelle Eingabe bleibt möglich.</p><p id="placesAvailability" role="status"></p></div>
+    <div class="span-2 places-consent"><label><input id="placesConsent" type="checkbox" autocomplete="off" aria-describedby="placesInfo"> <span data-i="placesConsent">Google Maps Adressvorschläge nutzen (optional)</span></label><p id="placesInfo" data-i="placesNotice">Bei Aktivierung gehen Eingabe und Sprache an Google. Deine Wahl wird bis zu 180 Tage gespeichert. Du kannst sie hier jederzeit ändern.</p><p id="placesAvailability" role="status"></p></div>
     <div class="field span-2"><label id="pickupLabel" for="pickup" data-i="fieldPickup">Abholadresse</label><div class="address-field"><input role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pickupSuggestions" autocomplete="off" id="pickup" aria-describedby="vehicleSummary" name="pickup" maxlength="240" required placeholder="Straße, Hausnummer, Ort"><div class="places-popup" id="pickupPopup" hidden><ul role="listbox" aria-labelledby="pickupLabel" id="pickupSuggestions"></ul><p class="places-attribution" id="pickupAttribution"></p></div></div><p class="sr-only" id="pickupSuggestStatus" role="status"></p></div>
     <div class="field span-2"><label id="dropoffLabel" for="dropoff" data-i="fieldDropoff">Zieladresse</label><div class="address-field"><input role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dropoffSuggestions" autocomplete="off" id="dropoff" name="dropoff" maxlength="240" required placeholder="Wohin geht's?"><div class="places-popup" id="dropoffPopup" hidden><ul role="listbox" aria-labelledby="dropoffLabel" id="dropoffSuggestions"></ul><p class="places-attribution" id="dropoffAttribution"></p></div></div><p class="sr-only" id="dropoffSuggestStatus" role="status"></p></div>
     <div class="field span-2 popular-destinations"><span data-i="popularPlaces">Beliebte Orte · ins Ziel übernehmen</span><div class="place-chips"><button type="button" data-place="Saarbrücken Hauptbahnhof">Hbf</button><button type="button" data-place="Europa-Galerie, Trierer Straße 1, Saarbrücken">Europa-Galerie</button><button type="button" data-place="Apartment Club, Bahnhofstraße 37, Saarbrücken">Apartment Club</button><button type="button" data-place="Saarbrücken-Burbach">Burbach</button><button type="button" data-place="Universität des Saarlandes, Saarbrücken">Universität</button></div><p class="sr-only" id="placeStatus" aria-live="polite"></p></div>
@@ -305,7 +323,7 @@
    <address>City Taxi Saarbrücken<br>Jakob Str. 2 · 66115 Saarbrücken</address>
   </div>
  </div>
- <div class="shell footer-bottom"><span>© <span id="year"></span> City Taxi Saarbrücken</span><div><a href="imprint.html" data-i="imprint">Impressum</a><a href="privacy.html" data-i="privacy">Datenschutz</a><a href="sources.html" data-i="sources">Bildnachweise &amp; Quellen</a><a href="find-us.html" data-i="location">Standort</a></div></div>
+ <div class="shell footer-bottom"><span>© <span id="year"></span> City Taxi Saarbrücken</span><div><a href="imprint.html" data-i="imprint">Impressum</a><a href="privacy.html" data-i="privacy">Datenschutz</a><button id="cookieSettings" type="button" aria-haspopup="dialog" aria-controls="cookieDialog" data-i="cookieSettings" hidden>Cookie-Einstellungen</button><a href="sources.html" data-i="sources">Bildnachweise &amp; Quellen</a><a href="find-us.html" data-i="location">Standort</a></div></div>
 </footer>
 <dialog id="addressDecision" aria-labelledby="changeHeading">
  <h2 id="changeHeading" data-i="changeAddress">Diese Adresse ersetzen?</h2>
@@ -313,5 +331,5 @@
  <form method="dialog"><button value="keep" class="keep" data-i="keepAddress" autofocus>Behalten</button><button value="replace" data-i="replaceAddress">Ersetzen</button></form>
 </dialog>
 <aside role="dialog" id="novaPanel" class="nova-panel" aria-labelledby="novaTitle" hidden><div class="nova-head"><span class="nova-orb" aria-hidden="true">✦</span><div><h2 id="novaTitle">Nova</h2><span data-i="novaSub">KI-Fahrtassistent</span></div><button id="novaClose" type="button" aria-label="Chat schließen">×</button></div><div id="novaConsent" class="nova-consent"><h3 data-i="novaWelcome">Wohin geht's?</h3><p data-i="novaPrivacy">Nova ist ein KI-Assistent. Bei Nutzung des KI-Chats werden deine Nachrichten an Anthropic übermittelt. Bitte keine sensiblen Daten eingeben.</p><a href="privacy.html" data-i="privacy">Datenschutz</a><button type="button" id="novaStart" data-i="novaStart">Chat starten</button><a href="#booking" id="novaFormLink" data-i="manualInstead">Lieber das Formular nutzen</a></div><div id="novaBody" hidden><div class="nova-messages" id="novaMessages" role="log" aria-live="polite" data-i-label="chatHistory" aria-label="Chatverlauf"></div><div id="novaReview" class="nova-review" hidden></div><form id="novaForm" method="post"><label for="novaInput" class="sr-only" data-i="novaMessage">Nachricht</label><input id="novaInput" maxlength="600" autocomplete="off" required placeholder="Nachricht …"><button type="submit" aria-label="Senden">↑</button></form><div class="nova-foot"><button type="button" id="novaReset" data-i="novaReset">Chat löschen</button><span data-i="novaNoConfirm">Keine automatische Buchungsbestätigung</span></div></div></aside>
-<script src="js/config.js" defer></script><script src="js/tariff.js" defer></script><script src="js/booking-rules.js" defer></script><script src="js/redesign.js" defer></script><script src="js/fares.js" defer></script><script src="js/motion.js" defer></script><script src="js/airports.js" defer></script><script src="js/nova.js" defer></script><script src="js/quick-actions.js" defer></script><script src="js/places.js" defer></script><script src="js/services.js" defer></script>
+<script src="js/config.js" defer></script><script src="js/tariff.js" defer></script><script src="js/booking-rules.js" defer></script><script src="js/redesign.js" defer></script><script src="js/fares.js" defer></script><script src="js/motion.js" defer></script><script src="js/airports.js" defer></script><script src="js/nova.js" defer></script><script src="js/quick-actions.js" defer></script><script src="js/places.js" defer></script><script src="js/services.js" defer></script><script src="js/consent.js" defer></script>
 </body></html>

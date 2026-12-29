@@ -169,7 +169,7 @@ const dict={
     "quickEmail": "E-Mail",
     "backTop": "Nach oben",
     "placesConsent": "Google Maps Adressvorschläge nutzen (optional)",
-    "placesNotice": "Wenn aktiviert, wird deine Adresseingabe an Google übermittelt. Manuelle Eingabe bleibt möglich.",
+    "placesNotice": "Bei Aktivierung gehen Eingabe und Sprache an Google. Deine Wahl wird bis zu 180 Tage gespeichert. Du kannst sie hier jederzeit ändern.",
     "placesUnavailable": "Google-Vorschläge sind derzeit nicht verfügbar. Manuelle Eingabe möglich.",
     "placesLocal": "Lokale Ziele",
     "placesResults": "Adressvorschläge",
@@ -262,7 +262,17 @@ const dict={
     "sources": "Bildnachweise & Quellen",
     "emailLabel": "E-Mail für die Eingangsbestätigung (optional)",
     "emailHint": "Die Fahrt bestätigen wir separat.",
-    "receiptFail": "Die E-Mail konnte nicht versendet werden. Bitte sende keine zweite Anfrage."
+    "receiptFail": "Die E-Mail konnte nicht versendet werden. Bitte sende keine zweite Anfrage.",
+    "cookieTitle": "Cookies & Datenschutz",
+    "cookieText": "Wir nutzen keine Tracking-Cookies. Für optionale Adressvorschläge senden wir deine Eingaben und die Sprache an Google Maps. Du kannst Adressen auch selbst eingeben.",
+    "cookieNote": "Deine Wahl gilt in diesem Browser bis zu 180 Tage. Du kannst sie unten ändern.",
+    "cookieReject": "Nur notwendige",
+    "cookieAllow": "Google Maps erlauben",
+    "cookieSettings": "Cookie-Einstellungen",
+    "cookieCurrentYes": "Google-Adressvorschläge erlaubt",
+    "cookieCurrentNo": "Google-Adressvorschläge aus",
+    "cookieClose": "Schließen",
+    "cookieTemporary": "Speichern nicht möglich. Deine Wahl gilt nur auf dieser Seite."
   },
   "en": {
     "notice": "On the road for you 24/7 · Saarbrücken & beyond",
@@ -434,7 +444,7 @@ const dict={
     "quickEmail": "Email",
     "backTop": "Back to top",
     "placesConsent": "Use Google Maps address suggestions (optional)",
-    "placesNotice": "When enabled, typed address text is sent to Google. Manual entry remains available.",
+    "placesNotice": "When enabled, Google receives your search text and language. This choice is saved for up to 180 days. Change it here at any time.",
     "placesUnavailable": "Google suggestions are unavailable. You can still enter addresses manually.",
     "placesLocal": "Local destinations",
     "placesResults": "Address suggestions",
@@ -527,7 +537,17 @@ const dict={
     "sources": "Photo credits & sources",
     "emailLabel": "Email for an acknowledgement (optional)",
     "emailHint": "We confirm your ride separately.",
-    "receiptFail": "We couldn’t send the email receipt. Please don’t submit another request."
+    "receiptFail": "We couldn’t send the email receipt. Please don’t submit another request.",
+    "cookieTitle": "Cookies & privacy",
+    "cookieText": "We use no tracking cookies. Optional address suggestions send the text you type and your language to Google Maps. You can always type addresses manually.",
+    "cookieNote": "This browser remembers your choice for up to 180 days. Change it in the footer.",
+    "cookieReject": "Essential only",
+    "cookieAllow": "Allow Google Maps",
+    "cookieSettings": "Cookie settings",
+    "cookieCurrentYes": "Google suggestions allowed",
+    "cookieCurrentNo": "Google suggestions off",
+    "cookieClose": "Close",
+    "cookieTemporary": "Your choice applies to this page only because browser storage is unavailable."
   },
   "fr": {
     "notice": "À votre service 24h/24 · Sarrebruck & environs",
@@ -699,7 +719,7 @@ const dict={
     "quickEmail": "E-mail",
     "backTop": "Retour en haut",
     "placesConsent": "Utiliser les suggestions Google Maps (facultatif)",
-    "placesNotice": "Si activé, le texte saisi est envoyé à Google. La saisie manuelle reste possible.",
+    "placesNotice": "Si activé, Google reçoit votre saisie et votre langue. Ce choix est conservé jusqu’à 180 jours et reste modifiable ici.",
     "placesUnavailable": "Suggestions Google indisponibles. La saisie manuelle reste possible.",
     "placesLocal": "Destinations locales",
     "placesResults": "Suggestions d’adresse",
@@ -792,7 +812,17 @@ const dict={
     "sources": "Crédits photos et sources",
     "emailLabel": "E-mail pour l’accusé de réception (facultatif)",
     "emailHint": "Nous confirmons votre trajet séparément.",
-    "receiptFail": "L’accusé de réception par e-mail n’a pas pu être envoyé. Merci de ne pas renvoyer votre demande."
+    "receiptFail": "L’accusé de réception par e-mail n’a pas pu être envoyé. Merci de ne pas renvoyer votre demande.",
+    "cookieTitle": "Cookies et confidentialité",
+    "cookieText": "Aucun cookie de suivi. Les suggestions facultatives transmettent le texte saisi et votre langue à Google Maps. Vous pouvez toujours saisir vos adresses manuellement.",
+    "cookieNote": "Votre choix est conservé dans ce navigateur jusqu’à 180 jours. Vous pouvez le modifier en bas de page.",
+    "cookieReject": "Essentiels uniquement",
+    "cookieAllow": "Autoriser Google Maps",
+    "cookieSettings": "Paramètres des cookies",
+    "cookieCurrentYes": "Suggestions Google autorisées",
+    "cookieCurrentNo": "Suggestions Google désactivées",
+    "cookieClose": "Fermer",
+    "cookieTemporary": "Stockage indisponible. Votre choix s’applique uniquement à cette page."
   }
 };
 const $ = id => document.getElementById(id);

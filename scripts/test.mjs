@@ -517,3 +517,68 @@ test('Google Forms script ignores repeated events and excludes unmapped answers'
  assert.equal(sent.length,1);assert.equal(sent[0].datetime,'2027-10-10T15:00');assert.equal(sent[0].email,'example@example.test');
  assert.doesNotMatch(JSON.stringify(sent),/do not send/);assert.doesNotMatch(config.RECENT_REQUESTS,/example@|Test/);
 });
+
+async function privacyHarness(initial,blocked=false){
+ const listeners=new Map(),storage=new Map(),nodes=new Map(),requests=[],timers=new Set();
+ if(initial)storage.set('citytaxi.privacy',initial);
+ const on=(key,fn)=>{if(!listeners.has(key))listeners.set(key,[]);listeners.get(key).push(fn)};
+ const emit=async(key,event={})=>Promise.all((listeners.get(key)||[]).map(fn=>fn(event)));
+ function node(id){
+  if(!nodes.has(id))nodes.set(id,{hidden:true,value:'',checked:false,open:false,children:[],
+   addEventListener(type,fn){on(id+':'+type,fn)},setAttribute(){},removeAttribute(){},replaceChildren(){},
+   append(){},focus(){},contains(){return false},showModal(){this.open=true},close(){this.open=false;emit(id+':close')}});
+  return nodes.get(id);
+ }
+ const ctx=vm.createContext({
+  localStorage:{getItem:k=>storage.get(k),setItem(k,v){if(blocked)throw Error();storage.set(k,v)},removeItem:k=>storage.delete(k)},
+  document:{querySelectorAll:()=>[],getElementById:node,createElement:()=>node('dynamic'),addEventListener:on,dispatchEvent:event=>emit(event.type)},
+  window:{CTS:{lang:'en',t:k=>k},addEventListener:on},CustomEvent:class{constructor(type){this.type=type}},
+  location:{protocol:'https:',hash:''},AbortController,
+  setTimeout:fn=>{timers.add(fn);return fn},clearTimeout:fn=>timers.delete(fn),
+  fetch:async (url,options)=>{requests.push([url,options]);return Response.json({enabled:true,suggestions:[]})}
+ });
+ for(const path of ['places','consent'])vm.runInContext(await readFile(new URL('../js/'+path+'.js',import.meta.url),'utf8'),ctx);
+ await delay(0);
+ return {node,emit,storage,requests,timers};
+}
+test('consent is opt-in, an essential-only choice persists and the footer reopens preferences',async()=>{
+ const {node,emit,storage,requests,timers}=await privacyHarness();
+ assert.equal(node('cookieBanner').hidden,false);assert.equal(node('placesConsent').checked,false);
+ node('pickup').value='Trierer';await emit('pickup:input');
+ assert.equal(timers.size,0);assert.equal(requests.length,0);assert.equal(storage.size,0);
+ await emit('cookieReject:click');assert.equal(requests.length,0);
+ const value=storage.get('citytaxi.privacy'),saved=JSON.parse(value);
+ assert.deepEqual(Object.keys(saved).sort(),['expires','google','version']);
+ assert.equal(saved.google,false);assert.ok(saved.expires>Date.now()+179*86400000);
+ const again=await privacyHarness(value);
+ assert.equal(again.node('cookieBanner').hidden,true);assert.equal(again.requests.length,0);
+ await emit('cookieSettings:click');assert.equal(node('cookieDialog').open,true);
+ await emit('cookieClose:click');assert.equal(node('cookieDialog').open,false);assert.equal(storage.get('citytaxi.privacy'),value);
+});
+test('allow and revoke stay in sync with the booking checkbox and cancel address completion',async()=>{
+ const {node,emit,storage,requests,timers}=await privacyHarness();
+ await emit('cookieAllow:click');await delay(0);
+ assert.equal(node('placesConsent').checked,true);
+ assert.equal(node('placesConsent').defaultChecked,true);
+ assert.equal(requests.length,1);assert.equal(requests[0][1].body,undefined);
+ node('dropoff').value='Trierer';await emit('dropoff:input');
+ assert.equal(timers.size,1);
+ await emit('cookieSettings:click');await emit('cookieReject:click');
+ assert.equal(timers.size,0);assert.equal(requests.length,1);assert.equal(node('placesConsent').checked,false);
+ node('placesConsent').checked=true;await emit('placesConsent:change');await delay(0);
+ assert.equal(JSON.parse(storage.get('citytaxi.privacy')).google,true);
+ await emit('dropoff:input');await [...timers][0]();
+ const request=requests.at(-1)[1];
+ assert.equal(request.method,'POST');assert.equal(JSON.parse(request.body).input,'Trierer');
+ node('placesConsent').checked=false;await emit('placesConsent:change');
+ assert.equal(request.signal.aborted,true);assert.equal(JSON.parse(storage.get('citytaxi.privacy')).google,false);
+});
+test('missing, expired, corrupt, outdated and blocked storage fail closed',async()=>{
+ for(const value of [undefined,'invalid',JSON.stringify({version:1,google:true,expires:0}),JSON.stringify({version:0,google:true,expires:Date.now()+10000})]){
+  const h=await privacyHarness(value);
+  assert.equal(h.node('cookieBanner').hidden,false);assert.equal(h.requests.length,0);
+ }
+ const h=await privacyHarness(null,true);await h.emit('cookieReject:click');
+ assert.equal(h.node('cookieFeedback').textContent,'cookieTemporary');assert.equal(h.node('cookieBanner').hidden,true);
+ assert.equal(h.requests.length,0);
+});
