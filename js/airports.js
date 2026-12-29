@@ -10,6 +10,8 @@
     FRA: {name:'Frankfurt Main',location:'FRANKFURT AM MAIN · DE',subtitle:'Frankfurt Airport · Terminal 3',km:168,minutes:120,price:480,booking:'Frankfurt Main Airport (FRA)',photo:'fra',author:"Yuezhi Huang",license:"CC BY-SA 4.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0",source:"FRA_T3_2024.jpg"},
     ETZ: {name:'Metz-Nancy',location:'LORRAINE · FR',subtitle:'Aéroport Metz-Nancy-Lorraine',km:85,minutes:75,price:245,booking:'Metz-Nancy Airport (ETZ)',photo:'etz',author:"Ske",license:"CC BY-SA 3.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0",source:"Aeroport_Metz-Nancy3.jpg"}
   };
+  // Shared read-only destination data for the ride explorer.
+  if(window.CTS)window.CTS.airports=Object.freeze(Object.fromEntries(Object.entries(destinations).map(([code,d])=>[code,Object.freeze({...d})])));
   const buttons = [...document.querySelectorAll('[data-airport-select]')];
   const photo = byId('airportPhoto'), toggle = byId('airportMotion'), reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let selected = 'SCN', paused = reduced.matches, returning=false;

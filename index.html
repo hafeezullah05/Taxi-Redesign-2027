@@ -73,14 +73,59 @@
   </form>
  </div>
 </div></section>
-<section class="section shell" id="services"><div class="section-heading"><div><p class="kicker" data-i="servicesKicker">WAS WIR FÜR DICH TUN</p><h2 data-i="servicesTitle">Die richtige Fahrt.<br><em>Für jeden Anlass.</em></h2></div><p class="section-subtitle" data-i="servicesDesc">Ob fünf Minuten durch die Stadt oder ein früher Flug – wir sind für dich unterwegs.</p></div><div class="services-grid">
- <article class="service-card featured"><div class="line-icon" aria-hidden="true">✈</div><div><h3 data-i="serviceAirport">Flughafentransfer</h3><p data-i="serviceAirportDesc">Stressfrei zum Flughafen und zurück. Auch für frühe Flüge.</p><a class="service-link" href="#airports" data-i="airportLink">Flughäfen ansehen ↗</a></div></article>
- <article class="service-card"><div class="line-icon">↗</div><div><h3 data-i="serviceCity">Stadtfahrten</h3><p data-i="serviceCityDesc">Schnell und bequem durch Saarbrücken.</p></div></article>
- <article class="service-card"><div class="line-icon">✳</div><div><h3 data-i="serviceBusiness">Geschäftsfahrten</h3><p data-i="serviceBusinessDesc">Pünktlich zum Meeting. Rechnung auf Wunsch.</p></div></article>
- <article class="service-card"><div class="line-icon">＋</div><div><h3 data-i="serviceMedical">Krankenfahrten</h3><p data-i="serviceMedicalDesc">Zuverlässig zu medizinischen Terminen.</p></div></article>
- <article class="service-card"><div class="line-icon">⌁</div><div><h3 data-i="serviceSchool">Schulfahrten</h3><p data-i="serviceSchoolDesc">Verlässliche Fahrten zur Schule und zurück.</p></div></article>
- </div></section>
-
+<section class="section shell service-explorer-section" id="services" aria-labelledby="servicesHeading">
+ <div class="section-heading"><div><p class="kicker" data-i="servicesKicker">WAS WIR FÜR DICH TUN</p><h2 id="servicesHeading" data-i="servicesTitle">Die richtige Fahrt.<br><em>Für jeden Anlass.</em></h2></div><p class="section-subtitle" data-i="servicesDesc">Wähle deine Fahrt, passe sie an und übernimm deine Auswahl in die Buchungsanfrage.</p></div>
+ <div class="service-explorer" id="serviceExplorer">
+  <div class="service-picker" role="group" data-i-label="serviceChoose" aria-label="Fahrtart auswählen">
+   <button type="button" class="service-choice active" data-service="city" aria-pressed="true" aria-controls="serviceDetail"><span class="service-choice-icon" aria-hidden="true">⌖</span><span><strong data-i="serviceCity">Stadtfahrten</strong><small data-i="serviceCityShort">Saarbrücken & Umgebung</small></span><span aria-hidden="true" class="service-choice-arrow">→</span></button>
+   <button type="button" class="service-choice" data-service="airport" aria-pressed="false" aria-controls="serviceDetail"><span class="service-choice-icon" aria-hidden="true">✈</span><span><strong data-i="serviceAirport">Flughafentransfer</strong><small data-i="serviceAirportShort">Ankunft & Abflug</small></span><span aria-hidden="true" class="service-choice-arrow">→</span></button>
+   <button type="button" class="service-choice" data-service="business" aria-pressed="false" aria-controls="serviceDetail"><span class="service-choice-icon" aria-hidden="true">▤</span><span><strong data-i="serviceBusiness">Geschäftsfahrten</strong><small data-i="serviceBusinessShort">Termine & Meetings</small></span><span aria-hidden="true" class="service-choice-arrow">→</span></button>
+   <button type="button" class="service-choice" data-service="medical" aria-pressed="false" aria-controls="serviceDetail"><span class="service-choice-icon" aria-hidden="true">＋</span><span><strong data-i="serviceMedical">Krankenfahrten</strong><small data-i="serviceMedicalShort">Fahrten zu Terminen</small></span><span aria-hidden="true" class="service-choice-arrow">→</span></button>
+   <button type="button" class="service-choice" data-service="school" aria-pressed="false" aria-controls="serviceDetail"><span class="service-choice-icon" aria-hidden="true">⌂</span><span><strong data-i="serviceSchool">Schulfahrten</strong><small data-i="serviceSchoolShort">Einmalig oder regelmäßig</small></span><span aria-hidden="true" class="service-choice-arrow">→</span></button>
+  </div>
+  <div class="service-detail" id="serviceDetail" aria-labelledby="serviceDetailTitle">
+   <div class="service-scene" id="serviceScene">
+    <img id="servicePhoto" src="images/landmarks/market.jpg" alt="" loading="lazy" decoding="async">
+    <div class="service-scene-shade" aria-hidden="true"></div>
+    <div class="service-scene-caption"><span class="service-scene-dot" aria-hidden="true"></span><span id="serviceSceneLabel">SAARBRÜCKEN · ST. JOHANNER MARKT</span></div>
+    <div class="service-scene-credit" id="serviceSceneCredit"><span data-i="airportPhotoCredit">Foto</span>: <a id="serviceCreditAuthor" href="https://commons.wikimedia.org/wiki/File:20130829St_Johanner_Markt.jpg" target="_blank" rel="noopener noreferrer">AnRo0002</a> · <a id="serviceCreditLicense" href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a></div>
+   </div>
+   <div class="service-plan">
+    <div class="service-plan-heading"><h3 id="serviceDetailTitle">Stadtfahrten</h3><p id="serviceDetailDesc">Schnell und bequem durch Saarbrücken.</p></div>
+    <div class="service-options" id="serviceCityOptions">
+     <label for="serviceCityDestination" data-i="serviceDestination">Wohin geht's?</label>
+     <select id="serviceCityDestination"><option value="" data-i="serviceOwnDestination">Eigenes Ziel eingeben</option><option value="Saarbrücken Hauptbahnhof">Saarbrücken Hbf</option><option value="Europa-Galerie, Trierer Straße 1, Saarbrücken">Europa-Galerie</option><option value="St. Johanner Markt, Saarbrücken">St. Johanner Markt</option><option value="Saarbrücken-Burbach">Burbach</option><option value="Apartment Club, Bahnhofstraße 37, Saarbrücken">Apartment Club</option><option value="Universität des Saarlandes, Saarbrücken" data-i="serviceUniversity">Universität des Saarlandes</option></select>
+     <p class="service-option-help" data-i="serviceCityHelp">Wähle einen beliebten Ort oder gib deine eigene Adresse in der Buchung ein.</p>
+    </div>
+    <div class="service-options" id="serviceAirportOptions" hidden>
+     <label for="serviceAirportDestination" data-i="serviceChooseAirport">Flughafen</label>
+     <select id="serviceAirportDestination"><option value="SCN">SCN · Saarbrücken</option><option value="LUX">LUX · Luxembourg</option><option value="FRA">FRA · Frankfurt Main</option><option value="HHN">HHN · Frankfurt-Hahn</option><option value="ETZ">ETZ · Metz-Nancy</option></select>
+     <label for="serviceAirportDirection" data-i="airportDirection">Fahrtrichtung</label>
+     <select id="serviceAirportDirection"><option value="to" data-i="airportTo">Zum Flughafen</option><option value="from" data-i="airportReturn">Vom Flughafen</option></select>
+     <div class="service-airport-facts"><span id="serviceAirportKm">≈ 13 km</span><span id="serviceAirportTime">≈ 20 min</span><strong id="serviceAirportPrice">≈ 45 €</strong></div><p class="service-option-help" data-i="serviceAirportEstimate">Unverbindliche Schätzung je einfacher Fahrt.</p><a class="service-compare" id="serviceCompare" href="#airports" data-i="serviceCompare">Fahrzeiten & Preisübersicht ansehen ↗</a>
+    </div>
+    <div class="service-options" id="serviceBusinessOptions" hidden>
+     <label class="service-checkbox"><input type="checkbox" id="serviceReceipt"><span data-i="serviceReceiptOption">Ich möchte einen Beleg.</span></label>
+     <p class="service-option-help" data-i="serviceBusinessHelp">Teile Abholort und Termin mit. Weitere Wünsche kannst du in der Anfrage ergänzen.</p>
+    </div>
+    <div class="service-options" id="serviceMedicalOptions" hidden>
+     <label for="serviceMedicalReturn" data-i="serviceTripType">Fahrtart</label><select id="serviceMedicalReturn"><option value="oneway" data-i="serviceOneWay">Einfache Fahrt</option><option value="return" data-i="serviceReturn">Hin- und Rückfahrt anfragen</option></select>
+     <p class="service-option-help" data-i="serviceMedicalHelp">Keine Gesundheitsdaten eingeben. Besondere Anforderungen bitte telefonisch klären.</p>
+     <a class="service-compare" href="tel:+4915560777077" data-i="serviceDiscuss">Besondere Anforderungen besprechen ↗</a>
+    </div>
+    <div class="service-options" id="serviceSchoolOptions" hidden>
+     <label for="serviceSchoolFrequency" data-i="serviceTripType">Fahrtart</label><select id="serviceSchoolFrequency"><option value="once" data-i="serviceOnce">Einmalige Fahrt</option><option value="recurring" data-i="serviceRecurring">Regelmäßige Fahrten anfragen</option></select>
+     <p class="service-option-help" data-i="serviceSchoolHelp">Ein Elternteil oder eine erziehungsberechtigte Person sollte die Anfrage stellen. Details und Verfügbarkeit bestätigen wir vorab.</p>
+    </div>
+    <p id="serviceConflict" class="service-conflict" role="status" hidden></p>
+    <button id="serviceContinue" class="button button-dark service-continue" type="button"><span id="serviceContinueLabel" data-i="serviceContinue">Zur Buchungsanfrage</span><span aria-hidden="true">↗</span></button>
+    <button id="serviceKeep" class="service-keep" type="button" hidden data-i="serviceKeep">Vorhandene Adresse behalten</button>
+    <p class="service-option-help service-confirmation" data-i="serviceNoSubmit">Deine Auswahl wird ins Formular übernommen – noch keine Buchung.</p>
+    <p class="sr-only" id="serviceStatus" role="status" aria-live="polite"></p>
+   </div>
+  </div>
+ </div>
+</section>
 <section class="section shell" id="fleet"><div class="section-heading"><div><p class="kicker" data-i="fleetKicker">UNSERE FAHRZEUGE</p><h2 data-i="fleetTitle">Deine Fahrt.<br><em>Dein Komfort.</em></h2></div><p class="section-subtitle" data-i="fleetDesc">Ob allein mit leichtem Gepäck oder gemeinsam in der Gruppe.</p></div><div class="fleet-grid"><article class="fleet-card"><div class="fleet-image"><span class="fleet-label" data-i="fleetComfort">KOMFORT</span><span class="branded-car branded-car--benz"><img class="car-photo" src="images/benz-e-class.avif" alt="Mercedes-Benz E-Klasse 200" loading="lazy"><span class="car-decal" aria-hidden="true"><img src="images/logo%20png.png" alt=""></span></span></div><div class="fleet-info"><div><h3>Mercedes-Benz E-Klasse</h3><p data-i="fleetSedan">Limousine · bis zu 4 Personen</p></div></div></article><article class="fleet-card"><div class="fleet-image"><span class="fleet-label" data-i="fleetSpace">MEHR PLATZ</span><span class="branded-car branded-car--touran"><img class="car-photo" src="images/VW-Touran.webp" alt="Volkswagen Touran" loading="lazy"><span class="car-decal" aria-hidden="true"><img src="images/logo%20png.png" alt=""></span></span></div><div class="fleet-info"><div><h3>Volkswagen Touran</h3><p data-i="fleetVan">Großraum · Kapazität auf Anfrage</p></div></div></article></div></section>
 <section class="section shell airport-section" id="airports" aria-labelledby="airportHeading">
  <div class="section-heading"><div><p class="kicker" data-i="airportKicker">FLUGHAFENTRANSFER</p><h2 id="airportHeading" data-i="airportTitle">Dein Flug.<br><em>Dein Anschluss.</em></h2></div><p class="section-subtitle" data-i="airportDesc">Direkt ab Saarbrücken, mit Gepäck und ohne Umsteigen. Entdecke dein Reiseziel und plane deine Fahrt.</p></div>
@@ -200,5 +245,5 @@
 </div>
 <button type="button" class="back-to-top" id="backToTop" data-i-label="backTop" aria-label="Nach oben" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>
 <aside id="novaPanel" class="nova-panel" aria-labelledby="novaTitle" hidden><div class="nova-head"><span class="nova-orb" aria-hidden="true">✦</span><div><h2 id="novaTitle">Nova</h2><span data-i="novaSub">KI-Fahrtassistent</span></div><button id="novaClose" type="button" aria-label="Chat schließen">×</button></div><div id="novaConsent" class="nova-consent"><h3 data-i="novaWelcome">Wohin geht's?</h3><p data-i="novaPrivacy">Nova ist ein KI-Assistent. Bei Nutzung des KI-Chats werden deine Nachrichten an Anthropic übermittelt. Bitte keine sensiblen Daten eingeben.</p><a href="privacy.html" data-i="privacy">Datenschutz</a><button type="button" id="novaStart" data-i="novaStart">Chat starten</button><a href="#booking" id="novaFormLink" data-i="manualInstead">Lieber das Formular nutzen</a></div><div id="novaBody" hidden><div class="nova-messages" id="novaMessages" role="log" aria-live="polite" aria-label="Chatverlauf"></div><div id="novaReview" class="nova-review" hidden></div><form id="novaForm" method="post"><label for="novaInput" class="sr-only" data-i="novaMessage">Nachricht</label><input id="novaInput" maxlength="600" autocomplete="off" required placeholder="Nachricht …"><button type="submit" aria-label="Senden">↑</button></form><div class="nova-foot"><button type="button" id="novaReset" data-i="novaReset">Chat löschen</button><span data-i="novaNoConfirm">Keine automatische Buchungsbestätigung</span></div></div></aside>
-<script src="js/config.js" defer></script><script src="js/tariff.js" defer></script><script src="js/redesign.js" defer></script><script src="js/motion.js" defer></script><script src="js/airports.js" defer></script><script src="js/nova.js" defer></script><script src="js/quick-actions.js" defer></script><script src="js/places.js" defer></script>
+<script src="js/config.js" defer></script><script src="js/tariff.js" defer></script><script src="js/redesign.js" defer></script><script src="js/motion.js" defer></script><script src="js/airports.js" defer></script><script src="js/nova.js" defer></script><script src="js/quick-actions.js" defer></script><script src="js/places.js" defer></script><script src="js/services.js" defer></script>
 </body></html>

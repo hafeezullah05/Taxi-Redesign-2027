@@ -144,3 +144,6 @@ Fleet background: [Alte Brücke Saarbrücken](https://commons.wikimedia.org/wiki
 
 ### Fare calculator and payment information
 The distance slider starts at 300 km and expands as customers type longer distances in the numeric field; no 100 km cap is imposed. The calculator remains a planning estimate, not a quotation. The payment section restores the methods advertised in the original City Taxi website (cash, card, contactless, PayPal and DB vouchers), and uses the original repository's PayPal and DB images. Payment information is informational only: the booking form does not collect card details or process payments. Confirm actual methods, voucher conditions and receipt arrangements before production launch.
+
+### Interactive journey explorer
+Select city, airport, business, medical or school transport to reveal service-specific choices. City and airport routes can prefill the booking form; receipt, return-trip and recurring-ride requests can be carried into booking notes without requesting health or children's personal information in the explorer. An existing address is only replaced after explicit confirmation. No submission takes place until the customer completes the booking form. Imagery for business, medical and school transport is reused from the original City Taxi repository and is illustrative; local airport and landmark credits are preserved.

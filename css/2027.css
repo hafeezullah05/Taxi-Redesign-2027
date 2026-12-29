@@ -320,3 +320,53 @@ body:has(#novaPanel:not([hidden])) .back-to-top{display:none}
 .payment-help a{color:#284e39;font-weight:750;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:850px){.payment-panel{grid-template-columns:1fr}.payment-intro{padding:28px}.payment-intro h2{max-width:600px}.payment-options{padding:18px}}
 @media(max-width:460px){.payment-section{padding:22px 0 24px}.payment-panel{border-radius:18px}.payment-intro{padding:24px 20px}.payment-options{padding:12px;gap:8px}.payment-grid{gap:7px}.payment-method{padding:11px 9px;gap:6px;flex-direction:column;align-items:flex-start}.payment-symbol{width:46px;height:46px}.payment-symbol-paypal img{width:44px;height:44px}.payment-voucher{gap:9px;padding:10px}.payment-voucher img{width:70px;height:56px}}
+
+/* Interactive journey explorer – no repeated service cards or passive copy. */
+.service-explorer-section{padding-bottom:54px}
+.service-explorer{display:grid;grid-template-columns:minmax(210px,.7fr) minmax(0,2.4fr);gap:14px;align-items:stretch}
+.service-picker{display:grid;gap:8px;grid-template-rows:repeat(5,minmax(74px,1fr))}
+.service-choice{width:100%;display:flex;align-items:center;text-align:left;gap:12px;padding:13px 15px;border:1px solid #d3ddd0;border-radius:13px;background:#fffefa;color:#244536;font:inherit;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.service-choice:hover{border-color:#7c9a7f;background:#eef4e6}
+.service-choice.active{background:#17372b;border-color:#17372b;color:#f8faf2}
+.service-choice-icon{flex:none;display:grid;place-items:center;width:39px;height:39px;border-radius:10px;background:#e6efdc;color:#315d42;font-size:23px;line-height:1;font-weight:650}
+.service-choice.active .service-choice-icon{background:#d7f56c;color:#17372b}
+.service-choice>span:nth-child(2){min-width:0;flex:1}
+.service-choice strong,.service-choice small{display:block;overflow-wrap:anywhere}
+.service-choice strong{font-size:clamp(13px,1.3vw,16px);line-height:1.25;font-weight:740}
+.service-choice small{font-size:11px;line-height:1.3;margin-top:3px;color:#526357}
+.service-choice.active small{color:#d7e5d7}
+.service-choice-arrow{flex:none;font-size:18px;font-weight:650;opacity:.65}
+.service-choice.active .service-choice-arrow{color:#d7f56c;opacity:1}
+.service-detail{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);background:#fffefa;border:1px solid #d3ddd0;border-radius:20px;overflow:hidden;min-height:426px;box-shadow:0 12px 35px #17382b0c}
+.service-scene{position:relative;min-height:300px;overflow:hidden;background:#1f382c}
+.service-scene img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center}
+.service-scene[data-scene=school] img{object-position:center 63%}
+.service-scene[data-scene=medical] img{object-position:30% center}
+.service-scene-shade{position:absolute;inset:0;background:linear-gradient(180deg,#0d241d00 48%,#11291cbd 84%,#11291de8)}
+.service-scene-caption{position:absolute;left:15px;bottom:32px;right:15px;display:flex;align-items:center;gap:7px;color:white;font-size:10px;letter-spacing:.07em;font-weight:750}
+.service-scene-dot{height:8px;width:8px;border-radius:50%;background:#d7f56c;flex:none}
+.service-scene-credit{position:absolute;bottom:12px;left:15px;right:15px;color:#e3e9df;font-size:10px;line-height:1.3}
+.service-scene-credit a{color:inherit;text-underline-offset:2px}
+.service-scene-credit[hidden]{display:none}
+.service-scene.scene-change img{animation:service-scene-in .45s ease both}
+@keyframes service-scene-in{from{opacity:.55;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+.service-plan{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(20px,2.8vw,36px);gap:12px}
+.service-plan-heading h3{margin:0 0 7px;font-size:clamp(25px,2.4vw,36px);line-height:1.06;font-weight:780;letter-spacing:-.05em;color:#1b3d2c;overflow-wrap:anywhere}
+.service-plan-heading p{margin:0;font-size:14px;line-height:1.55;color:#526357}
+.service-options{display:grid;gap:8px;min-width:0;margin:5px 0 6px}
+.service-options[hidden],.service-keep[hidden],.service-conflict[hidden]{display:none!important}
+.service-options label{color:#284b39;font-size:13px;font-weight:700}
+.service-options select{width:100%;min-width:0;min-height:45px;padding:10px;border:1px solid #aebfb0;background:#f8faf3;color:#234332;font:inherit;font-size:14px;border-radius:8px}
+.service-option-help{font-size:12px;line-height:1.45;color:#526357;margin:0}
+.service-checkbox{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid #d6e0d3;border-radius:8px;background:#f8faf3;cursor:pointer}
+.service-checkbox input{appearance:auto;width:18px;height:18px;margin:0;accent-color:#315f40;flex:none}
+.service-compare{color:#284e39;font-weight:700;font-size:12px;line-height:1.45;text-decoration:underline;text-underline-offset:3px}
+.service-continue{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-width:0;padding:13px 15px;min-height:48px;text-align:left;font-size:14px}
+.service-conflict{margin:0;padding:10px;border:1px solid #b9c9b0;background:#e9f1dc;color:#294936;font-size:12px;line-height:1.4;border-radius:7px}
+.service-keep{color:#284e39;border:0;background:none;text-decoration:underline;text-underline-offset:3px;text-align:left;font:inherit;font-size:13px;font-weight:700;padding:5px 0;cursor:pointer}
+.service-confirmation{font-size:11px}
+@media(max-width:1100px){.service-explorer{grid-template-columns:1fr;gap:12px}.service-picker{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:none;gap:7px}.service-choice{padding:10px;gap:8px;align-items:flex-start;flex-direction:column}.service-choice small{font-size:11px}.service-choice-arrow{display:none}.service-choice-icon{width:34px;height:34px;font-size:20px}.service-choice strong{font-size:14px}.service-detail{min-height:370px}}
+@media(max-width:650px){.service-explorer-section{padding-bottom:36px}.service-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.service-choice{flex-direction:row;align-items:center;min-height:68px;padding:9px;gap:7px}.service-choice:last-child{grid-column:span 2}.service-choice strong{font-size:13px}.service-choice small{font-size:10px}.service-detail{grid-template-columns:1fr;border-radius:16px;min-height:0}.service-scene{height:clamp(190px,42vw,260px);min-height:0}.service-plan{padding:20px 17px}.service-choice-icon{width:34px;height:34px}.service-plan-heading h3{font-size:29px}}
+@media(prefers-reduced-motion:reduce){.service-choice{transition:none}.service-scene.scene-change img{animation:none}}
+.service-airport-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;text-align:center;gap:4px;padding:10px 5px;background:#e8f0df;border-radius:8px;color:#294936;font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}
+.service-airport-facts strong{font-size:15px;overflow-wrap:anywhere}

@@ -253,3 +253,32 @@ test('payment section preserves original payment options, vouchers and honest tr
  assert.equal((translations.match(/paymentKicker:/g)||[]).length,3);
  assert.match(html,/href="#payment"/);
 });
+
+test('interactive journey explorer personalizes choices, protects existing data and never submits a ride',async()=>{
+ const nodes=new Map(), listeners=new Map(), classes=new Set(), calls={airport:'',direction:'',submit:0};
+ function get(id){
+  if(!nodes.has(id))nodes.set(id,{value:({serviceAirportDestination:'SCN',serviceAirportDirection:'to',serviceMedicalReturn:'oneway',serviceSchoolFrequency:'once'}[id]||''),checked:false,hidden:false,textContent:'',src:'',dataset:{},classList:{add(){},remove(){},toggle(){}},setAttribute(key,value){this[key]=value},addEventListener(type,fn){listeners.set(id+':'+type,fn)},focus(){this.focused=true},click(){calls.direction=id},submit(){calls.submit++}});
+  return nodes.get(id);
+ }
+ const buttons=['city','airport','business','medical','school'].map(key=>Object.assign(get(key),{dataset:{service:key}}));
+ const location={hash:''},airport={photo:'fra',location:'FRANKFURT · DE',name:'Frankfurt Main',booking:'Frankfurt Main Airport (FRA)',km:168,minutes:120,price:480,author:'Yuezhi Huang',source:'FRA_T3_2024.jpg',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0'};
+ const ctx=vm.createContext({window:{CTS:{lang:'en',t:k=>k,airports:{FRA:airport}}},document:{getElementById:get,querySelectorAll:()=>buttons,querySelector(s){return {click(){calls.airport=s}}},addEventListener(type,fn){listeners.set('document:'+type,fn)}},location,Intl,Object,Math,encodeURIComponent});
+ vm.runInContext(await readFile(new URL('../js/services.js',import.meta.url),'utf8'),ctx);
+ assert.equal(get('city')['aria-pressed'],'true');assert.equal(get('serviceCityOptions').hidden,false);assert.equal(get('serviceAirportOptions').hidden,true);
+ get('serviceCityDestination').value='Saarbrücken Hauptbahnhof';
+ listeners.get('serviceContinue:click')();assert.equal(get('dropoff').value,'Saarbrücken Hauptbahnhof');assert.equal(location.hash,'booking');assert.equal(get('pickup').focused,true);
+ listeners.get('airport:click')();assert.equal(get('airport')['aria-pressed'],'true');assert.equal(get('serviceAirportOptions').hidden,false);
+ get('serviceAirportDestination').value='FRA';listeners.get('serviceAirportDestination:change')();
+ assert.equal(get('servicePhoto').src,'images/airports/fra.jpg');assert.equal(get('serviceAirportKm').textContent,'≈ 168 km');assert.match(get('serviceAirportPrice').textContent,/480/);
+ listeners.get('serviceContinue:click')();assert.equal(get('dropoff').value,'Saarbrücken Hauptbahnhof');assert.equal(get('serviceConflict').hidden,false);
+ listeners.get('serviceKeep:click')();assert.equal(get('dropoff').value,'Saarbrücken Hauptbahnhof');
+ listeners.get('serviceContinue:click')();listeners.get('serviceContinue:click')();assert.equal(get('dropoff').value,'Frankfurt Main Airport (FRA)');
+ get('serviceAirportDirection').value='from';listeners.get('serviceAirportDirection:change')();
+ listeners.get('serviceCompare:click')();assert.equal(calls.airport,'[data-airport-select="FRA"]');assert.equal(calls.direction,'airportFrom');
+ listeners.get('serviceContinue:click')();assert.equal(get('serviceConflict').hidden,false);assert.equal(get('pickup').value,'');listeners.get('serviceContinue:click')();assert.equal(get('pickup').value,'Frankfurt Main Airport (FRA)');assert.equal(get('dropoff').value,'');
+ listeners.get('business:click')();get('serviceReceipt').checked=true;get('notes').value='Luggage';
+ listeners.get('serviceContinue:click')();assert.equal(get('notes').value,'Luggage\nserviceReceiptNote');assert.equal(get('bookingExtras').open,true);
+ listeners.get('medical:click')();get('serviceMedicalReturn').value='return';listeners.get('serviceContinue:click')();assert.match(get('notes').value,/serviceReturnNote/);assert.doesNotMatch(get('notes').value,/medical/i);
+ listeners.get('school:click')();get('serviceSchoolFrequency').value='recurring';listeners.get('serviceContinue:click')();assert.match(get('notes').value,/serviceRecurringNote/);
+ assert.equal(calls.submit,0);
+});
