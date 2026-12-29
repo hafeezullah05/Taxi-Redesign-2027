@@ -146,7 +146,7 @@ Google receives address queries only when the customer enables suggestions. The 
 Fleet background: [Alte Brücke Saarbrücken](https://commons.wikimedia.org/wiki/File:20201019_Alte_Br%C3%BCcke_Saarbr%C3%BCcken.jpg), Flocci Nivis, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped by browser with color overlay.
 
 ### Fare calculator and payment information
-The distance slider starts at 300 km and expands as customers type longer distances in the numeric field; no 100 km cap is imposed. The calculator remains a planning estimate, not a quotation. The payment section restores the methods advertised in the original City Taxi website (cash, card, contactless, PayPal and DB vouchers), and uses the original repository's PayPal and DB images. Payment information is informational only: the booking form does not collect card details or process payments. Confirm actual methods, voucher conditions and receipt arrangements before production launch.
+The distance slider starts at 300 km and expands as customers type longer distances in the numeric field; no 100 km cap is imposed. The calculator remains a planning estimate, not a quotation. The payment section restores the methods advertised in the original City Taxi website (cash, card, contactless, PayPal and DB vouchers). Each method uses a matching line icon and a short instruction. The booking form does not collect card details or process payments. Confirm actual methods, voucher conditions and receipt arrangements before production launch.
 
 ### Interactive journey explorer
 Select city, airport, business, medical or school transport to reveal service-specific choices. City and airport routes can prefill the booking form; receipt, return-trip and recurring-ride requests can be carried into booking notes without requesting health or children's personal information in the explorer. An existing address is only replaced after explicit confirmation. No submission takes place until the customer completes the booking form. Imagery for business, medical and school transport is reused from the original City Taxi repository and is illustrative; local airport and landmark credits are preserved.
@@ -157,6 +157,8 @@ The first-visit banner is in the page flow. Essential only and Allow Google Maps
 A versioned localStorage preference (citytaxi.privacy) holds only a boolean, a version and an expiry up to 180 days away. No trip data or unique visitor ID is stored. Changing the choice closes suggestions and cancels outstanding queries. Bump the preference version if its purpose changes. Review all production integrations, the notice and retention period before release.
 
 ## Languages and contact
+
+German is the default at / and /index.html. Use dist/index.html as the source for standalone previews. An explicit language link or supported lang parameter takes precedence.
 
 Use the globe menu to switch between /, /en/, /fr/, /tr/ and /ar/. Arabic pages use right-to-left layout. Phone numbers, vehicle names and the illustrated route keep their visual order. The booking form keeps typed fields during a language change. Changing language clears an active Nova chat. The Contact menu offers WhatsApp, phone and email. Nova is optional. A passenger must review a request before dispatch receives it, and the team confirms availability separately.
 

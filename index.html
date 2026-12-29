@@ -57,8 +57,13 @@
  <div id="cookieContent" class="cookie-content">
   <div class="cookie-intro">
    <h2 id="cookieTitle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5z"/><path d="m8.5 11.5 2.3 2.3 4.7-5"/></svg><span data-i="cookieTitle">Cookies &amp; Datenschutz</span></h2>
-   <p data-i="cookieText">Wir nutzen keine Tracking-Cookies. Für optionale Adressvorschläge senden wir deine Eingaben und die Sprache an Google Maps. Du kannst Adressen auch selbst eingeben.</p>
-   <small><span data-i="cookieNote">Deine Wahl gilt in diesem Browser bis zu 180 Tage. Du kannst sie unten ändern.</span> <a href="privacy.html" data-i="privacy">Datenschutz</a></small>
+   <p data-i="cookieText">Wir verwenden keine Tracking-Cookies. Nur mit deiner Zustimmung erhält Google für Adressvorschläge deinen Suchtext und die Sprache. Du kannst Adressen jederzeit selbst eingeben.</p>
+   <small><span data-i="cookieNote">Wir speichern nur deine Auswahl für bis zu 180 Tage in diesem Browser. Änderungen sind unten unter „Cookie-Einstellungen“ möglich.</span> <a href="privacy.html" data-i="privacy">Datenschutz</a></small>
+   <details class="privacy-data">
+    <summary data-i="cookieDetails">Welche Daten werden verarbeitet?</summary>
+    <strong data-i="cookieEssential">Notwendiger Browserspeicher</strong><p data-i="cookieStored">Bei beiden Optionen speichert dein Browser unter „citytaxi.privacy“ nur die Entscheidung zu Google-Adressvorschlägen (ja oder nein), die Version und das Ablaufdatum. Dieser Eintrag enthält keine Kennung, Kontakt-, Fahrt- oder Zahlungsdaten.</p>
+    <strong data-i="cookieOther">Website und Fahrtanfrage</strong><p data-i="cookieCollected">Beim Aufruf der Live-Website kann der Hoster IP-Adresse, Zeitpunkt, URL und Browserdaten verarbeiten. Für eine Fahrtanfrage übermitteln wir deinen Namen, Telefonnummer, Start, Ziel, Abholzeit, Personenzahl, Sprache und freiwillige Angaben wie E-Mail, Fahrzeugwunsch und Hinweise. Die lokale Vorschau sendet keine Fahrtanfragen.</p>
+   </details>
    <strong id="cookieCurrent" hidden></strong>
   </div>
   <div class="cookie-actions">
@@ -285,7 +290,7 @@
  <div class="payment-panel">
   <div class="payment-intro">
    <p class="kicker" data-i="paymentKicker">ZAHLUNGSARTEN</p>
-   <h2 id="paymentTitle"><span data-i="paymentTitle">Bezahlen. Ganz entspannt.</span></h2>
+   <h2 id="paymentTitle"><span data-i="paymentTitle">So kannst du zahlen.</span></h2>
    <div class="payment-assurances">
     <div><span class="payment-check" aria-hidden="true">✓</span><span><strong data-i="paymentNoCard">Keine Kartendaten online nötig</strong><small data-i="paymentNoCardDesc">Für deine Fahrtanfrage werden keine Zahlungsdaten abgefragt.</small></span></div>
     <div><span class="payment-check" aria-hidden="true">✓</span><span><strong data-i="paymentReceipt">Beleg auf Wunsch</strong><small data-i="paymentReceiptDesc">Praktisch für Geschäftsreisen und deine Unterlagen.</small></span></div>
@@ -293,12 +298,27 @@
   </div>
   <div class="payment-options">
    <ul class="payment-grid" data-i-label="paymentKicker" aria-label="Zahlungsarten">
-    <li class="payment-method"><span class="payment-symbol payment-symbol-cash" aria-hidden="true"><span>€</span></span><div><h3 data-i="paymentCash">Bargeld</h3></div></li>
-    <li class="payment-method"><span class="payment-symbol payment-symbol-card" aria-hidden="true"><span></span></span><div><h3 data-i="paymentCard">Kartenzahlung</h3></div></li>
-    <li class="payment-method"><span class="payment-symbol payment-symbol-tap" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><h3 data-i="paymentContactless">Kontaktlos</h3></div></li>
-    <li class="payment-method"><span class="payment-symbol payment-symbol-paypal"><img src="images/payments/paypal.svg" alt="" width="50" height="50" loading="lazy"></span><div><h3>PayPal</h3><p data-i="paymentPaypalDesc">Bei der Anfrage angeben</p></div></li>
+    <li class="payment-method">
+     <span class="payment-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="28" height="20" rx="3"/><path d="M6 11h1m18 10h1M20 11a5 6 0 1 0 0 10m-11-7h8m-8 4h7"/></svg></span>
+     <div><h3 data-i="paymentCash">Bargeld</h3><p data-i="paymentCashDesc">In Euro beim Fahrer</p></div>
+    </li>
+    <li class="payment-method">
+     <span class="payment-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="28" height="20" rx="3"/><path d="M2 12h28M7 21h6m10 0h2"/></svg></span>
+     <div><h3 data-i="paymentCard">Kartenzahlung</h3><p data-i="paymentCardDesc">Am Kartenterminal im Taxi</p></div>
+    </li>
+    <li class="payment-method">
+     <span class="payment-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13q2 3 0 6m5-9q4 6 0 12m5-15q6 9 0 18M21 4q8 12 0 24"/></svg></span>
+     <div><h3 data-i="paymentContactless">Kontaktlos</h3><p data-i="paymentTapDesc">Karte ans Lesegerät halten</p></div>
+    </li>
+    <li class="payment-method">
+     <span class="payment-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9q0-2 3-3l16-3v6"/><path d="M29 15h-7a3 3 0 0 0 0 6h7M23 18h1"/></svg></span>
+     <div><h3 translate="no">PayPal</h3><p data-i="paymentPaypalDesc">Bei der Fahrtanfrage angeben</p></div>
+    </li>
+    <li class="payment-method">
+     <span class="payment-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h26v6a3 3 0 0 0 0 6v6H3v-6a3 3 0 0 0 0-6ZM21 7v3m0 4v4m0 4v3M8 14h8m-8 4h5"/></svg></span>
+     <div><h3 data-i="paymentDB">DB-Gutscheine</h3><p data-i="paymentDBDesc">Bei berechtigten Anschlussfahrten bitte vorab angeben.</p></div>
+    </li>
    </ul>
-   <div class="payment-voucher"><img src="images/payments/db.jpg" alt="" width="96" height="62" loading="lazy" decoding="async"><div><h3 data-i="paymentDB">Deutsche Bahn Gutscheine</h3><p data-i="paymentDBDesc">Wir akzeptieren DB-Gutscheine für berechtigte Bahn-zu-Taxi-Fahrten. Bitte bei der Anfrage angeben.</p></div></div>
    <p class="payment-help"><span data-i="paymentQuestion">Fragen zu deiner Zahlungsart?</span> <a href="tel:+4915560777077" data-i="paymentAsk">Ruf uns an ↗</a></p>
   </div>
  </div>

@@ -683,3 +683,24 @@ test('review viewer requests once per opt-in, cycles both ways and clears on lan
  assert.equal(get('reviewPanel').hidden,true);
  assert.equal(get('reviewLoad')['aria-expanded'],'false');
 });
+
+test('German entry page, consistent payment icons and transparent storage details',async()=>{
+ const {routes,localizeHTML,sourceTranslations}=await import('./site-html.mjs');
+ const root=new URL('../',import.meta.url),dict=await sourceTranslations(root);
+ const source=await readFile(new URL('index.html',root),'utf8');
+ assert.equal(routes.de,'/');
+ assert.match(source,/<html lang="de">/);
+ for(const lang of Object.keys(routes)){
+  const page=localizeHTML(source,dict,lang);
+  const methods=page.split('id="payment"')[1].split('id="reviews"')[0].split('<li class="payment-method">').slice(1);
+  assert.equal(methods.length,5);
+  for(const method of methods){
+   assert.match(method,/<svg viewBox="0 0 32 32"/);
+   assert.match(method,/<h3[^>]*>[^<]+<\/h3><p data-i="payment\w+Desc">[^<]+<\/p>/);
+  }
+  const banner=page.split('id="cookieBanner"')[1].split('id="cookieDialog"')[0];
+  assert.ok(banner.includes('citytaxi.privacy'));
+  assert.ok(banner.includes(dict[lang].cookieCollected));
+  assert.ok(banner.includes(dict[lang].cookieStored));
+ }
+});
