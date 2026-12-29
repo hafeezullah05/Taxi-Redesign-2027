@@ -98,3 +98,6 @@ The airport selector uses five real, locally hosted archival photographs from Wi
 | HHN | [Flughafen Frankfurt-Hahn.jpg](https://commons.wikimedia.org/wiki/File:Flughafen_Frankfurt-Hahn.jpg) — 123FB | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | FRA | [Terminal 3, Frankfurt (LRM 20240515 063741-RR).jpg](https://commons.wikimedia.org/wiki/File:Terminal_3,_Frankfurt_(LRM_20240515_063741-RR).jpg) — Matti Blume | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | ETZ | [Aeroport Metz-Nancy2.jpg](https://commons.wikimedia.org/wiki/File:Aeroport_Metz-Nancy2.jpg) — Ske | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+
+## Fleet livery
+The City Taxi Saarbrücken logo supplied by the owner matches the higher-resolution logo already included in the repository. The website renders this logo as a door decal on both original fleet photographs in the hero, fleet cards, Saarbrücken journey and airport transfer animation. The dark Touran uses a light decal background for readability. These are illustrative branded composites, not new photos of physically signwritten vehicles.

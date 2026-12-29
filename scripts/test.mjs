@@ -83,8 +83,10 @@ test('landmark journey renders both original fleet photographs, pauses, and repl
  assert.equal(frames.size,0,'reduced motion starts paused');
  assert.ok(rendered.some(r=>r.src==='images/ludwig-night.jpg'));
  assert.ok(rendered.some(r=>r.src==='images/benz-e-class.avif'));
+ assert.ok(rendered.some(r=>r.src==='images/logo png.png'),'Mercedes door decal rendered');
  listeners.get('touran:click')();
  assert.ok(rendered.some(r=>r.src==='images/VW-Touran.webp'));
+ assert.ok(rendered.slice(-5).some(r=>r.src==='images/logo png.png'),'Touran door decal rendered');
  assert.equal(get('journeyModel').textContent,'Volkswagen Touran');
  listeners.get('replayJourney:click')();assert.equal(frames.size,1);
  listeners.get('motionToggle:click')();assert.equal(frames.size,0);
@@ -112,4 +114,12 @@ test('airport experience selects each real destination, updates estimates and bo
  assert.equal(location.hash,'booking');assert.equal(calls.focused,true);
  listeners.get('airportMotion:click')();
  assert.equal(get('airportMotion')['aria-pressed'],'false');assert.ok(classes.has('motion-opt-in'));
+});
+
+
+test('all fleet and airport vehicle images include the original logo door decal',async()=>{
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const branded=[...html.matchAll(/<span class="branded-car branded-car--(?:benz|touran)">[\s\S]*?<span class="car-decal" aria-hidden="true"><img src="images\/logo%20png.png" alt=""><\/span><\/span>/g)];
+ assert.equal(branded.length,5,'two hero cars, two fleet cards and airport transfer');
+ assert.equal((html.match(/class="car-photo"/g)||[]).length,5);
 });

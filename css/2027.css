@@ -55,3 +55,17 @@
 @media(max-width:850px){.airport-stage{grid-template-columns:1fr}.airport-photo-panel{min-height:375px}.airport-detail{padding:24px}.airport-destinations{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.airport-stage{border-radius:18px}.airport-photo-panel{min-height:305px}.airport-photo-top{top:12px;left:12px;right:12px}.airport-location{font-size:9px;padding:7px 9px}.airport-motion{font-size:10px;min-height:34px}.airport-photo-code{top:56px;left:15px;font-size:68px}.airport-flight{width:118px}.airport-journey{height:82px;left:12px;right:12px;bottom:38px}.airport-journey-car{width:105px;top:-7px}.airport-journey-labels{font-size:9px}.airport-photo-credit{font-size:9px;bottom:7px;left:12px;right:12px}.airport-detail{padding:19px}.airport-detail h3{font-size:35px}.airport-detail-from{margin-top:13px}.airport-detail-sub{margin-bottom:13px}.airport-detail-price{margin:13px 0}.airport-destinations{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.airport-destination:last-child{grid-column:span 2}.airport-destination img{width:41px;height:39px}}
 @media(prefers-reduced-motion:reduce){.airport-experience:not(.motion-opt-in) .airport-flight,.airport-experience:not(.motion-opt-in) .airport-journey-car{animation:none}.airport-experience:not(.motion-opt-in) .airport-flight{transform:translate(65%,62px) rotate(-6deg)}.airport-experience:not(.motion-opt-in) .airport-journey-car{left:calc(50% - 65px)}.airport-destination{transition:none}}
+
+/* Photographic fleet livery: the original logo is a separate door decal,
+   attached to the exact image box so it follows every vehicle transformation. */
+.branded-car{position:relative;display:block;width:100%;aspect-ratio:var(--car-ratio);flex:none;isolation:isolate}
+.branded-car--benz{--car-ratio:1.775510204;--decal-x:38.36%;--decal-y:55.36%;--decal-width:12.21%;--decal-angle:5deg}
+.branded-car--touran{--car-ratio:2.181818182;--decal-x:41.67%;--decal-y:63.64%;--decal-width:11.25%;--decal-angle:-1deg}
+.branded-car>img.car-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+.branded-car .car-decal{position:absolute;left:var(--decal-x);top:var(--decal-y);width:var(--decal-width);aspect-ratio:1.28205128;background:#faf9f1f0;border:1px solid #fff5;border-radius:4%;box-shadow:0 1px 2px #172a2430;overflow:hidden;transform:translate(-50%,-50%) rotate(var(--decal-angle));pointer-events:none}
+.branded-car .car-decal img{position:absolute;left:50%;top:54%;width:115%;height:auto;max-width:none;max-height:none;object-fit:contain;display:block;transform:translate(-50%,-50%);filter:none}
+.vehicle-slide,.fleet-image{container-type:size}
+.vehicle-slide .branded-car{width:min(100cqw,calc(100cqh * var(--car-ratio)))}
+.fleet-image .branded-car{width:min(86cqw,calc(80cqh * var(--car-ratio)))}
+.airport-journey-car .branded-car{width:100%}
+.airport-journey-car .car-decal{border:0;box-shadow:none}
