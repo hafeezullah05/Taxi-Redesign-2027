@@ -3,7 +3,7 @@ import places from '../netlify/functions/places.js';
 import {readFile,stat,realpath} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {sourceTranslations,localizeHTML} from './site-html.mjs';
+import {sourceTranslations,localizeHTML,routes} from './site-html.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url)), port=Number(process.env.PORT||5173);
 const pages=new Set(['index.html','imprint.html','privacy.html','find-us.html','sources.html']);
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.avif':'image/avif','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8'};
@@ -24,8 +24,9 @@ createServer(async(req,res)=>{
   }
   if(!['GET','HEAD'].includes(req.method))return send(res,405,types['.txt'],'Method not allowed');
   const head=req.method==='HEAD';
-  if(path==='/'||path==='/index.html'||/^\/(en|fr)\/?$/.test(path)){
-   const q=u.searchParams.get('lang'),lang=['de','en','fr'].includes(q)?q:path.startsWith('/en')?'en':path.startsWith('/fr')?'fr':'de';
+  if(path==='/'||path==='/index.html'||/^\/(en|fr|tr|ar)\/?$/.test(path)){
+   const q=u.searchParams.get('lang'),route=path.split('/')[1];
+   const lang=Object.hasOwn(routes,q)?q:Object.hasOwn(routes,route)?route:'de';
    const html=localizeHTML(await readFile(resolve(root,'index.html'),'utf8'),await sourceTranslations(new URL('../',import.meta.url)),lang);
    return send(res,200,types['.html'],html,head);
   }

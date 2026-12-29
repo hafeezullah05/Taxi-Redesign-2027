@@ -9,7 +9,7 @@ export default async function places(req){
  if(parsed.error)return parsed.error;
  const body=parsed.data;
  const input=typeof body?.input==='string'?body.input.trim():'',lang=body?.lang;
- if(input.length<3||input.length>160||!['de','en','fr'].includes(lang))return response({error:'Invalid request'},400);
+ if(input.length<3||input.length>160||!['de','en','fr','tr','ar'].includes(lang))return response({error:'Invalid request'},400);
  try{
   const result=await fetch('https://places.googleapis.com/v1/places:autocomplete',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':process.env.GOOGLE_PLACES_API_KEY,'X-Goog-FieldMask':'suggestions.placePrediction.text.text'},body:JSON.stringify({input,languageCode:lang,locationBias:{circle:{center:{latitude:49.234,longitude:6.996},radius:50000}},includedRegionCodes:['de','fr','lu','be'],includedPrimaryTypes:['street_address','premise','subpremise','route']}),signal:AbortSignal.timeout(6000)});
   if(!result.ok)return response({error:'Unavailable'},503);

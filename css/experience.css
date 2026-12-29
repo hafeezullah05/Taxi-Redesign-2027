@@ -1,0 +1,144 @@
+/* One compact language disclosure, with regular links for keyboards and crawlers. */
+.language-menu{position:relative;flex:none}
+.language-menu summary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding-inline:9px;cursor:pointer;list-style:none;border-radius:22px;font-size:13px;color:#16382d}
+.language-menu summary::-webkit-details-marker{display:none}
+.language-menu summary svg:first-child{width:18px;height:18px}
+.language-menu summary svg:last-child{width:10px;height:7px}
+.language-menu[open] summary svg:last-child{transform:rotate(180deg)}
+.language-menu[open] summary,.language-menu summary:hover{background:#e3ebdf}
+.language-list{position:absolute;inset-block-start:calc(100% + 9px);inset-inline-end:0;width:180px;padding:6px;border:1px solid #d5dfd4;background:#fffefa;box-shadow:0 12px 38px #12382b1c;border-radius:19px;z-index:101;max-height:calc(100dvh - 154px);overflow:auto}
+.language-list a{display:flex;align-items:center;justify-content:space-between;min-height:44px;border-radius:13px;font-size:15px;font-weight:600;padding:8px 14px}
+.language-list a:hover{background:#edf1e8}
+.language-list a[aria-current=page]{background:#e2f6aa}
+.language-list a[aria-current=page]::after{content:'✓'}
+.site-header .quick-contact-toggle span:first-of-type{display:inline}
+.site-header .quick-contact-toggle .quick-chevron{display:inline-block;font-size:14px;line-height:1;transform:rotate(180deg)}
+.site-header .quick-contact-toggle[aria-expanded=true] .quick-chevron{transform:none}
+.site-header .quick-contact-menu{left:auto;right:auto;inset-inline-start:0}
+.site-header .quick-contact-menu a{justify-content:start}
+.site-header .quick-contact-menu .quick-arrow{margin-left:0;margin-inline-start:auto}
+.desktop-nav{margin-left:0;margin-inline-start:auto}
+.site-header .nav-actions{flex:none}
+@media(min-width:951px){
+ .site-header .mobile-actions .nova-launch{display:none}
+ .site-header .quick-contact-toggle{width:auto}
+ .site-header .mobile-actions .back-to-top{position:static;flex:none;width:36px}
+ .site-header .mobile-actions .back-to-top[hidden]{display:flex!important;visibility:hidden}
+ .site-header .nav{padding:0}
+ .site-header .quick-contact-menu{inset-inline-start:auto;inset-inline-end:0}
+}
+@media(min-width:951px) and (max-width:1110px){
+ .site-header .desktop-nav{gap:12px}
+ .site-header .desktop-nav a{font-size:12px}
+ .site-header .mobile-actions .back-to-top{width:28px}
+ .site-header .nav{gap:8px}
+ .site-header .language-menu summary{padding-inline:3px}
+ .site-header .quick-contact-toggle svg{display:none}
+}
+@media(max-width:950px){
+ .site-header .nova-launch small{display:block;color:#e3f3d9;font-size:10px;font-weight:550;line-height:1.2}
+ .site-header .quick-contact-toggle .quick-chevron{display:none}
+ .site-header .nova-launch strong{display:block;line-height:1.35}
+}
+@media(max-width:390px){
+ .site-header .quick-contact-toggle svg,.site-header .nova-orb{display:none}
+ .site-header .nav{gap:4px}
+ .site-header .language-menu summary{padding-inline:6px}
+}
+.hero-nova{display:flex;align-items:center;gap:14px;text-align:start;background:#e8eee1;border:1px solid #d6e1d0;border-radius:20px;max-width:435px;padding:14px 18px 14px 14px;margin-top:24px;color:#16382d;font:inherit;transition:background .2s ease}
+.hero-nova:hover,.hero-nova:focus-visible{background:#deebd3}
+.hero-nova .nova-mark{display:grid;place-items:center;flex:none;background:#d7f56c;width:45px;height:45px;border-radius:50%;font-size:25px;line-height:1}
+.hero-nova strong,.hero-nova small{display:block}
+.hero-nova strong{font-size:16px;letter-spacing:-.02em}
+.hero-nova small{font-size:13px;line-height:1.45;color:#39594a;margin-top:3px}
+.nova-go{font-size:21px;margin-inline-start:auto}
+.hero-copy .hero-bottom{margin-top:9px}
+.nova-consent strong{font-size:14px;line-height:1.45}
+.nova-consent a{font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.nova-consent .nova-example{background:#edf4e5;border-radius:14px;padding:12px;color:#17392c}
+.nova-head button{margin-left:0;margin-inline-start:auto}
+@media(max-width:650px){
+ .hero-nova{padding:11px 12px;gap:11px;border-radius:16px;margin-top:16px}
+ .hero-nova .nova-mark{width:36px;height:36px;font-size:21px}
+ .hero-nova strong{font-size:15px}
+ .hero-nova small{font-size:12px}
+ .hero-copy .hero-bottom{margin-top:3px}
+}
+/* Illustration stays local until a visitor chooses to load Google content. */
+.review-section{padding-block:clamp(34px,6vw,88px);border-block:1px solid #ccd7ca;display:grid;grid-template-columns:1fr 1.06fr;gap:clamp(24px,6vw,94px);align-items:center}
+.review-copy h2{font-size:clamp(40px,4.6vw,66px);letter-spacing:-.06em;line-height:1.06;margin:18px 0}
+.review-copy p:not(.kicker){font-size:17px;line-height:1.6;color:#415549;max-width:42ch}
+.review-copy .kicker{text-transform:uppercase}
+.review-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;margin-top:22px}
+.review-actions a,#reviewLoad{font-size:15px;font-weight:650;min-height:46px;display:inline-flex;align-items:center}
+.review-actions a:not(.review-read),#reviewLoad,#reviewPanel a{text-decoration:underline;text-underline-offset:4px}
+.review-read{background:#153a2e;color:white;border-radius:50px;padding:12px 20px}
+.review-read:hover{background:#295d49}
+#reviewOptIn{margin-top:18px}
+#reviewOptIn p{font-size:13px;margin:0}
+#reviewLoad{border:0;padding:0;background:transparent;color:#193e30}
+.review-board,.review-copy{min-width:0}
+#reviewMap{display:flex;position:relative;isolation:isolate;overflow:hidden;border-radius:25px;aspect-ratio:1.78;min-height:220px;background:#1a3b30;color:white;align-items:end}
+#reviewMap svg,#reviewMap::after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#reviewMap::after{content:'';background:linear-gradient(transparent 55%,#0b211ccf 100%)}
+#reviewMap>span{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;padding:clamp(15px,2vw,30px);width:100%;font-size:clamp(15px,1.5vw,24px);letter-spacing:-.03em}
+#reviewMap>span span{font-size:14px;letter-spacing:normal;color:#e0f899}
+.review-bubble{transform-origin:250px 105px}
+@media(prefers-reduced-motion:no-preference){
+ .in-view .review-trail{stroke-dasharray:1;animation:draw-review 1.8s cubic-bezier(.4,0,.2,1) both}
+ .in-view .review-bubble{animation:review-pop .52s .64s cubic-bezier(.2,.8,.2,1.28) both}
+ #reviewContent article{animation:review-fade .32s ease-out both}
+}
+@keyframes draw-review{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes review-pop{from{transform:translateY(12px) scale(.8);opacity:0}to{transform:none;opacity:1}}
+@keyframes review-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#reviewPanel{background:white;border:1px solid #ccd8cd;border-radius:24px;padding:clamp(16px,2.4vw,36px);overflow-wrap:anywhere}
+.maps-credit{font:400 15px/1.5 system-ui,sans-serif;letter-spacing:normal;color:#1f1f1f;white-space:nowrap;margin-block:6px}
+.review-bar,#reviewControls,.review-author{display:flex;align-items:center;gap:10px}
+.review-bar{justify-content:space-between;border-bottom:1px solid #dde4db;padding-bottom:14px;flex-wrap:wrap}
+#reviewControls button{width:44px;height:44px;border-radius:50%;border:1px solid #b1c4b8;background:#f4f8ef;font-size:20px;color:#17392e}
+#reviewControls button:hover{background:#d7f56c}
+#reviewPage,.review-policy,#reviewContent time{font-size:13px;color:#45574f}
+.review-author{margin-block:20px 10px;width:fit-content;font-weight:650}
+.review-author img{border-radius:50%}
+.review-score{display:inline-block;color:#945200;font-size:19px;margin-inline-end:10px}
+#reviewContent blockquote{margin:16px 0;font-size:clamp(17px,1.5vw,23px);line-height:1.5;white-space:pre-wrap}
+#reviewContent article>a:last-child{display:block;font-weight:600;font-size:14px;margin-block:20px}
+.review-policy{line-height:1.6;border-top:1px solid #dde4db;padding-top:16px}
+@media(max-width:850px){
+ .review-section{grid-template-columns:minmax(0,1fr)}
+ .review-copy p:not(.kicker){font-size:16px}
+ #reviewMap{max-height:330px;width:100%}
+}
+@media(max-width:440px){
+ .review-actions{gap:5px 16px}
+ .review-actions a{font-size:14px}
+ .review-read{padding:11px 15px}
+ #reviewMap{min-height:206px}
+}
+:lang(ar):is(h1,h2,h3,.kicker,summary,button,a,strong,span,p,small,b,th,td,em,label){letter-spacing:normal!important;font-style:normal;text-transform:none}
+html[dir=rtl] :is(h1,h2,h3){line-height:1.28}
+html[dir=rtl] :is(.brand-word,.stage-type h2,.footer-brand h3,.footer-brand h3 span){letter-spacing:-.04em!important;line-height:1.05;direction:ltr}
+html[dir=rtl] .stage-type h2{text-align:right}
+html[dir=rtl] :is(.hero-art-background,.vehicle-slide,.journey-visual,.airport-journey,.transfer-pass-route,.airport-photo-panel,.footer-brand h3,.contact-list bdi,.airport-destination b,.review-score){direction:ltr}
+html[dir=rtl] :is(.journey-steps,.airport-reveal-grid,.airport-photo-top){direction:rtl}
+html[dir=rtl] :is(.hero h1,.section-heading h2){font-size:clamp(39px,5.2vw,78px)}
+html[dir=rtl] .hero h1{font-size:clamp(37px,5.15vw,78px)}
+html[dir=rtl] :is(.kicker,.eyebrow,.pass-label,.nova-launch small){font-size:13px}
+html[dir=rtl] :is(.field,.faq-list summary,.booking-option,.service-plan,.footer-column,.fare-card,.payment-panel){text-align:start}
+html[dir=rtl] :is(.nova-panel,.quick-contact-menu){right:auto;left:15px}
+html[dir=rtl] #reviewControls button{transform:scaleX(-1)}
+html[dir=rtl] :is(input[type=tel],input[type=email],.contact-list a strong,.airport-detail-metrics strong,.stage-footer .vehicle-tabs){direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] .footer-brand h3{text-align:right}
+html[dir=rtl] .site-header .quick-contact-menu{left:auto;right:0}
+@media(min-width:951px){html[dir=rtl] .site-header .quick-contact-menu{right:auto;left:0}}
+@media(max-width:950px){html[dir=rtl] .site-header .nova-launch small{font-size:11px}}
+/* Clip the skip link in place. A negative horizontal offset expands an RTL canvas. */
+.skip:not(:focus){left:auto;inset-inline-start:0;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;white-space:nowrap}
+.skip:focus{left:auto;inset-inline-start:10px}
+.hero-nova small{text-wrap:balance}
+.nova-shortcuts{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:6px 16px}
+.nova-shortcuts a{display:inline-flex;align-items:center;font-size:13px;font-weight:650;min-height:36px;text-decoration:underline;text-underline-offset:3px}
+#reviewMap[hidden],#reviewControls[hidden]{display:none}
+@media(max-height:520px){.language-list{max-height:calc(100dvh - 120px)}}
+@media(max-width:390px){html[dir=rtl] .stage-type h2{font-size:clamp(20px,6.6vw,27px)}}

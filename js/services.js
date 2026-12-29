@@ -23,8 +23,9 @@
   if(airport){
    d={...airport,photo:'/images/airports/'+airport.photo+'.jpg',label:airport.location+' · '+$('serviceAirportDestination').value};
    const h=Math.floor(airport.minutes/60),m=airport.minutes%60;
-   $('serviceAirportKm').textContent='≈ '+airport.km+' km';
-   $('serviceAirportTime').textContent='≈ '+(h?h+' h'+(m?' '+m+' min':''):m+' min');
+   const [hour,minute]=({tr:[' sa',' dk'],ar:[' س',' د']})[window.CTS.lang]||[' h',' min'];
+   $('serviceAirportKm').textContent='≈ '+airport.km+(window.CTS.lang==='ar'?' كم':' km');
+   $('serviceAirportTime').textContent='≈ '+[h&&h+hour,m&&m+minute].filter(Boolean).join(' ');
    $('serviceAirportPrice').textContent='≈ '+new Intl.NumberFormat(window.CTS.lang==='en'?'en-IE':window.CTS.lang,{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(airport.price);
   }
   scene.dataset.scene=selected;

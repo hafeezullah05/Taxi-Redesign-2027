@@ -7,7 +7,7 @@ Everything is off in this review build. Do not put keys in frontend files, the r
 The primary email to citytaxisaarbruecken@gmail.com uses FormSubmit, as in the original website. Both flows require a deliberate Send. The server validates the request and waits for FormSubmit acceptance. It then tries two independent deliveries in parallel with a shared CT reference. The trigger is acceptance by the provider, which can precede inbox arrival. A failed primary send triggers neither delivery.
 
 - The internal WhatsApp template goes only to +49 155 607 770 77. A short template includes the reference, Berlin pickup time, passenger count and vehicle choice. Dispatch uses the reference to find the full details in email.
-- A rider who provides an email can receive a plain-text acknowledgement in German, English or French. It contains the reference and contact details, without addresses, caller name, free-text notes or marketing. A driver or dispatcher still has to confirm the trip. Reply-To goes to the existing company mailbox.
+- A rider who provides an email can receive a plain-text acknowledgement in German, English, French, Turkish or Arabic. It contains the reference and contact details, without addresses, caller name, free-text notes or marketing. A driver or dispatcher still has to confirm the trip. Reply-To goes to the existing company mailbox.
 - A failed receipt is shown as a separate warning. A notification failure is logged by reference and channel only. Do not resend an accepted ride. The code checks provider acceptance. Monitor WhatsApp delivery statuses and email bounces in the provider dashboards. There is no persistent retry queue. Review failed or ambiguous deliveries manually against the primary inbox.
 
 ## Configuration after approval

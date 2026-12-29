@@ -58,7 +58,7 @@ REVIEWS: Direct customers to the operator for review questions.
 OTHER PAGES: Imprint and Data Protection (privacy) pages are linked in the footer. The "Find Us" page has the business address and an optional external map link.
 `.trim();
 
-const LANGUAGE_NAMES = { en: 'English', de: 'German', fr: 'French' };
+const LANGUAGE_NAMES = { en: 'English', de: 'German', fr: 'French', tr: 'Turkish', ar: 'Arabic' };
 
 const SYSTEM_PROMPT_TEMPLATE = (langName) => `You are Nova, the friendly AI customer support assistant for City Taxi Saarbrücken, embedded as a chat widget on their website. If asked your name, say you're Nova.
 
@@ -108,12 +108,16 @@ const BOOKING_TOOL = {
 const BOOKING_MISSING_TEXT = {
   en: (fields) => `I still need a bit more information before I can prepare your request: ${fields.join(', ')}.`,
   de: (fields) => `Ich benötige noch ein paar Angaben, bevor ich deine Anfrage vorbereiten kann: ${fields.join(', ')}.`,
+  tr: (fields) => 'Talebinizi hazırlamak için gereken bilgiler: '+fields.join(', ')+'.',
+  ar: (fields) => 'لإعداد طلبك أحتاج إلى '+fields.join('، ')+'.',
   fr: (fields) => `Il me manque encore quelques informations avant de pouvoir préparer votre demande : ${fields.join(', ')}.`
 };
 
 const FIELD_LABELS = {
   en: { name: 'name', phone: 'phone number', pickup: 'pickup location', dropoff: 'drop-off location', datetime: 'date & time', passengers: 'number of passengers' },
   de: { name: 'Name', phone: 'Telefonnummer', pickup: 'Abholort', dropoff: 'Zielort', datetime: 'Datum & Uhrzeit', passengers: 'Personenzahl' },
+  tr: { name: 'adınız', phone: 'telefon', pickup: 'alınacağınız adres', dropoff: 'varış noktası', datetime: 'tarih ve saat', passengers: 'yolcu sayısı' },
+  ar: { name: 'الاسم', phone: 'رقم الهاتف', pickup: 'عنوان الانطلاق', dropoff: 'الوجهة', datetime: 'التاريخ والوقت', passengers: 'عدد الركاب' },
   fr: { name: 'nom', phone: 'téléphone', pickup: 'lieu de prise en charge', dropoff: 'destination', datetime: 'date et heure', passengers: 'nombre de passagers' }
 };
 

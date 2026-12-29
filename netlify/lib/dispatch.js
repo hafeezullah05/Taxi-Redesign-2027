@@ -2,6 +2,8 @@
 const receipts={
   de:['Fahrtanfrage eingegangen', 'Vielen Dank für deine Anfrage. Wir prüfen die Verfügbarkeit und melden uns persönlich. Bitte warte auf unsere Zusage, bevor du mit der Abholung rechnest. Für eine kurzfristige Fahrt oder Änderungen ruf uns bitte an.'],
   en:['Ride request received','Thank you for contacting City Taxi Saarbrücken. We’ll check availability and contact you personally. Your ride is only booked once our team confirms your pickup. For urgent requests or changes, please call us.'],
+  tr:['Taksi talebiniz alındı','Teşekkür ederiz. Uygunluğu kontrol edip size ulaşacağız. Rezervasyonunuz ekibimizin onayıyla kesinleşir. Acil talepler ve değişiklikler için lütfen arayın.'],
+  ar:['استلمنا طلب رحلتك','شكراً لتواصلك معنا. سنتحقق من توفر سيارة ونتصل بك. يكتمل الحجز بعد تأكيد فريقنا فقط. للطلبات العاجلة أو التغييرات اتصل بنا.'],
   fr:['Demande de trajet reçue','Merci pour votre demande. Nous vérifions les disponibilités et vous contacterons personnellement. La course sera réservée après confirmation de notre équipe. Pour une demande urgente ou une modification, appelez-nous.']
 };
 const dispatchMail='citytaxisaarbruecken@gmail.com';

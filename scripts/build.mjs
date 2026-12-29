@@ -8,7 +8,7 @@ for(const [lang,path] of Object.entries(routes)){
  const dir=new URL('.'+path,dist);await mkdir(dir,{recursive:true});
  await writeFile(new URL('index.html',dir),localizeHTML(source,dict,lang,release));
 }
-await writeFile(new URL('js/config.js',dist),'window.CT_CONFIG=Object.freeze('+JSON.stringify({live:release.live,receipts:release.live&&process.env.CTS_RECEIPTS_ENABLED==='true'})+');\n');
+await writeFile(new URL('js/config.js',dist),'window.CT_CONFIG=Object.freeze('+JSON.stringify({live:release.live,reviews:release.live&&process.env.CTS_REVIEWS_ENABLED==='true'&&Boolean(process.env.CTS_GOOGLE_PLACE_ID),receipts:release.live&&process.env.CTS_RECEIPTS_ENABLED==='true'})+');\n');
 let find=await readFile(new URL('find-us.html',dist),'utf8');
 find=find.replace('</head>','<meta name="description" content="City Taxi Saarbrücken: Standort, Telefonnummer und Kontakt. Taxi rund um die Uhr anfragen."><link rel="canonical" href="'+SITE+'/find-us.html"></head>');
 if(release.indexing)find=find.replace('noindex,nofollow','index,follow');

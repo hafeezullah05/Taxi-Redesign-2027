@@ -26,7 +26,7 @@ The local-first redesign lives in [hafeezullah05/Taxi-Redesign-2027](https://git
 ## What to review
 - The fleet selector contains vehicle names, capacities and a button to carry the vehicle preference into the request.
 - The next section is the city tour. Select one of seven landmarks or the Apartment Club shortcut. Test replay, reduced motion and the chosen destination.
-- German, English and French home page; German legal draft pages. Check mobile layout, accessibility, keyboard use and text in each language.
+- The homepage, interactive tools and Nova support German, English, French, Turkish and Arabic. The legal drafts are in German. Check mobile layout, accessibility, keyboard use and text in each language.
 - Five airport shortcuts from central Saarbrücken; select a card to populate the booking destination.
 - Compare the calculator at /en/#fares with the full rate table at /en/#rates. Switch tabs with arrow keys. Check that the calculation is retained.
 - Nova: local guided simulation, sample ride, review details, edit or explicitly submit. Preview sends nothing to the operator or to Anthropic.
@@ -127,7 +127,7 @@ Apartment Club is a booking shortcut, not an illustrated partner business. The a
 - Visitors see the fleet, city tour, services, airports and booking form in that order. The header and mobile toolbar keep direct booking available.
 - Ride details precede contact details; optional preferences and notes are collapsed but remain accessible.
 - The airport direction control pre-fills pickup or destination; its animation reveals distance, time and estimated price along the route. Prices remain non-binding planning estimates.
-- Nova can be opened from booking; in local demo mode it guides customers with typed date/time and passenger controls. The live API remains disabled until release approval. Its bounded context now retains up to 18 recent messages to reduce lost fields during a multi-turn request.
+- Nova opens from the homepage, booking section and mobile action bar. In local demo mode it guides customers with typed date/time and passenger controls. The live API remains disabled until release approval. Its bounded context now retains up to 18 recent messages to reduce lost fields during a multi-turn request.
 - Test on real devices, verify live delivery with authorized test data, and complete legal review before launch. See docs/RELEASE-CHECKLIST.md.
 
 ### Quick contact and page navigation
@@ -155,3 +155,18 @@ Select city, airport, business, medical or school transport to reveal service-sp
 The first-visit banner is in the page flow. Essential only and Allow Google Maps have the same emphasis. The form checkbox and footer settings control the same optional service. Local address suggestions and manual requests work without it. Google queries remain gated by the server configuration and consent. Nova uses a separate prompt.
 
 A versioned localStorage preference (citytaxi.privacy) holds only a boolean, a version and an expiry up to 180 days away. No trip data or unique visitor ID is stored. Changing the choice closes suggestions and cancels outstanding queries. Bump the preference version if its purpose changes. Review all production integrations, the notice and retention period before release.
+
+## Languages and contact
+
+Use the globe menu to switch between /, /en/, /fr/, /tr/ and /ar/. Arabic pages use right-to-left layout. Phone numbers, vehicle names and the illustrated route keep their visual order. The booking form keeps typed fields during a language change. Changing language clears an active Nova chat. The Contact menu offers WhatsApp, phone and email. Nova is optional. A passenger must review a request before dispatch receives it, and the team confirms availability separately.
+
+## Google reviews
+
+The default build links to the Google listing and feedback URL from the operator's original site. Its animated route is local artwork. No stored testimonials, sample ratings or review markup are published.
+
+After approval for production, follow these steps to show Google's current selection of reviews for the operator's own office.
+
+1. Verify the [listing](https://www.google.com/maps?cid=13072678545120459337), feedback link and ownership of the location. Obtain the matching [Place ID](https://developers.google.com/maps/documentation/places/web-service/place-id). The numeric CID is a separate identifier. Check [EEA permitted uses](https://cloud.google.com/terms/maps-platform/eea-places-api-permitted-uses), [attribution rules](https://developers.google.com/maps/documentation/places/web-service/policies), [review disclosures](https://www.gesetze-im-internet.de/uwg_2004/__5b.html) and the privacy draft.
+2. Enable Places API (New) on the operator's Google Cloud project, check the Place Details billing tier and set usage quotas. Configure GOOGLE_PLACES_API_KEY for Netlify Functions only. Keep the key out of Git and browser code. Set CTS_GOOGLE_PLACE_ID and CTS_REVIEWS_ENABLED=true for builds and functions. The site also requires its existing production environment and CTS_LIVE_ENABLED=true. A new approved production build is required to show the load button. Leave this feature off for local review.
+3. At /en/#reviews choose “Show reviews here”. This is a separate one-time choice from address suggestions. The browser sends the language to /api/reviews. The server checks the listing against the original Google CID or, if absent, the dispatch phone. Profile pictures load directly from Google's image host without a referrer. Review data stays in page memory until hidden, navigation or a language change. No customer trip data is sent to Google by the viewer.
+4. Verify original text, dates, author links and source links. The viewer shows up to five reviews in Google's relevance order, including lower ratings. Check arrow keys, reduced motion and failure fallback. If the listing cannot be matched or a review lacks required fields, the page retains its external links. Google is the source. We do not independently verify each ride.

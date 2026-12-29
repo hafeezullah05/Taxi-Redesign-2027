@@ -16,10 +16,13 @@
   const photo = byId('airportPhoto'), toggle = byId('airportMotion'), reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let selected = 'SCN', paused = reduced.matches, returning=false;
   const language = () => window.CTS?.lang || 'de';
+  const airportLabel = name => ({de:'Flughafen '+name,fr:'Aéroport '+name,ar:'مطار '+name,tr:name+' Havalimanı'})[language()]||name+' Airport';
   const translate = key => window.CTS?.t(key) || key;
   function minutes(value) {
     const h = Math.floor(value/60), m = value%60;
-    return h ? h+' h'+(m?' '+m+' min':'') : m+' min';
+    const [hour,minute]=({tr:[' sa',' dk'],ar:[' س',' د']})[language()]||[' h',' min'];
+    return [h&&h+hour,m&&m+minute].filter(Boolean).join(' ');
+
   }
   function updateToggle() {
     section.classList.toggle('motion-paused',paused);
@@ -41,15 +44,15 @@
     photo.alt=d.subtitle;
     byId('airportCode').textContent=returning?'SB':code;
     byId('passOrigin').textContent=returning?code:'SB';
-    byId('passOriginName').textContent=returning?d.name+' Airport':'Saarbrücken';
-    byId('passDestinationName').textContent=returning?'Saarbrücken':d.name+' Airport';
+    byId('passOriginName').textContent=returning?airportLabel(d.name):'Saarbrücken';
+    byId('passDestinationName').textContent=returning?'Saarbrücken':airportLabel(d.name);
     byId('airportSceneCode').textContent=code;
     byId('airportSceneLocation').textContent=d.location;
     byId('airportRoadStart').textContent=returning?code:'SAARBRÜCKEN';
     byId('airportRoadCode').textContent=returning?'SAARBRÜCKEN':code;
     byId('airportName').textContent=d.name;
     byId('airportSubtitle').textContent=d.subtitle;
-    byId('airportDistance').textContent='≈ '+d.km+' km';
+    byId('airportDistance').textContent='≈ '+d.km+(language()==='ar'?' كم':' km');
     byId('airportTime').textContent='≈ '+minutes(d.minutes);
     byId('airportPrice').textContent='≈ '+new Intl.NumberFormat(language()==='en'?'en-IE':language(),{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(d.price);
     byId('airportRevealDistance').textContent=byId('airportDistance').textContent;

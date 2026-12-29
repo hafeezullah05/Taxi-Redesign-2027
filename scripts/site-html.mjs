@@ -1,10 +1,12 @@
 import '../js/tariff.js';
 import {readFile} from 'node:fs/promises';
 export const SITE='https://citytaxisaarbrucken.de';
-export const routes=Object.freeze({de:'/',en:'/en/',fr:'/fr/'});
+export const routes=Object.freeze({de:'/',en:'/en/',fr:'/fr/',tr:'/tr/',ar:'/ar/'});
 const meta={
  de:{title:'Taxi Saarbrücken 24/7 | City Taxi – Stadt & Flughafen',description:'City Taxi Saarbrücken: Taxi rund um die Uhr, Stadtfahrten, Flughafentransfers, Kranken- und Geschäftsfahrten. Fahrpreis schätzen und Fahrt anfragen.',locale:'de_DE'},
  en:{title:'Taxi Saarbrücken 24/7 | City Taxi – Airport & City Rides',description:'Book a taxi in Saarbrücken, Germany. City rides, airport transfers, medical and business transport. Estimate your fare or request a ride 24/7.',locale:'en_GB'},
+ tr:{title:'Saarbrücken Taksi 7/24 – City Taxi – Şehir içi ve havalimanı',description:'Saarbrücken ve çevresinde şehir içi taksi, havalimanı transferi ve randevular için yolculuklar. Ücret hesaplayın veya 7/24 taksi talep edin.',locale:'tr_TR'},
+ ar:{title:'تاكسي ساربروكن على مدار الساعة – رحلات المدينة والمطارات',description:'اطلب سيارة أجرة في ساربروكن وضواحيها، للمدينة والمطار والمواعيد الطبية والعمل. قدّر الأجرة وأرسل طلبك على مدار الساعة.',locale:'ar_DE'},
  fr:{title:'Taxi Sarrebruck 24h/24 | City Taxi – Ville & Aéroports',description:'Taxi à Sarrebruck, Allemagne : trajets en ville, transferts aéroport, déplacements professionnels et médicaux. Estimez le tarif et demandez un trajet.',locale:'fr_FR'}
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -25,12 +27,13 @@ export function localizeHTML(html,dict,lang,{indexing=false,live=false}={}){
  html=html.replace(/<td data-rate="([a-z]+)"><\/td>/g,(_,key)=>'<td data-rate="'+key+'">'+CityTariff.format(CityTariff.rates[key],lang)+'</td>');
  if(!strings||!m)throw Error('Unknown language');
  if(!live)html=html.replace('<body>','<body>\n<div class="preview-banner" id="previewNotice">'+esc(strings.preview)+'</div>');
- html=html.replace(/<html lang="[^"]+">/,'<html lang="'+lang+'">')
+ html=html.replace(/<html lang="[^"]+">/,'<html lang="'+lang+'"'+(lang==='ar'?' dir="rtl"':'')+'>')
   .replace(/<title>[^<]*<\/title>/,'<title>'+esc(m.title)+'</title>')
   .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(m.description)+'">')
   .replace(/<meta name="robots" content="[^"]*">/,'<meta name="robots" content="'+(indexing?'index,follow,max-image-preview:large':'noindex,nofollow')+'">')
   .replace(/<link rel="canonical"[^>]*>/,'<link rel="canonical" href="'+canonical+'">')
   .replace(/<link rel="alternate" hreflang="[^"]*"[^>]*>\s*/g,'');
+ html=html.replace(/id="langCode">[A-Z]+</,'id="langCode">'+lang.toUpperCase()+'<');
  const alternates=Object.entries(routes).map(([key,path])=>'<link rel="alternate" hreflang="'+key+'" href="'+SITE+path+'">').join('\n');
  const social='<meta property="og:type" content="website">\n<meta property="og:site_name" content="City Taxi Saarbrücken">\n<meta property="og:title" content="'+esc(m.title)+'">\n<meta property="og:description" content="'+esc(m.description)+'">\n<meta property="og:url" content="'+canonical+'">\n<meta property="og:locale" content="'+m.locale+'">\n<meta property="og:image" content="'+SITE+'/images/hero-saar-bridge.jpg">\n<meta name="twitter:card" content="summary_large_image">';
  html=html.replace('</head>',alternates+'\n<link rel="alternate" hreflang="x-default" href="'+SITE+'/">\n'+social+'\n</head>');
@@ -42,8 +45,8 @@ export function localizeHTML(html,dict,lang,{indexing=false,live=false}={}){
  html=html.replace(/\bdata-i-label="([^"]+)" aria-label="[^"]*"/g,(match,key)=>Object.hasOwn(strings,key)?'data-i-label="'+key+'" aria-label="'+esc(strings[key])+'"':match);
  // Root-relative resources work on every localized path and preserve fragment navigation.
  html=html.replace(/\b(src|href)="((?:images|css|js)\/[^"]+|(?:imprint|privacy|find-us|sources)\.html(?:#[^"]*)?)"/g,'$1="/$2"');
- html=html.replace(/(<a [^>]*data-lang="(de|en|fr)"[^>]*?) aria-current="[^"]*"/g,'$1');
- html=html.replace(/<a ([^>]*data-lang="(de|en|fr)"[^>]*)>/g,(match,attrs,key)=>'<a '+attrs+(key===lang?' aria-current="page"':'')+'>');
+ html=html.replace(/(<a [^>]*data-lang="(de|en|fr|tr|ar)"[^>]*?) aria-current="[^"]*"/g,'$1');
+ html=html.replace(/<a ([^>]*data-lang="(de|en|fr|tr|ar)"[^>]*)>/g,(match,attrs,key)=>'<a '+attrs+(key===lang?' aria-current="page"':'')+'>');
  return html;
 }
 export function sitemap(){
