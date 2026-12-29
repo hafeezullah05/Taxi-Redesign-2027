@@ -87,3 +87,17 @@ https://www.gesetze-im-internet.de/ttdsg/__25.html
 https://eur-lex.europa.eu/eli/reg/2016/679/oj
 https://eur-lex.europa.eu/eli/reg/2024/1689/oj
 https://www.bundesfachstelle-barrierefreiheit.de/DE/Barrierefreiheitsstaerkungsgesetz/barrierefreiheitsstaerkungsgesetz
+
+## Airport photo experience
+The airport selector uses five real, locally hosted archival photographs from Wikimedia Commons. A separate ground-to-air route animates the right-facing side-profile VW Touran, its wheels and a small aircraft route symbol. This is a conceptual trip illustration, not live airport footage or flight tracking. The photographs may show an earlier airport configuration; transfer prices and drive times remain estimates. Credit and license links appear for every selected airport. Each photo is distributed under its original license; it was obtained as a resized preview and displayed with responsive cropping only.
+
+| Airport | Photo and author | License |
+|---|---|---|
+| SCN | [Aerial image of the Saarbrücken airport.jpg](https://commons.wikimedia.org/wiki/File:Aerial_image_of_the_Saarbr%C3%BCcken_airport.jpg) — Carsten Steger | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| LUX | [Luxembourg-Findel International Airport.jpg](https://commons.wikimedia.org/wiki/File:Luxembourg-Findel_International_Airport.jpg) — Les Meloures | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| HHN | [Aerial image of the Frankfurt-Hahn airport.jpg](https://commons.wikimedia.org/wiki/File:Aerial_image_of_the_Frankfurt-Hahn_airport.jpg) — Carsten Steger | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| FRA | [FRA T3 2024.jpg](https://commons.wikimedia.org/wiki/File:FRA_T3_2024.jpg) — Yuezhi Huang | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| ETZ | [Aeroport Metz-Nancy3.jpg](https://commons.wikimedia.org/wiki/File:Aeroport_Metz-Nancy3.jpg) — Ske | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+
+## Fleet livery
+The City Taxi Saarbrücken logo supplied by the owner matches the higher-resolution logo already included in the repository. The website renders this logo as a door decal on both original fleet photographs in the hero, fleet cards, Saarbrücken journey and airport transfer animation. The dark Touran uses a light decal background for readability. These are illustrative branded composites, not new photos of physically signwritten vehicles.

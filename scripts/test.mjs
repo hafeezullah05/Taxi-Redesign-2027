@@ -83,9 +83,54 @@ test('landmark journey renders both original fleet photographs, pauses, and repl
  assert.equal(frames.size,0,'reduced motion starts paused');
  assert.ok(rendered.some(r=>r.src==='images/ludwig-night.jpg'));
  assert.ok(rendered.some(r=>r.src==='images/benz-e-class.avif'));
+ assert.ok(rendered.some(r=>r.src==='images/logo png.png'),'Mercedes door decal rendered');
  listeners.get('touran:click')();
  assert.ok(rendered.some(r=>r.src==='images/VW-Touran.webp'));
+ assert.ok(rendered.slice(-5).some(r=>r.src==='images/logo png.png'),'Touran door decal rendered');
  assert.equal(get('journeyModel').textContent,'Volkswagen Touran');
  listeners.get('replayJourney:click')();assert.equal(frames.size,1);
  listeners.get('motionToggle:click')();assert.equal(frames.size,0);
+});
+
+test('airport experience selects each real destination, updates estimates and booking, and honors reduced motion',async()=>{
+ const nodes=new Map(), listeners=new Map(), classes=new Set(), calls={focused:false};
+ const makeNode=id=>({textContent:'',src:'',href:'',value:'',alt:'',classList:{add(c){classes.add(c)},remove(c){classes.delete(c)},toggle(c,active){if(active)classes.add(c);else classes.delete(c)}},setAttribute(name,value){this[name]=value},addEventListener(type,fn){listeners.set(id+':'+type,fn)},focus(){calls.focused=true},getContext(){return new Proxy({}, {get(){return ()=>{}},set(){return true}})}});
+ const get=id=>{if(!nodes.has(id))nodes.set(id,makeNode(id));return nodes.get(id)};
+ const buttons=['SCN','LUX','HHN','FRA','ETZ'].map(code=>Object.assign(makeNode(code),{dataset:{airportSelect:code}}));
+ const section=get('section'),location={hash:''},ctx=vm.createContext({window:{CTS:{lang:'en',t:k=>k}},document:{querySelector:()=>section,querySelectorAll:()=>buttons,getElementById:get,addEventListener(){}},matchMedia:()=>({matches:true,addEventListener(){}}),location,Intl,Object,Math});
+ vm.runInContext(await readFile(new URL('../js/airports.js',import.meta.url),'utf8'),ctx);
+ assert.equal(get('airportName').textContent,'Saarbrücken');
+ assert.equal(get('airportMotion')['aria-pressed'],'true');
+ for(const [code,name,price] of [['LUX','Luxembourg',280],['HHN','Frankfurt-Hahn',300],['FRA','Frankfurt Main',480],['ETZ','Metz-Nancy',245],['SCN','Saarbrücken',45]]){
+  listeners.get(code+':click')();
+  assert.equal(get('airportName').textContent,name);
+  assert.equal(get('airportPhoto').src,'images/airports/'+code.toLowerCase()+'.jpg');
+  assert.match(get('airportPrice').textContent,new RegExp(String(price)));
+  assert.match(get('airportPhotoSource').href,/commons.wikimedia.org/);
+  assert.match(get('airportPhotoLicense').href,/creativecommons.org/);
+ }
+ listeners.get('FRA:click')(); listeners.get('airportBook:click')();
+ assert.equal(get('dropoff').value,'Frankfurt Main Airport (FRA)');
+ assert.equal(location.hash,'booking');assert.equal(calls.focused,true);
+ listeners.get('airportMotion:click')();
+ assert.equal(get('airportMotion')['aria-pressed'],'false');assert.ok(classes.has('motion-opt-in'));
+});
+
+
+test('all fleet and airport vehicle images include the original logo door decal',async()=>{
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const branded=[...html.matchAll(/<span class="branded-car branded-car--(?:benz|touran)">[\s\S]*?<span class="car-decal" aria-hidden="true"><img src="images\/logo%20png.png" alt=""><\/span>(?:<span class="airport-wheel[^"]*"><\/span>)*<\/span>/g)];
+ assert.equal(branded.length,5,'two hero cars, two fleet cards and airport transfer');
+ assert.equal((html.match(/class="car-photo"/g)||[]).length,5);
+});
+
+test('airport route keeps the side-on fleet car horizontal and respects motion preferences',async()=>{
+ const css=await readFile(new URL('../css/2027.css',import.meta.url),'utf8');
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(html,/airport-journey-car[\s\S]*?images\/VW-Touran\.webp/);
+ assert.match(css,/\.airport-journey-car \.car-photo\{transform:scaleX\(-1\)\}/);
+ assert.match(css,/@keyframes airport-car\{0%\{left:/);
+ assert.match(css,/airport-wheel-spin/);
+ assert.match(css,/prefers-reduced-motion:reduce[\s\S]*?airport-route-plane/);
+ assert.doesNotMatch(html,/id="airportPlane"/);
 });

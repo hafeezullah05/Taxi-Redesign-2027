@@ -106,7 +106,15 @@ const dict={
     "fareSource": "Taxitarif Saarland ab 01.01.2027 ↗",
     "airportKicker": "FLUGHAFENTRANSFER",
     "airportTitle": "Dein Flug.<br><em>Dein Anschluss.</em>",
-    "airportDesc": "Direkt ab Saarbrücken, mit Gepäck und ohne Umsteigen. Ziel auswählen und Anfrage ausfüllen.",
+    "airportDesc": "Direkt ab Saarbrücken, mit Gepäck und ohne Umsteigen. Entdecke dein Reiseziel und plane deine Fahrt.",
+    "airportFrom": "Ab Saarbrücken",
+    "airportDistance": "Strecke",
+    "airportDrive": "Fahrzeit",
+    "airportEstimate": "Unverbindliche Schätzung",
+    "airportBook": "Transfer anfragen",
+    "airportSceneCaption": "Reale Flughafenaufnahme mit illustrativer Animation. Keine Live-Flugverfolgung.",
+    "airportPhotoCredit": "Foto",
+    "airportChoose": "Flughafen auswählen",
     "airportNote": "Orientierungswerte ab Saarbrücken-Zentrum, einfache Fahrt, ohne Wartezeit/Zuschläge. Für Ziele außerhalb des Pflichtfahrgebiets sind die Beträge nur rechnerische Planungswerte; vereinbare den tatsächlichen Preis vorab. Fahrzeiten hängen vom Verkehr ab."
   },
   "en": {
@@ -216,7 +224,15 @@ const dict={
     "fareSource": "Saarland tariff effective 01 Jan 2027 ↗",
     "airportKicker": "AIRPORT TRANSFERS",
     "airportTitle": "Your flight.<br><em>Your connection.</em>",
-    "airportDesc": "Direct from Saarbrücken, luggage and all. Choose an airport to prefill a ride request.",
+    "airportDesc": "From Saarbrücken to the terminal, luggage and all. Explore your destination and plan your transfer.",
+    "airportFrom": "From Saarbrücken",
+    "airportDistance": "Distance",
+    "airportDrive": "Drive time",
+    "airportEstimate": "Indicative estimate",
+    "airportBook": "Request this transfer",
+    "airportSceneCaption": "Real airport photography with illustrative animation. Not live flight tracking.",
+    "airportPhotoCredit": "Photo",
+    "airportChoose": "Select an airport",
     "airportNote": "Indicative one-way estimates from central Saarbrücken, excluding waiting and surcharges. For trips outside the compulsory tariff area, amounts are only mathematical planning estimates; agree the actual fare in advance. Driving times depend on traffic."
   },
   "fr": {
@@ -326,7 +342,15 @@ const dict={
     "fareSource": "Tarif sarrois dès le 01/01/2027 ↗",
     "airportKicker": "TRANSFERTS AÉROPORT",
     "airportTitle": "Votre vol.<br><em>Votre transfert.</em>",
-    "airportDesc": "Directement depuis Sarrebruck, avec vos bagages. Choisissez un aéroport pour préremplir votre demande.",
+    "airportDesc": "De Sarrebruck au terminal, avec vos bagages. Explorez votre destination et planifiez votre transfert.",
+    "airportFrom": "Depuis Sarrebruck",
+    "airportDistance": "Distance",
+    "airportDrive": "Durée du trajet",
+    "airportEstimate": "Estimation indicative",
+    "airportBook": "Demander ce transfert",
+    "airportSceneCaption": "Photo réelle de l’aéroport avec animation illustrative. Pas de suivi des vols en direct.",
+    "airportPhotoCredit": "Photo",
+    "airportChoose": "Choisir un aéroport",
     "airportNote": "Estimations aller simple au départ du centre de Sarrebruck, hors attente et suppléments. Hors zone tarifaire obligatoire, les montants sont de simples estimations de planification ; convenez du prix avant le départ. Les temps dépendent du trafic."
   }
 };
@@ -340,6 +364,7 @@ preview.className='preview-banner'; if(!live) document.body.prepend(preview);
 function setLang(lang){
  current=dict[lang]?lang:'de';document.documentElement.lang=current;
  document.querySelectorAll('[data-i]').forEach(el=>{let k=el.dataset.i;if(dict[current][k]!==undefined){if(htmlKeys.has(k))el.innerHTML=t(k);else el.textContent=t(k)}});
+ document.querySelectorAll('[data-i-label]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.iLabel)));
  document.querySelectorAll('[data-lang]').forEach(b=>{b.classList.toggle('active',b.dataset.lang===current);b.setAttribute('aria-pressed',String(b.dataset.lang===current))});
  const u=new URL(location.href);u.searchParams.set('lang',current);history.replaceState(null,'',u);
  document.querySelectorAll('a[href^="imprint.html"],a[href^="privacy.html"],a[href^="find-us.html"]').forEach(a=>{a.href=a.getAttribute('href').split('?')[0]+'?lang='+current});
@@ -357,7 +382,6 @@ $('mobileNav').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
 ['day','night'].forEach(p=>$(p).addEventListener('click',()=>{period=p;['day','night'].forEach(x=>{$(x).classList.toggle('selected',x===p);$(x).setAttribute('aria-pressed',String(x===p))});fare()}));
 $('day').setAttribute('aria-pressed','true');$('night').setAttribute('aria-pressed','false');
 $('year').textContent='2027';
-document.querySelectorAll('[data-airport]').forEach(b=>b.addEventListener('click',()=>{$('dropoff').value=b.dataset.airport;location.hash='booking';$('pickup').focus()}));
 function minDate(){let dt=new Date();dt.setMinutes(dt.getMinutes()-dt.getTimezoneOffset());$('datetime').min=dt.toISOString().slice(0,16)}
 minDate();$('datetime').addEventListener('focus',minDate);
 function validated(data){const fields=['name','phone','pickup','dropoff','datetime','passengers'];return fields.every(k=>String(data[k]??'').trim().length>0)&&/^\+?[\d\s()./-]{6,40}$/.test(data.phone)&&Number.isInteger(Number(data.passengers))&&Number(data.passengers)>=1&&Number(data.passengers)<=8&&!(data.vehicle?.includes('Mercedes')&&Number(data.passengers)>4)}

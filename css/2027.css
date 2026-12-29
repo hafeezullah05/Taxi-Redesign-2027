@@ -12,3 +12,72 @@
 
 /* Local landmark journey: existing fleet photography against Ludwigskirche. */
 .journey-visual{background:#152321}.journey-scene{position:relative;isolation:isolate;background:#152321 url("../images/ludwig-night.jpg") center/cover}.journey-scene canvas{width:100%;height:auto;display:block}.journey-location,.journey-model{position:absolute;background:rgba(13,25,24,.82);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);pointer-events:none}.journey-location{top:14px;left:14px;display:flex;align-items:flex-start;gap:8px;padding:8px 11px;border-radius:10px;font-size:13px;font-weight:650;line-height:1.15}.journey-location small{display:block;color:#dfe9e1;font-size:10px;font-weight:500;margin-top:3px}.journey-location-dot{width:7px;height:7px;border-radius:50%;background:#d7f56c;flex:none;margin-top:4px}.journey-model{right:14px;bottom:13px;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:600}.journey-steps{background:#e6e9df}@media(max-width:520px){.journey-location{top:8px;left:8px;padding:5px 7px;font-size:11px}.journey-location small{font-size:9px}.journey-model{right:8px;bottom:8px;font-size:9px;padding:5px 7px}}
+
+/* Destination selector: a photographic airport window and a compact transfer itinerary. */
+.airport-experience{--airport-ink:#172e28;--airport-accent:#d7f56c}
+.airport-stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(295px,1fr);overflow:hidden;border:1px solid #d5ded2;border-radius:26px;background:#fffefa;box-shadow:0 15px 50px #18332612}
+/* Documentary airport photography; motion is a separate, deliberately abstract ground-to-air route. */
+.airport-photo-panel{display:flex;flex-direction:column;min-width:0;background:#e4e9e1;color:white}
+.airport-visual{position:relative;isolation:isolate;overflow:hidden;flex:1;min-height:320px;background:#1e383a}
+.airport-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-3;animation:airport-camera 22s ease-in-out infinite alternate}
+@keyframes airport-camera{from{transform:scale(1.015)}to{transform:scale(1.075)}}
+.airport-photo-shade{position:absolute;inset:0;background:linear-gradient(180deg,#0d252c80 0%,transparent 25%,transparent 65%,#102b31a6 100%);z-index:-2}
+.airport-photo-top{position:absolute;top:17px;left:19px;right:19px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.airport-location,.airport-motion{display:flex;align-items:center;gap:7px;background:#132b2ade;color:white;border:1px solid #ffffff44;border-radius:999px;padding:8px 11px;font-size:11px;letter-spacing:.025em;backdrop-filter:blur(8px)}
+.airport-location>span:first-child{width:7px;height:7px;border-radius:50%;background:#d7f56c;flex:none}
+.airport-motion{font:inherit;font-size:11px;cursor:pointer;min-height:38px;white-space:nowrap}
+.airport-photo-bottom{position:absolute;left:19px;right:19px;bottom:15px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.airport-photo-code{font-size:clamp(34px,4vw,55px);font-weight:730;letter-spacing:-.07em;line-height:1;color:white;text-shadow:0 2px 12px #0f282cbb}
+.airport-photo-credit{margin:0;color:white;background:#142b28cb;border-radius:5px;padding:5px 8px;text-align:right;font-size:10px;line-height:1.35}
+.airport-photo-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.airport-journey{position:relative;overflow:hidden;background:linear-gradient(180deg,#f0f3ec,#d9e1d8);height:132px;color:#294a3d;flex:none}
+.airport-journey-labels{position:absolute;top:13px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:750;letter-spacing:.09em}
+.airport-route-end{display:flex;align-items:center;gap:8px}.airport-route-takeoff{font-size:17px;line-height:1}
+.airport-road{position:absolute;left:0;right:0;top:29px;bottom:19px;background:linear-gradient(180deg,transparent 71%,#a7b3a5 72%,#a7b3a5 74%,#c7d0c4 75%,#c7d0c4 94%,#dce4da 95%)}
+.airport-road-lane{position:absolute;left:0;right:0;bottom:8px;height:1px;background:repeating-linear-gradient(90deg,transparent 0 16px,#f5f7f1 16px 27px,transparent 27px 43px)}
+.airport-journey-car{--vehicle-width:clamp(150px,18vw,205px);position:absolute;width:var(--vehicle-width);height:auto;bottom:18%;left:0;animation:airport-car 12s linear infinite;filter:drop-shadow(0 3px 2px #17372b44)}
+.airport-journey-car .branded-car--touran{--decal-x:58.33%;--decal-angle:1deg}
+.airport-journey-car .car-photo{transform:scaleX(-1)}
+@keyframes airport-car{0%{left:calc(-1 * var(--vehicle-width));opacity:0}4%{opacity:1}78%{opacity:1}92%{left:100%;opacity:1}93%,100%{left:100%;opacity:0}}
+.airport-wheel{position:absolute;top:79.8%;width:8.5%;aspect-ratio:1;border-radius:50%;background-image:url('../images/VW-Touran.webp');background-repeat:no-repeat;background-size:1176.47% auto;transform:translate(-50%,-50%);animation:airport-wheel-spin .66s linear infinite}
+.airport-wheel--front{left:78.44%;background-position:18.9% 86.6%}
+.airport-wheel--rear{left:22.6%;background-position:80% 86.6%}
+@keyframes airport-wheel-spin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.airport-route-progress{position:absolute;left:20px;right:20px;bottom:10px;height:2px;background:#99ad9b;border-radius:3px}
+.airport-route-fill{display:block;width:100%;height:100%;background:#3e7253;transform-origin:left;animation:airport-progress 12s linear infinite}
+.airport-route-plane{position:absolute;top:-8px;font-size:15px;line-height:16px;left:0;color:#315d42;background:#dce4da;padding:0 3px;transform:translateX(-50%);animation:airport-air-route 12s linear infinite}
+@keyframes airport-progress{0%{transform:scaleX(0)}92%,100%{transform:scaleX(1)}}
+@keyframes airport-air-route{0%,62%{left:62%;opacity:0}66%{left:66%;opacity:1}92%{left:100%;opacity:1}100%{left:100%;opacity:0}}
+.airport-detail{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(23px,3vw,38px);gap:0;min-width:0;color:var(--airport-ink)}
+.airport-detail-code{font-size:11px;font-weight:750;letter-spacing:.13em;background:#e4eedf;padding:7px 10px;border-radius:6px}
+.airport-detail-from{margin:20px 0 4px;color:#577066;font-size:13px}
+.airport-detail h3{margin:0;line-height:1.03;font-size:clamp(32px,3.8vw,52px);letter-spacing:-.065em;overflow-wrap:anywhere}
+.airport-detail-sub{margin:8px 0 22px;font-size:13px;color:#5a6a60}
+.airport-detail-metrics{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px;padding:16px 0;border-top:1px solid #d8e2d6;border-bottom:1px solid #d8e2d6}
+.airport-detail-metrics div{display:grid;gap:5px}.airport-detail-metrics span,.airport-detail-price span{font-size:12px;color:#53675d}.airport-detail-metrics strong{font-size:18px;letter-spacing:-.025em}
+.airport-detail-price{margin:18px 0 14px;display:grid;gap:3px}.airport-detail-price strong{font-size:35px;font-weight:700;letter-spacing:-.07em}
+.airport-book{width:100%;justify-content:space-between;min-height:48px;display:flex}.airport-scene-caption{font-size:11px;color:#68776c;line-height:1.4;margin:13px 0 0}
+.airport-destinations{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.airport-destination{display:flex;align-items:center;gap:9px;min-width:0;padding:8px;background:#fffefa;color:#173b2c;border:1px solid #d6e0d4;border-radius:14px;text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
+.airport-destination:hover{border-color:#6e917a}.airport-destination.active{border-color:#74984d;background:#e9f4dc;box-shadow:inset 0 0 0 1px #74984d}
+.airport-destination img{width:46px;height:42px;border-radius:6px;object-fit:cover;flex-shrink:0}.airport-destination>span:nth-child(2){min-width:0;display:grid;gap:3px}.airport-destination strong{font-size:15px;line-height:1;letter-spacing:-.03em}.airport-destination small{font-size:10px;line-height:1.25;color:#4b6153;overflow-wrap:anywhere}.airport-select-arrow{margin-left:auto;font-size:14px;color:#3c6b4c}
+ .airport-experience.motion-paused :is(.airport-photo,.airport-journey-car,.airport-wheel,.airport-route-fill,.airport-route-plane){animation-play-state:paused}
+.airport-experience.restart :is(.airport-photo,.airport-journey-car,.airport-wheel,.airport-route-fill,.airport-route-plane){animation:none}
+@media(min-width:1200px){.airport-visual{min-height:365px}}
+@media(max-width:850px){.airport-stage{grid-template-columns:1fr}.airport-visual{min-height:clamp(240px,52vw,420px)}.airport-detail{padding:24px}.airport-destinations{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.airport-stage{border-radius:18px}.airport-photo-top{top:12px;left:12px;right:12px}.airport-location{font-size:9px;padding:7px 9px}.airport-motion{font-size:10px;min-height:34px}.airport-photo-bottom{left:12px;right:12px;bottom:10px}.airport-photo-credit{font-size:9px}.airport-journey{height:113px}.airport-journey-car{--vehicle-width:150px}.airport-journey-labels{left:13px;right:13px}.airport-route-progress{left:13px;right:13px}.airport-detail{padding:19px}.airport-detail h3{font-size:35px}.airport-detail-from{margin-top:13px}.airport-detail-sub{margin-bottom:13px}.airport-detail-price{margin:13px 0}.airport-destinations{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.airport-destination:last-child{grid-column:span 2}.airport-destination img{width:41px;height:39px}}
+@media(prefers-reduced-motion:reduce){.airport-experience:not(.motion-opt-in) :is(.airport-photo,.airport-journey-car,.airport-wheel,.airport-route-fill,.airport-route-plane){animation:none}.airport-experience:not(.motion-opt-in) .airport-journey-car{left:calc(50% - var(--vehicle-width)/2)}.airport-experience:not(.motion-opt-in) .airport-route-plane{left:100%}.airport-destination{transition:none}}
+
+/* Photographic fleet livery: the original logo is a separate door decal,
+   attached to the exact image box so it follows every vehicle transformation. */
+.branded-car{position:relative;display:block;width:100%;aspect-ratio:var(--car-ratio);flex:none;isolation:isolate}
+.branded-car--benz{--car-ratio:1.775510204;--decal-x:38.36%;--decal-y:55.36%;--decal-width:12.21%;--decal-angle:5deg}
+.branded-car--touran{--car-ratio:2.181818182;--decal-x:41.67%;--decal-y:63.64%;--decal-width:11.25%;--decal-angle:-1deg}
+.branded-car>img.car-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+.branded-car .car-decal{position:absolute;left:var(--decal-x);top:var(--decal-y);width:var(--decal-width);aspect-ratio:1.28205128;background:#faf9f1f0;border:1px solid #fff5;border-radius:4%;box-shadow:0 1px 2px #172a2430;overflow:hidden;transform:translate(-50%,-50%) rotate(var(--decal-angle));pointer-events:none}
+.branded-car .car-decal img{position:absolute;left:50%;top:54%;width:115%;height:auto;max-width:none;max-height:none;object-fit:contain;display:block;transform:translate(-50%,-50%);filter:none}
+.vehicle-slide,.fleet-image{container-type:size}
+.vehicle-slide .branded-car{width:min(100cqw,calc(100cqh * var(--car-ratio)))}
+.fleet-image .branded-car{width:min(86cqw,calc(80cqh * var(--car-ratio)))}
+.airport-journey-car .branded-car{width:100%}
+.airport-journey-car .car-decal{border:0;box-shadow:none}

@@ -12,11 +12,12 @@
   const model = document.getElementById('journeyModel');
   const W = 1000, H = 460, cycle = 11500;
   const fleet = [
-    {name:'Mercedes-Benz E-Klasse', src:'images/benz-e-class.avif', crop:[74,83,566,253], width:355, flip:false},
-    {name:'Volkswagen Touran', src:'images/VW-Touran.webp', crop:[0,191,1910,689], width:375, flip:true}
+    {name:'Mercedes-Benz E-Klasse', src:'images/benz-e-class.avif', crop:[74,83,566,253], width:355, flip:false, decal:{x:267,y:217,w:85,angle:5}},
+    {name:'Volkswagen Touran', src:'images/VW-Touran.webp', crop:[0,191,1910,689], width:375, flip:true, decal:{x:800,y:560,w:216,angle:-1}}
   ];
   const photos = fleet.map(v => load(v.src));
   const landmark = load('images/ludwig-night.jpg');
+  const logo = load('images/logo png.png');
 
   // The actual photographs remain separate from the animated passenger and road.
   function load(src) {
@@ -129,6 +130,18 @@
     if(car.flip){ctx.translate(x+car.width,y);ctx.scale(-1,1);ctx.drawImage(pic,sx,sy,sw,sh,0,0,car.width,h);}
     else ctx.drawImage(pic,sx,sy,sw,sh,x,y,car.width,h);
     ctx.restore();
+    // Draw the door decal in world coordinates after undoing the car flip,
+    // so the original City Taxi lettering stays readable in both directions.
+    if(ready(logo)){
+      const d=car.decal, scale=car.width/sw, w=d.w*scale, dh=w*.78;
+      const localX=(d.x-sx)*scale, dx=x+(car.flip?car.width-localX:localX);
+      const dy=y+(d.y-sy)*scale;
+      ctx.save();ctx.translate(dx,dy);ctx.rotate((car.flip?-d.angle:d.angle)*Math.PI/180);
+      rect(-w/2,-dh/2,w,dh,2,'rgba(250,249,241,.94)');
+      const inset=w*.08, innerW=w-inset*2, innerH=innerW*144/187;
+      ctx.drawImage(logo,36,42,187,144,-innerW/2,-innerH/2,innerW,innerH);
+      ctx.restore();
+    }
   }
 
   function draw(ms) {
