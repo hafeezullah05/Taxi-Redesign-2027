@@ -119,7 +119,18 @@ test('airport experience selects each real destination, updates estimates and bo
 
 test('all fleet and airport vehicle images include the original logo door decal',async()=>{
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
- const branded=[...html.matchAll(/<span class="branded-car branded-car--(?:benz|touran)">[\s\S]*?<span class="car-decal" aria-hidden="true"><img src="images\/logo%20png.png" alt=""><\/span><\/span>/g)];
+ const branded=[...html.matchAll(/<span class="branded-car branded-car--(?:benz|touran)">[\s\S]*?<span class="car-decal" aria-hidden="true"><img src="images\/logo%20png.png" alt=""><\/span>(?:<span class="airport-wheel[^"]*"><\/span>)*<\/span>/g)];
  assert.equal(branded.length,5,'two hero cars, two fleet cards and airport transfer');
  assert.equal((html.match(/class="car-photo"/g)||[]).length,5);
+});
+
+test('airport route keeps the side-on fleet car horizontal and respects motion preferences',async()=>{
+ const css=await readFile(new URL('../css/2027.css',import.meta.url),'utf8');
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(html,/airport-journey-car[\s\S]*?images\/VW-Touran\.webp/);
+ assert.match(css,/\.airport-journey-car \.car-photo\{transform:scaleX\(-1\)\}/);
+ assert.match(css,/@keyframes airport-car\{0%\{left:/);
+ assert.match(css,/airport-wheel-spin/);
+ assert.match(css,/prefers-reduced-motion:reduce[\s\S]*?airport-route-plane/);
+ assert.doesNotMatch(html,/id="airportPlane"/);
 });

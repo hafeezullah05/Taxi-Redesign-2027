@@ -55,13 +55,17 @@
  <div class="airport-experience">
   <div class="airport-stage">
    <div class="airport-photo-panel">
-    <img id="airportPhoto" class="airport-photo" src="images/airports/scn.jpg" alt="Terminal des Flughafens Saarbrücken" loading="lazy" decoding="async">
-    <div class="airport-photo-shade" aria-hidden="true"></div>
-    <div class="airport-photo-top"><span class="airport-location"><span></span><span id="airportSceneLocation">SAARBRÜCKEN · DE</span></span><button type="button" class="airport-motion" id="airportMotion" aria-pressed="false" aria-label="Animation pausieren">Ⅱ <span data-i="pauseMotion">Pause</span></button></div>
-    <div class="airport-photo-code" id="airportSceneCode" aria-hidden="true">SCN</div>
-    <div class="airport-flight" aria-hidden="true"><canvas id="airportPlane" width="300" height="112"></canvas></div>
-    <div class="airport-journey" aria-hidden="true"><div class="airport-journey-line"><span></span><span></span></div><div class="airport-journey-car"><span class="branded-car branded-car--benz"><img class="car-photo" src="images/benz-e-class.avif" alt="" loading="lazy"><span class="car-decal" aria-hidden="true"><img src="images/logo%20png.png" alt=""></span></span></div><div class="airport-journey-labels"><span>SAARBRÜCKEN</span><span id="airportRoadCode">SCN</span></div></div>
-    <p class="airport-photo-credit"><span data-i="airportPhotoCredit">Foto</span>: <a id="airportPhotoSource" href="https://commons.wikimedia.org/wiki/File:Saarbr%C3%BCcken_-_Flughafen_-_SCN_-_Terminal.JPG" target="_blank" rel="noopener noreferrer">Kleinblittersdorfer</a> · <a id="airportPhotoLicense" href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a></p>
+    <div class="airport-visual">
+     <img id="airportPhoto" class="airport-photo" src="images/airports/scn.jpg" alt="Luftaufnahme des Flughafens Saarbrücken" loading="lazy" decoding="async">
+     <div class="airport-photo-shade" aria-hidden="true"></div>
+     <div class="airport-photo-top"><span class="airport-location"><span></span><span id="airportSceneLocation">SAARBRÜCKEN · DE</span></span><button type="button" class="airport-motion" id="airportMotion" aria-pressed="false" aria-label="Animation pausieren">Ⅱ <span data-i="pauseMotion">Pause</span></button></div>
+     <div class="airport-photo-bottom"><div class="airport-photo-code" id="airportSceneCode" aria-hidden="true">SCN</div><p class="airport-photo-credit"><span data-i="airportPhotoCredit">Foto</span>: <a id="airportPhotoSource" href="https://commons.wikimedia.org/wiki/File:Aerial_image_of_the_Saarbr%C3%BCcken_airport.jpg" target="_blank" rel="noopener noreferrer">Carsten Steger</a> · <a id="airportPhotoLicense" href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p></div>
+    </div>
+    <div class="airport-journey" aria-hidden="true">
+     <div class="airport-journey-labels"><span>SAARBRÜCKEN</span><span class="airport-route-end"><span id="airportRoadCode">SCN</span><span class="airport-route-takeoff">✈</span></span></div>
+     <div class="airport-road"><div class="airport-road-lane"></div><div class="airport-journey-car"><span class="branded-car branded-car--touran"><img class="car-photo" src="images/VW-Touran.webp" alt=""><span class="car-decal" aria-hidden="true"><img src="images/logo%20png.png" alt=""></span><span class="airport-wheel airport-wheel--front"></span><span class="airport-wheel airport-wheel--rear"></span></span></div></div>
+     <div class="airport-route-progress"><span class="airport-route-fill"></span><span class="airport-route-plane">✈</span></div>
+    </div>
    </div>
    <div class="airport-detail">
     <span class="airport-detail-code" id="airportCode">SCN</span>
