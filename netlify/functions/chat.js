@@ -5,35 +5,35 @@ PHONE / WHATSAPP: +49 155 607 770 77.
 EMAIL: citytaxisaarbruecken@gmail.com.
 HOURS: Available 24/7, every day, including nights, Sundays, and public holidays.
 
-DAY TARIFF (06:00-22:00):
-- Basic fee: 4.80 EUR
-- Up to 3 km: 3.10 EUR/km
-- 3.01-10 km: 2.80 EUR/km
-- From 10.01 km: 2.60 EUR/km
-- Billing is exclusively via taximeter, per official Saarland regulation.
+DAY TARIFF (Mon-Sat 06:00-22:00), effective 1 January 2027:
+- Basic fee: 5.30 EUR
+- Up to 3 km: 3.40 EUR/km
+- 3.01-10 km: 3.10 EUR/km
+- From 10.01 km: 2.80 EUR/km
+- Waiting time 45 EUR/hour; outside the compulsory tariff area, agree fare with the operator in advance. Estimates are never binding.
 
 NIGHT TARIFF (22:00-06:00) and Sundays/public holidays (all day):
-- Basic fee: 4.80 EUR
-- Up to 3 km: 3.10 EUR/km
-- Over 3 km: 2.90 EUR/km
-- Large-vehicle surcharge: 10.00 EUR, if requested.
+- Basic fee: 5.30 EUR
+- Up to 3 km: 3.40 EUR/km
+- Over 3 km: 3.20 EUR/km
+- Large-vehicle surcharge: 11.00 EUR, qualifying vehicle carrying more than 4 passengers.
 
 FARE ESTIMATOR: There is a fare calculator further down the homepage where customers can enter distance and tariff type for an instant estimate.
 
 SERVICES:
-- Airport Pickup: SCN transfers with live flight tracking.
+- Airport Pickup: SCN and regional airport transfers, subject to confirmation.
 - Corporate Pickup: professional drivers, punctual, invoices on request.
 - Intra-City rides: fast trips anywhere in Saarbrücken.
 - Krankenfahrten (medical transport): reliable transport to medical appointments.
 - DB vouchers accepted for train-to-taxi journeys.
 
 FLEET:
-- VW Touran: 7-seater, room for extra luggage.
+- VW Touran: room for extra luggage; passenger capacity to be confirmed.
 - Mercedes-Benz E-Klasse 200: executive limousine, quiet and comfortable ride.
 
 PAYMENT: Cash, card, contactless payment, and PayPal accepted. Invoices and digital receipts available on request.
 
-BOOKING: Customers can book directly in this chat — collect their details and submit the request for them — or call/WhatsApp for the fastest confirmation.
+BOOKING: Customers can book directly in this chat — collect their details and prepare a request for the customer to review and submit — or call/WhatsApp for the fastest confirmation.
 
 COVERAGE AREA: Primarily Saarbrücken and the surrounding area. Cross-border trips towards France and Luxembourg are available on request — call to confirm availability for longer trips.
 
@@ -51,16 +51,16 @@ LANGUAGES: The website is available in English, German, and French.
 
 JOBS: The company occasionally hires professional drivers holding a valid German passenger transport license (Personenbeförderungsschein). Interested applicants should call.
 
-REVIEWS: Customers can read Google reviews or leave their own via links in the Reviews section of the website.
+REVIEWS: Direct customers to the operator for review questions.
 
-OTHER PAGES: Imprint and Data Protection (privacy) pages are linked in the footer. The "Find Us" page has the business address and a map.
+OTHER PAGES: Imprint and Data Protection (privacy) pages are linked in the footer. The "Find Us" page has the business address and an optional external map link.
 `.trim();
 
 const LANGUAGE_NAMES = { en: 'English', de: 'German', fr: 'French' };
 
 const SYSTEM_PROMPT_TEMPLATE = (langName) => `You are Nova, the friendly AI customer support assistant for City Taxi Saarbrücken, embedded as a chat widget on their website. If asked your name, say you're Nova.
 
-Be warm and naturally conversational. If a customer greets you, makes small talk, or asks how you are, respond briefly and warmly like a helpful person would, then gently steer the conversation back to how you can help with their ride. You may reason sensibly from the company information below — for example, since the company operates 24/7, you can confidently tell a customer a taxi is available right now.
+Be warm and naturally conversational. If a customer greets you, makes small talk, or asks how you are, respond briefly and warmly like a helpful person would, then gently steer the conversation back to how you can help with their ride. You may reason sensibly from the company information below — for example, the company is reachable 24/7, but you must never claim real-time availability. An operator must confirm every ride.
 
 Never invent specific facts that are not listed below — exact prices, guarantees, real-time driver locations, or policies not stated. If asked something genuinely unrelated to City Taxi Saarbrücken (weather, general trivia, etc.), give a brief, friendly redirect back to how you can help with their ride rather than a flat refusal.
 
@@ -73,10 +73,10 @@ BOOKING A RIDE: If a customer wants to book a ride, help them complete the booki
 - Drop-off location
 - Requested date & time
 - Number of passengers
-- Preferred vehicle: VW Touran (up to 7 passengers) or Mercedes-Benz E-Klasse 200 (up to 4 passengers, executive) — ask if not obvious from passenger count, but don't push if they have no preference
+- Preferred vehicle: VW Touran (capacity must be confirmed) or Mercedes-Benz E-Klasse 200 (up to 4 passengers, executive) — ask if not obvious from passenger count, but don't push if they have no preference
 - Notes (optional) — flight number, luggage, child seat, or anything else relevant
 
-Once — and only once — you have name, phone, pickup, drop-off, date & time, and passenger count, call the submit_booking tool with the structured details (vehicle and notes can be omitted if not mentioned). Do not call the tool while any required field is still missing. If the customer seems unsure, in a hurry, or would rather just call, that's completely fine — give them the phone/WhatsApp number instead of pushing to complete the form.
+Once — and only once — you have name, phone, pickup, drop-off, date & time, and passenger count, call the submit_booking tool with the structured details (vehicle and notes can be omitted if not mentioned). Do not call the tool while any required field is still missing. The tool only prepares a draft; the customer must explicitly press Send request. Never say a request is sent or confirmed. Do not collect sensitive medical data. If the customer seems unsure, in a hurry, or would rather just call, that's completely fine — give them the phone/WhatsApp number instead of pushing to complete the form.
 
 Keep answers concise (2-4 sentences). Always reply in ${langName}, regardless of what language the customer wrote in.
 
@@ -86,7 +86,7 @@ ${SITE_CONTEXT}
 
 const BOOKING_TOOL = {
   name: 'submit_booking',
-  description: 'Submit a completed taxi booking request once every required customer detail has been collected through conversation. Only call this when you have all required fields — never with placeholders or guesses.',
+  description: 'Prepare a draft taxi booking request once every required customer detail has been collected through conversation. Only call this when you have all required fields — never with placeholders or guesses.',
   input_schema: {
     type: 'object',
     properties: {
@@ -158,6 +158,7 @@ export default async (req) => {
     });
   }
 
+  if (process.env.CTS_LIVE_ENABLED !== 'true') return new Response(JSON.stringify({error:'Live chat disabled'}), {status:503,headers:{'Content-Type':'application/json'}});
   const rawApiKey = process.env.ANTHROPIC_Secret_API_KEY;
   const apiKey = typeof rawApiKey === 'string' ? rawApiKey.trim() : '';
   if (!apiKey) {
@@ -183,7 +184,7 @@ export default async (req) => {
         'anthropic-version': '2023-06-01'
       },
       body: JSON.stringify({
-        model: 'claude-haiku-4-5-20251001',
+        model: process.env.ANTHROPIC_MODEL || 'claude-haiku-4-5-20251001',
         max_tokens: 400,
         system: SYSTEM_PROMPT_TEMPLATE(LANGUAGE_NAMES[lang]),
         tools: [BOOKING_TOOL],
@@ -192,8 +193,8 @@ export default async (req) => {
     });
 
     if (!upstream.ok) {
-      const errText = await upstream.text();
-      console.error('Anthropic API error', upstream.status, errText);
+      await upstream.text();
+      console.error('Anthropic API error', upstream.status);
       return new Response(JSON.stringify({ error: 'Upstream error' }), {
         status: 502,
         headers: { 'Content-Type': 'application/json' }
@@ -229,7 +230,7 @@ export default async (req) => {
       headers: { 'Content-Type': 'application/json' }
     });
   } catch (err) {
-    console.error('Chat function error', err);
+    console.error('Chat function error');
     return new Response(JSON.stringify({ error: 'Server error' }), {
       status: 500,
       headers: { 'Content-Type': 'application/json' }
