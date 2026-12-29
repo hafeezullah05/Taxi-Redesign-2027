@@ -64,3 +64,28 @@ test('local HTTP server serves website and blocks source secrets',async()=>{
   assert.equal((await fetch('http://127.0.0.1:'+port+'/api/chat')).status,404);
  }finally{server.kill()}
 });
+
+test('landmark journey renders both original fleet photographs, pauses, and replays', async()=>{
+ const listeners=new Map(), rendered=[], frames=new Map();let frameId=0;
+ const gradient={addColorStop(){}};
+ const context=new Proxy({}, {get(target,key){if(key==='createLinearGradient')return ()=>gradient;if(key==='drawImage')return (img,...args)=>rendered.push({src:img.src,args});return ()=>{}},set(){return true}});
+ function node(id){return {textContent:'',classList:{toggle(){}},addEventListener(type,fn){listeners.set(id+':'+type,fn)},setAttribute(){},getContext(){return context}}}
+ const nodes=new Map(), buttons=[node('benz'),node('touran')], slides=[node('slide0'),node('slide1')],steps=[node('step0'),node('step1'),node('step2')];
+ const get=id=>{if(!nodes.has(id))nodes.set(id,node(id));return nodes.get(id)};
+ const ctx=vm.createContext({
+  Image:class {constructor(){this.complete=true;this.naturalWidth=794;this.naturalHeight=596;}addEventListener(){}},
+  matchMedia:()=>({matches:true,addEventListener(){}}),
+  document:{getElementById:get,querySelectorAll:s=>s==='[data-vehicle]'?buttons:s==='[data-step]'?steps:slides,addEventListener(){}},
+  requestAnimationFrame:fn=>{frames.set(++frameId,fn);return frameId;},cancelAnimationFrame:id=>frames.delete(id),
+  CTS:{t:k=>k},Math
+ });
+ vm.runInContext(await readFile(new URL('../js/motion.js',import.meta.url),'utf8'),ctx);
+ assert.equal(frames.size,0,'reduced motion starts paused');
+ assert.ok(rendered.some(r=>r.src==='images/ludwig-night.jpg'));
+ assert.ok(rendered.some(r=>r.src==='images/benz-e-class.avif'));
+ listeners.get('touran:click')();
+ assert.ok(rendered.some(r=>r.src==='images/VW-Touran.webp'));
+ assert.equal(get('journeyModel').textContent,'Volkswagen Touran');
+ listeners.get('replayJourney:click')();assert.equal(frames.size,1);
+ listeners.get('motionToggle:click')();assert.equal(frames.size,0);
+});

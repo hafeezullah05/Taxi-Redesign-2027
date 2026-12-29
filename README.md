@@ -22,7 +22,7 @@ A separate, local-first redesign for the 2027 operating year. Folder name: **Tax
 
 ## What to review
 - Fleet header: the Mercedes E-Class and Volkswagen Touran use the original business assets; switch between vehicles or pause their motion.
-- Original animated street illustration: watch taxi arrive, passenger board, taxi depart. Use Pause or Replay. System reduced motion is respected at startup; Replay is an explicit opt-in.
+- Saarbrücken landmark scene: existing Ludwigskirche night photograph and alternating Mercedes-Benz / VW Touran fleet image assets. Watch the photographic car arrive, the animated passenger approach and board, and the car depart. The scene is a photo composite, not actual pickup footage. Use Pause or Replay. System reduced motion is respected at startup; Replay is an explicit opt-in.
 - German, English and French home page; German legal draft pages. Check mobile layout, accessibility, keyboard use and text in each language.
 - Five airport shortcuts from central Saarbrücken; select a card to populate the booking destination.
 - Fare estimator with day/night/Sunday/holiday tariff, waiting time and qualifying large-vehicle surcharge.
