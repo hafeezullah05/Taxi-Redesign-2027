@@ -12,7 +12,7 @@
   };
   const buttons = [...document.querySelectorAll('[data-airport-select]')];
   const photo = byId('airportPhoto'), toggle = byId('airportMotion'), reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let selected = 'SCN', paused = reduced.matches;
+  let selected = 'SCN', paused = reduced.matches, returning=false;
   const language = () => window.CTS?.lang || 'de';
   const translate = key => window.CTS?.t(key) || key;
   function minutes(value) {
@@ -40,12 +40,16 @@
     byId('airportCode').textContent=code;
     byId('airportSceneCode').textContent=code;
     byId('airportSceneLocation').textContent=d.location;
-    byId('airportRoadCode').textContent=code;
+    byId('airportRoadStart').textContent=returning?code:'SAARBRÜCKEN';
+    byId('airportRoadCode').textContent=returning?'SAARBRÜCKEN':code;
     byId('airportName').textContent=d.name;
     byId('airportSubtitle').textContent=d.subtitle;
     byId('airportDistance').textContent='≈ '+d.km+' km';
     byId('airportTime').textContent='≈ '+minutes(d.minutes);
     byId('airportPrice').textContent='≈ '+new Intl.NumberFormat(language()==='en'?'en-IE':language(),{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(d.price);
+    byId('airportRevealDistance').textContent=byId('airportDistance').textContent;
+    byId('airportRevealTime').textContent=byId('airportTime').textContent;
+    byId('airportRevealPrice').textContent=byId('airportPrice').textContent;
     const source=byId('airportPhotoSource'), license=byId('airportPhotoLicense');
     source.textContent=d.author;source.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(d.source);
     license.textContent=d.license;license.href=d.licenseUrl;
@@ -54,10 +58,20 @@
     if(changed)resetMotion();
   }
   buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset.airportSelect)));
+  function direction(value){
+    returning=value;section.classList.toggle('returning',returning);
+    ['airportTo','airportFrom'].forEach((id,i)=>{const active=Boolean(i)===returning;byId(id).classList.toggle('selected',active);byId(id).setAttribute('aria-pressed',String(active));});
+    select(selected,false);resetMotion();
+  }
+  byId('airportTo').addEventListener('click',()=>direction(false));
+  byId('airportFrom').addEventListener('click',()=>direction(true));
   byId('airportBook').addEventListener('click',()=>{
-    byId('dropoff').value=destinations[selected].booking;
+    const field=returning?'pickup':'dropoff',other=returning?'dropoff':'pickup';
+    byId(field).value=destinations[selected].booking;
+    // Do not leave the same airport in both fields when changing direction.
+    if(byId(other).value===destinations[selected].booking)byId(other).value='';
     location.hash='booking';
-    byId('pickup').focus({preventScroll:true});
+    byId(other).focus({preventScroll:true});
   });
   toggle.addEventListener('click',()=>{
     paused=!paused;

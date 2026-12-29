@@ -31,13 +31,19 @@ test('local frontend is non-live, all languages work and no network request is m
  const nodes=new Map();
  function node(id){if(!nodes.has(id))nodes.set(id,{value:({distance:'10',waiting:'0'}[id]||''),checked:false,hidden:false,textContent:'',classList:{toggle(){}},addEventListener(){},setAttribute(){},querySelector(){return node('button')},querySelectorAll(){return []}});return nodes.get(id)}
  let requestCount=0;
- const ctx=vm.createContext({console,URL,URLSearchParams,Intl,Date,Number,Object,Set,Math,Promise,setTimeout,CustomEvent:class{},location:{hostname:'localhost',protocol:'http:',href:'http://localhost:5173/?lang=en',search:'?lang=en'},history:{replaceState(){}},document:{getElementById:node,createElement:()=>node('preview'),body:{prepend(){}},documentElement:{},querySelectorAll(){return []},dispatchEvent(){}},window:{CT_CONFIG:{live:true}},fetch(){requestCount++;throw Error('Network forbidden')}});
+ const ctx=vm.createContext({console,URL,URLSearchParams,Intl,Date,Number,Object,Set,Math,Promise,setTimeout,CustomEvent:class{},location:{hostname:'localhost',protocol:'http:',href:'http://localhost:5173/?lang=en',search:'?lang=en'},history:{replaceState(){}},document:{getElementById:node,createElement:()=>node('preview'),body:{prepend(){}},documentElement:{},querySelectorAll(){return []},addEventListener(){},dispatchEvent(){}},window:{CT_CONFIG:{live:true}},fetch(){requestCount++;throw Error('Network forbidden')}});
  vm.runInContext(await readFile(new URL('../js/tariff.js',import.meta.url),'utf8'),ctx);
  vm.runInContext(await readFile(new URL('../js/redesign.js',import.meta.url),'utf8'),ctx);
  assert.equal(ctx.window.CTS.live,false);
  assert.equal(ctx.window.CTS.lang,'en');
- const valid={name:'Test',phone:'+49 1234567',pickup:'A',dropoff:'B',datetime:'2027-01-02T10:00',passengers:'2',vehicle:'',notes:''};
+ const future=new Date(Date.now()+86400000*2);const valid={name:'Test',phone:'+49 1234567',pickup:'A',dropoff:'B',datetime:ctx.window.CTS.berlinNow(future),passengers:'2',vehicle:'',notes:''};
  assert.equal(ctx.window.CTS.validated(valid),true);
+ assert.equal(ctx.window.CTS.normalizeDate('2027-02-30T12:00'),'');
+ assert.equal(ctx.window.CTS.normalizeDate('2027-01-02 12:00'),'2027-01-02T12:00');
+ assert.equal(ctx.window.CTS.validated({...valid,datetime:'2020-01-01T10:00'}),false);
+ assert.equal(ctx.window.CTS.validated({...valid,phone:'------'}),false);
+ assert.equal(ctx.window.CTS.berlinNow(new Date('2027-07-01T12:00Z')),'2027-07-01T14:00');
+
  assert.equal(ctx.window.CTS.validated({...valid,passengers:'5',vehicle:'Mercedes'}),false);
  assert.equal((await ctx.window.CTS.submitRide(valid)).demo,true);
  assert.equal(requestCount,0);
@@ -65,33 +71,22 @@ test('local HTTP server serves website and blocks source secrets',async()=>{
  }finally{server.kill()}
 });
 
-test('landmark journey renders both original fleet photographs, pauses, and replays', async()=>{
- const listeners=new Map(), rendered=[], frames=new Map();let frameId=0;
- const gradient={addColorStop(){}};
- const context=new Proxy({}, {get(target,key){if(key==='createLinearGradient')return ()=>gradient;if(key==='drawImage')return (img,...args)=>rendered.push({src:img.src,args});return ()=>{}},set(){return true}});
- function node(id){return {textContent:'',classList:{toggle(){}},addEventListener(type,fn){listeners.set(id+':'+type,fn)},setAttribute(){},getContext(){return context}}}
- const nodes=new Map(), buttons=[node('benz'),node('touran')], slides=[node('slide0'),node('slide1')],steps=[node('step0'),node('step1'),node('step2')];
- const get=id=>{if(!nodes.has(id))nodes.set(id,node(id));return nodes.get(id)};
- const ctx=vm.createContext({
-  Image:class {constructor(){this.complete=true;this.naturalWidth=794;this.naturalHeight=596;}addEventListener(){}},
-  matchMedia:()=>({matches:true,addEventListener(){}}),
-  document:{getElementById:get,querySelectorAll:s=>s==='[data-vehicle]'?buttons:s==='[data-step]'?steps:slides,addEventListener(){}},
-  requestAnimationFrame:fn=>{frames.set(++frameId,fn);return frameId;},cancelAnimationFrame:id=>frames.delete(id),
-  CTS:{t:k=>k},Math
- });
+test('landmark journey rotates real photo scenes, responds to selection and respects reduced motion',async()=>{
+ const listeners=new Map(),nodes=new Map(),timers=new Map();let seq=0;
+ function node(id){if(!nodes.has(id)){const classes=new Set();nodes.set(id,{textContent:'',hidden:false,classes,classList:{toggle(c,on){on?classes.add(c):classes.delete(c)},add(c){classes.add(c)},remove(c){classes.delete(c)}},addEventListener(e,fn){listeners.set(id+':'+e,fn)},setAttribute(k,v){this[k]=v},querySelector(){return node('car')}})}return nodes.get(id)}
+ const buttons=[node('benz'),node('touran')],slides=[node('slide0'),node('slide1')],places=Array.from({length:7},(_,i)=>node('place'+i)),photos=Array.from({length:7},(_,i)=>node('photo'+i));
+ const reduced={matches:true,addEventListener(e,fn){listeners.set('reduced:'+e,fn)}};
+ const ctx=vm.createContext({window:{CTS:{t:k=>k}},matchMedia:()=>reduced,document:{getElementById:node,querySelectorAll:s=>({'[data-vehicle]':buttons,'.vehicle-slide':slides,'[data-landmark-select]':places,'[data-landmark-photo]':photos}[s]),addEventListener(e,fn){listeners.set('document:'+e,fn)}},setInterval:fn=>{timers.set(++seq,fn);return seq},clearInterval:id=>timers.delete(id)});
  vm.runInContext(await readFile(new URL('../js/motion.js',import.meta.url),'utf8'),ctx);
- assert.equal(frames.size,0,'reduced motion starts paused');
- assert.ok(rendered.some(r=>r.src==='images/ludwig-night.jpg'));
- assert.ok(rendered.some(r=>r.src==='images/benz-e-class.avif'));
- assert.ok(rendered.some(r=>r.src==='images/logo png.png'),'Mercedes door decal rendered');
- listeners.get('touran:click')();
- assert.ok(rendered.some(r=>r.src==='images/VW-Touran.webp'));
- assert.ok(rendered.slice(-5).some(r=>r.src==='images/logo png.png'),'Touran door decal rendered');
- assert.equal(get('journeyModel').textContent,'Volkswagen Touran');
- listeners.get('replayJourney:click')();assert.equal(frames.size,1);
- listeners.get('motionToggle:click')();assert.equal(frames.size,0);
+ assert.equal(timers.size,0);assert.equal(node('journeyMotion')['aria-pressed'],'true');assert.equal(node('journeyLandmarkName').textContent,'Ludwigskirche');
+ listeners.get('touran:click')();assert.equal(buttons[1]['aria-pressed'],'true');
+ listeners.get('place5:click')();assert.equal(node('journeyLandmarkName').textContent,'Europa-Galerie');
+ listeners.get('place6:click')();assert.equal(node('journeyLandmarkName').textContent,'Saarbrücken-Burbach');
+ listeners.get('place2:click')();assert.equal(node('journeyLandmarkName').textContent,'Alte Brücke');assert.equal(photos[2]['aria-hidden'],'false');assert.match(node('journeyCreditSource').href,/commons.wikimedia.org/);
+ listeners.get('replayJourney:click')();assert.equal(node('journeyMotion')['aria-pressed'],'false');assert.equal(node('journeyLandmarkName').textContent,'Ludwigskirche');
+ listeners.get('car:animationiteration')({animationName:'city-ride'});assert.equal(node('journeyLandmarkName').textContent,'St. Johanner Markt');
+ listeners.get('journeyMotion:click')();assert.equal(node('journeyMotion')['aria-pressed'],'true');assert.ok(node('cityJourney').classes.has('motion-paused'));
 });
-
 test('airport experience selects each real destination, updates estimates and booking, and honors reduced motion',async()=>{
  const nodes=new Map(), listeners=new Map(), classes=new Set(), calls={focused:false};
  const makeNode=id=>({textContent:'',src:'',href:'',value:'',alt:'',classList:{add(c){classes.add(c)},remove(c){classes.delete(c)},toggle(c,active){if(active)classes.add(c);else classes.delete(c)}},setAttribute(name,value){this[name]=value},addEventListener(type,fn){listeners.set(id+':'+type,fn)},focus(){calls.focused=true},getContext(){return new Proxy({}, {get(){return ()=>{}},set(){return true}})}});
@@ -112,6 +107,12 @@ test('airport experience selects each real destination, updates estimates and bo
  listeners.get('FRA:click')(); listeners.get('airportBook:click')();
  assert.equal(get('dropoff').value,'Frankfurt Main Airport (FRA)');
  assert.equal(location.hash,'booking');assert.equal(calls.focused,true);
+ assert.equal(get('airportRevealDistance').textContent,get('airportDistance').textContent);
+ assert.equal(get('airportRevealTime').textContent,get('airportTime').textContent);
+ assert.equal(get('airportRevealPrice').textContent,get('airportPrice').textContent);
+ listeners.get('airportFrom:click')();listeners.get('airportBook:click')();
+ assert.equal(get('airportRoadStart').textContent,'FRA');assert.equal(get('airportRoadCode').textContent,'SAARBRÜCKEN');
+ assert.equal(get('pickup').value,'Frankfurt Main Airport (FRA)');assert.equal(get('dropoff').value,'');
  listeners.get('airportMotion:click')();
  assert.equal(get('airportMotion')['aria-pressed'],'false');assert.ok(classes.has('motion-opt-in'));
 });
@@ -120,8 +121,8 @@ test('airport experience selects each real destination, updates estimates and bo
 test('all fleet and airport vehicle images include the original logo door decal',async()=>{
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
  const branded=[...html.matchAll(/<span class="branded-car branded-car--(?:benz|touran)">[\s\S]*?<span class="car-decal" aria-hidden="true"><img src="images\/logo%20png.png" alt=""><\/span>(?:<span class="airport-wheel[^"]*"><\/span>)*<\/span>/g)];
- assert.equal(branded.length,5,'two hero cars, two fleet cards and airport transfer');
- assert.equal((html.match(/class="car-photo"/g)||[]).length,5);
+ assert.equal(branded.length,6,'two hero cars, two fleet cards, city and airport transfers');
+ assert.equal((html.match(/class="car-photo"/g)||[]).length,6);
 });
 
 test('airport route keeps the side-on fleet car horizontal and respects motion preferences',async()=>{
@@ -133,4 +134,65 @@ test('airport route keeps the side-on fleet car horizontal and respects motion p
  assert.match(css,/airport-wheel-spin/);
  assert.match(css,/prefers-reduced-motion:reduce[\s\S]*?airport-route-plane/);
  assert.doesNotMatch(html,/id="airportPlane"/);
+});
+
+test('paint-like transparent branding and horizontal city ride',async()=>{
+ const css=await readFile(new URL('../css/2027.css',import.meta.url),'utf8');
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(css,/\.branded-car \.car-decal\{[^}]*background:transparent/);
+ assert.match(css,/mix-blend-mode:multiply/);
+ assert.match(css,/mask:url\('\.\.\/images\/logo%20png\.png'\)/);
+ assert.match(css,/@keyframes city-ride\{[^}]*left:/);
+ assert.equal([...html.matchAll(/data-landmark-photo=/g)].length,7);
+ assert.doesNotMatch(html,/journeyCanvas/);
+});
+
+
+test('booking is prioritized, familiar local places and FAQ remain actionable',async()=>{
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const css=await readFile(new URL('../css/2027.css',import.meta.url),'utf8');
+ assert.ok(html.indexOf('id="booking"')<html.indexOf('id="journey"'));
+ for(const place of ['Saarbrücken Hauptbahnhof','Europa-Galerie, Trierer Straße 1, Saarbrücken','Apartment Club, Bahnhofstraße 37, Saarbrücken','Saarbrücken-Burbach']){
+  assert.ok(html.includes('data-place="'+place+'"'),place);
+ }
+ assert.match(html,/id="bookingNova"/);assert.match(html,/class="mobile-actions"/);assert.match(html,/id="faq"/);
+ assert.match(css,/@keyframes airport-reveal/);assert.match(css,/prefers-reduced-motion:reduce[\s\S]*airport-reveal-grid/);
+});
+
+test('Nova local ride flow collects a valid date, builds review and never submits automatically',async()=>{
+ const listeners=new Map(),nodes=new Map();let sends=0;
+ function node(id){if(!nodes.has(id))nodes.set(id,{children:[],textContent:'',value:'',type:'text',hidden:false,disabled:false,setAttribute(k,v){this[k]=v},removeAttribute(k){delete this[k]},focus(){},append(...children){this.children.push(...children)},replaceChildren(){this.children=[]},remove(){},addEventListener(e,fn){listeners.set(id+':'+e,fn)},querySelector(){return node('formButton')}});return nodes.get(id)}
+ let elem=0;const CTS={lang:'en',live:false,t:k=>k,berlinNow:()=> '2027-01-01T00:00',normalizeDate:v=>v,validated:d=>!!d.name&&!!d.phone&&!!d.pickup&&!!d.dropoff&&!!d.datetime&&!!d.passengers,submitRide:async()=>{sends++;return {demo:true}}};
+ const ctx=vm.createContext({CTS,document:{getElementById:node,createElement:()=>node('dynamic'+(++elem)),addEventListener(){}},location:{hash:''},Math,Number});
+ vm.runInContext(await readFile(new URL('../js/nova.js',import.meta.url),'utf8'),ctx);
+ listeners.get('bookingNova:click')();assert.equal(node('novaPanel').hidden,false);
+ node('novaStart').onclick();
+ const quick=node('novaMessages').children.find(e=>e.className==='nova-quick');quick.children[0].onclick();
+ const input=node('novaInput'),advance=value=>{input.value=value;listeners.get('novaForm:submit')({preventDefault(){}})};
+ advance('Saarbrücken Hbf');advance('Europa-Galerie');assert.equal(input.type,'datetime-local');
+ advance('2027-01-02T12:30');assert.equal(input.type,'number');advance('2');advance('Test Customer');advance('+49123456789');
+ const review=node('novaReview');assert.equal(review.hidden,false);assert.equal(sends,0);assert.match(review.children[1].textContent,/2027-01-02T12:30/);
+ await review.children.find(c=>c.textContent==='Send request now').onclick();assert.equal(sends,1);
+});
+
+test('quick contact menu, scroll-to-top, and real contact links work without network calls',async()=>{
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const block=html.slice(html.indexOf('id="quickContact"'),html.indexOf('id="novaLaunch"'));
+ assert.match(block,/href="https:\/\/wa.me\/4915560777077"/);
+ assert.match(block,/href="tel:\+4915560777077"/);
+ assert.match(block,/href="mailto:citytaxisaarbruecken@gmail.com"/);
+ const events=new Map(),nodes=new Map();let scrolled=null,reduce=false;
+ function node(id){if(!nodes.has(id))nodes.set(id,{hidden:['quickContactMenu','novaPanel','backToTop'].includes(id),focus(){this.focused=true},setAttribute(k,v){this[k]=v},addEventListener(e,fn){events.set(id+':'+e,fn)},contains(t){return t===node('quickContactToggle')},querySelectorAll(){return [node('whatsapp'),node('call'),node('email')]},click(){this.hidden=true}});return nodes.get(id)}
+ const win={scrollY:0,innerHeight:800,addEventListener(e,fn){events.set('window:'+e,fn)},scrollTo(v){scrolled=v},matchMedia:()=>({matches:reduce})};
+ const ctx=vm.createContext({window:win,document:{getElementById:node,querySelector:()=>node('brand'),addEventListener(e,fn){events.set('document:'+e,fn)}},Math});
+ vm.runInContext(await readFile(new URL('../js/quick-actions.js',import.meta.url),'utf8'),ctx);
+ const menu=node('quickContactMenu'),toggle=node('quickContactToggle'),top=node('backToTop');
+ assert.equal(menu.hidden,true);assert.equal(top.hidden,true);
+ events.get('quickContactToggle:click')();assert.equal(menu.hidden,false);assert.equal(toggle['aria-expanded'],'true');
+ events.get('document:keydown')({key:'Escape',preventDefault(){}});assert.equal(menu.hidden,true);assert.equal(toggle.focused,true);
+ events.get('quickContactToggle:click')();events.get('document:click')({target:node('outside')});assert.equal(menu.hidden,true);
+ events.get('quickContactToggle:click')();events.get('whatsapp:click')();assert.equal(menu.hidden,true);
+ win.scrollY=700;events.get('window:scroll')();assert.equal(top.hidden,false);
+ events.get('backToTop:click')();assert.equal(scrolled.top,0);assert.equal(scrolled.behavior,'smooth');
+ reduce=true;events.get('backToTop:click')();assert.equal(scrolled.behavior,'instant');assert.equal(node('brand').focused,true);
 });

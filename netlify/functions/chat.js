@@ -71,7 +71,7 @@ BOOKING A RIDE: If a customer wants to book a ride, help them complete the booki
 - Phone number
 - Pickup location
 - Drop-off location
-- Requested date & time
+- Requested date & time (Europe/Berlin; clarify exact date and time, return YYYY-MM-DDTHH:mm)
 - Number of passengers
 - Preferred vehicle: VW Touran (capacity must be confirmed) or Mercedes-Benz E-Klasse 200 (up to 4 passengers, executive) — ask if not obvious from passenger count, but don't push if they have no preference
 - Notes (optional) — flight number, luggage, child seat, or anything else relevant
@@ -94,7 +94,7 @@ const BOOKING_TOOL = {
       phone: { type: 'string', description: 'Customer contact phone number' },
       pickup: { type: 'string', description: 'Pickup address or location' },
       dropoff: { type: 'string', description: 'Drop-off address or destination' },
-      datetime: { type: 'string', description: 'Requested pickup date and time, as stated by the customer' },
+      datetime: { type: 'string', description: 'Requested pickup date and time in Europe/Berlin local time, normalized to YYYY-MM-DDTHH:mm. Ask for clarification if ambiguous.' },
       passengers: { type: 'string', description: 'Number of passengers' },
       vehicle: { type: 'string', description: 'Preferred vehicle: "VW Touran" or "Mercedes-Benz E-Klasse 200". Omit if the customer has no preference.' },
       notes: { type: 'string', description: 'Optional notes — flight number, luggage, child seat, or anything else relevant. Omit if none.' }
@@ -170,7 +170,7 @@ export default async (req) => {
   }
 
   const messages = history
-    .slice(-6)
+    .slice(-18)
     .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
     .map((m) => ({ role: m.role, content: m.content.slice(0, 1000) }));
   messages.push({ role: 'user', content: message });

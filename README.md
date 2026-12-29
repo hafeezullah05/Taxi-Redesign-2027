@@ -22,7 +22,7 @@ A separate, local-first redesign for the 2027 operating year. Folder name: **Tax
 
 ## What to review
 - Fleet header: the Mercedes E-Class and Volkswagen Touran use the original business assets; switch between vehicles or pause their motion.
-- Saarbrücken landmark scene: existing Ludwigskirche night photograph and alternating Mercedes-Benz / VW Touran fleet image assets. Watch the photographic car arrive, the animated passenger approach and board, and the car depart. The scene is a photo composite, not actual pickup footage. Use Pause or Replay. System reduced motion is respected at startup; Replay is an explicit opt-in.
+- Saarbrücken landmark scene: Ludwigskirche, St. Johanner Markt, Alte Brücke and Saarbrücker Schloss. The side-on Touran arrives, pauses for pickup and departs in a separate illustrated road timeline, with rotating wheels and landmark changes. No cartoon passenger or simulated real footage. Use Pause or Replay; reduced motion is respected.
 - German, English and French home page; German legal draft pages. Check mobile layout, accessibility, keyboard use and text in each language.
 - Five airport shortcuts from central Saarbrücken; select a card to populate the booking destination.
 - Fare estimator with day/night/Sunday/holiday tariff, waiting time and qualifying large-vehicle surcharge.
@@ -100,4 +100,32 @@ The airport selector uses five real, locally hosted archival photographs from Wi
 | ETZ | [Aeroport Metz-Nancy3.jpg](https://commons.wikimedia.org/wiki/File:Aeroport_Metz-Nancy3.jpg) — Ske | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 
 ## Fleet livery
-The City Taxi Saarbrücken logo supplied by the owner matches the higher-resolution logo already included in the repository. The website renders this logo as a door decal on both original fleet photographs in the hero, fleet cards, Saarbrücken journey and airport transfer animation. The dark Touran uses a light decal background for readability. These are illustrative branded composites, not new photos of physically signwritten vehicles.
+The City Taxi Saarbrücken logo supplied by the owner matches the higher-resolution logo already included in the repository. The website renders this logo as a door decal on both original fleet photographs in the hero and fleet cards, and on the side-profile Touran in the Saarbrücken journey and airport transfer animations. The dark Touran uses warm-white lettering, the silver Mercedes uses the original dark lettering, and both use transparent paint-like placement without a rectangular backing. These are illustrative branded composites, not new photos of physically signwritten vehicles.
+
+## Saarbrücken landmark photography
+The original Ludwigskirche image is retained. The other photos are locally hosted Commons previews displayed with responsive cropping only.
+
+| Landmark | Author and source | License |
+|---|---|---|
+| St. Johanner Markt | [AnRo0002](https://commons.wikimedia.org/wiki/File:20130829St_Johanner_Markt.jpg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Alte Brücke | [Flocci Nivis](https://commons.wikimedia.org/wiki/File:20201019_Alte_Br%C3%BCcke_Saarbr%C3%BCcken.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Saarbrücker Schloss | [EpsilonEridani](https://commons.wikimedia.org/wiki/File:Saarbruecken_Schloss_2024.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+### Additional local destinations and photos
+| Landmark | Author and source | License |
+|---|---|---|
+| Saarbrücken Hauptbahnhof | [LoKiLeCh](https://commons.wikimedia.org/wiki/File:Saarbr%C3%BCcken_HPF.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Europa-Galerie | [Dguendel](https://commons.wikimedia.org/wiki/File:Saarbr%C3%BCcken,_the_Europa_Galerie-1.jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| Bahnhof Saarbrücken-Burbach | [Stefan Oemisch](https://commons.wikimedia.org/wiki/File:BurbachBf.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+
+Apartment Club is a booking shortcut, not an illustrated partner business. The address, Bahnhofstraße 37, is sourced from [the club's official website](https://apartmentclub.de/); the Europa-Galerie address (Trierer Straße 1) is sourced from [Saarbrücken Tourism](https://tourismus.saarbruecken.de/besuchen/sehenswuerdigkeiten/bergwerksdirektion). No club photo is used. Place shortcuts are editable destination text, not live routing or a booking confirmation.
+
+### Customer journey review
+- Booking directly follows the hero and trust band. A mobile action tray gives call, request and Nova access without two floating overlays.
+- Ride details precede contact details; optional preferences and notes are collapsed but remain accessible.
+- The airport direction control pre-fills pickup or destination; its animation reveals distance, time and estimated price along the route. Prices remain non-binding planning estimates.
+- Nova can be opened from booking; in local demo mode it guides customers with typed date/time and passenger controls. The live API remains disabled until release approval. Its bounded context now retains up to 18 recent messages to reduce lost fields during a multi-turn request.
+- All changes remain in the local review workspace. A real mobile/desktop browser audit, live delivery test, German legal review, production SEO and operator confirmation remain prerequisites for deployment.
+
+### Quick contact and page navigation
+The fixed contact control exposes WhatsApp, phone and email on both desktop and mobile. Its popup closes on selection, outside click or Escape. No external service is contacted until the customer selects its link. A back-to-top button appears after scrolling, and honors the user's reduced-motion preference.
