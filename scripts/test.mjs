@@ -89,3 +89,27 @@ test('landmark journey renders both original fleet photographs, pauses, and repl
  listeners.get('replayJourney:click')();assert.equal(frames.size,1);
  listeners.get('motionToggle:click')();assert.equal(frames.size,0);
 });
+
+test('airport experience selects each real destination, updates estimates and booking, and honors reduced motion',async()=>{
+ const nodes=new Map(), listeners=new Map(), classes=new Set(), calls={focused:false};
+ const makeNode=id=>({textContent:'',src:'',href:'',value:'',alt:'',classList:{add(c){classes.add(c)},remove(c){classes.delete(c)},toggle(c,active){if(active)classes.add(c);else classes.delete(c)}},setAttribute(name,value){this[name]=value},addEventListener(type,fn){listeners.set(id+':'+type,fn)},focus(){calls.focused=true},getContext(){return new Proxy({}, {get(){return ()=>{}},set(){return true}})}});
+ const get=id=>{if(!nodes.has(id))nodes.set(id,makeNode(id));return nodes.get(id)};
+ const buttons=['SCN','LUX','HHN','FRA','ETZ'].map(code=>Object.assign(makeNode(code),{dataset:{airportSelect:code}}));
+ const section=get('section'),location={hash:''},ctx=vm.createContext({window:{CTS:{lang:'en',t:k=>k}},document:{querySelector:()=>section,querySelectorAll:()=>buttons,getElementById:get,addEventListener(){}},matchMedia:()=>({matches:true,addEventListener(){}}),location,Intl,Object,Math});
+ vm.runInContext(await readFile(new URL('../js/airports.js',import.meta.url),'utf8'),ctx);
+ assert.equal(get('airportName').textContent,'Saarbrücken');
+ assert.equal(get('airportMotion')['aria-pressed'],'true');
+ for(const [code,name,price] of [['LUX','Luxembourg',280],['HHN','Frankfurt-Hahn',300],['FRA','Frankfurt Main',480],['ETZ','Metz-Nancy',245],['SCN','Saarbrücken',45]]){
+  listeners.get(code+':click')();
+  assert.equal(get('airportName').textContent,name);
+  assert.equal(get('airportPhoto').src,'images/airports/'+code.toLowerCase()+'.jpg');
+  assert.match(get('airportPrice').textContent,new RegExp(String(price)));
+  assert.match(get('airportPhotoSource').href,/commons.wikimedia.org/);
+  assert.match(get('airportPhotoLicense').href,/creativecommons.org/);
+ }
+ listeners.get('FRA:click')(); listeners.get('airportBook:click')();
+ assert.equal(get('dropoff').value,'Frankfurt Main Airport (FRA)');
+ assert.equal(location.hash,'booking');assert.equal(calls.focused,true);
+ listeners.get('airportMotion:click')();
+ assert.equal(get('airportMotion')['aria-pressed'],'false');assert.ok(classes.has('motion-opt-in'));
+});

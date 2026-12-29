@@ -87,3 +87,14 @@ https://www.gesetze-im-internet.de/ttdsg/__25.html
 https://eur-lex.europa.eu/eli/reg/2016/679/oj
 https://eur-lex.europa.eu/eli/reg/2024/1689/oj
 https://www.bundesfachstelle-barrierefreiheit.de/DE/Barrierefreiheitsstaerkungsgesetz/barrierefreiheitsstaerkungsgesetz
+
+## Airport photo experience
+The airport selector uses five real, locally hosted archival photographs from Wikimedia Commons. The animated aircraft and fleet vehicle are illustrative overlays, not live airport footage or flight tracking. The photographs may show an earlier configuration of the respective airport; the transfer prices and drive times remain estimates. Credit and license links appear in the photo panel for every selected airport. Each photo is distributed under its original license; it has been obtained as a resized preview and displayed with responsive cropping only.
+
+| Airport | Photo and author | License |
+|---|---|---|
+| SCN | [Saarbrücken - Flughafen - SCN - Terminal.JPG](https://commons.wikimedia.org/wiki/File:Saarbr%C3%BCcken_-_Flughafen_-_SCN_-_Terminal.JPG) — Kleinblittersdorfer | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| LUX | [Luxembourg-Findel International Airport, April 2017-101.jpg](https://commons.wikimedia.org/wiki/File:Luxembourg-Findel_International_Airport,_April_2017-101.jpg) — Jwh | [CC BY-SA 3.0 Luxembourg](https://creativecommons.org/licenses/by-sa/3.0/lu/) |
+| HHN | [Flughafen Frankfurt-Hahn.jpg](https://commons.wikimedia.org/wiki/File:Flughafen_Frankfurt-Hahn.jpg) — 123FB | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| FRA | [Terminal 3, Frankfurt (LRM 20240515 063741-RR).jpg](https://commons.wikimedia.org/wiki/File:Terminal_3,_Frankfurt_(LRM_20240515_063741-RR).jpg) — Matti Blume | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| ETZ | [Aeroport Metz-Nancy2.jpg](https://commons.wikimedia.org/wiki/File:Aeroport_Metz-Nancy2.jpg) — Ske | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
