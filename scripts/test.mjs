@@ -6,6 +6,7 @@ import vm from 'node:vm';
 import {setTimeout as delay} from 'node:timers/promises';
 import chat from '../netlify/functions/chat.js';
 import notify from '../netlify/functions/notify.js';
+import places from '../netlify/functions/places.js';
 await import('../js/tariff.js');
 
 test('2027 regulated tariff, day and night, waiting and surcharge',()=>{
@@ -68,6 +69,7 @@ test('local HTTP server serves website and blocks source secrets',async()=>{
   assert.equal((await fetch('http://127.0.0.1:'+port+'/.git/config')).status,404);
   assert.equal((await fetch('http://127.0.0.1:'+port+'/.env.example')).status,404);
   assert.equal((await fetch('http://127.0.0.1:'+port+'/api/chat')).status,404);
+  assert.deepEqual(await (await fetch('http://127.0.0.1:'+port+'/api/places')).json(),{enabled:false});
  }finally{server.kill()}
 });
 
@@ -111,6 +113,7 @@ test('airport experience selects each real destination, updates estimates and bo
  assert.equal(get('airportRevealTime').textContent,get('airportTime').textContent);
  assert.equal(get('airportRevealPrice').textContent,get('airportPrice').textContent);
  listeners.get('airportFrom:click')();listeners.get('airportBook:click')();
+ assert.equal(get('passOrigin').textContent,'FRA');assert.equal(get('airportCode').textContent,'SB');
  assert.equal(get('airportRoadStart').textContent,'FRA');assert.equal(get('airportRoadCode').textContent,'SAARBRÜCKEN');
  assert.equal(get('pickup').value,'Frankfurt Main Airport (FRA)');assert.equal(get('dropoff').value,'');
  listeners.get('airportMotion:click')();
@@ -183,6 +186,7 @@ test('quick contact menu, scroll-to-top, and real contact links work without net
  assert.match(block,/href="mailto:citytaxisaarbruecken@gmail.com"/);
  const events=new Map(),nodes=new Map();let scrolled=null,reduce=false;
  function node(id){if(!nodes.has(id))nodes.set(id,{hidden:['quickContactMenu','novaPanel','backToTop'].includes(id),focus(){this.focused=true},setAttribute(k,v){this[k]=v},addEventListener(e,fn){events.set(id+':'+e,fn)},contains(t){return t===node('quickContactToggle')},querySelectorAll(){return [node('whatsapp'),node('call'),node('email')]},click(){this.hidden=true}});return nodes.get(id)}
+ let footerTop=2000,docked=false;node('contact').getBoundingClientRect=()=>({top:footerTop});node('footerDock').classList={toggle(name,value){docked=value}};
  const win={scrollY:0,innerHeight:800,addEventListener(e,fn){events.set('window:'+e,fn)},scrollTo(v){scrolled=v},matchMedia:()=>({matches:reduce})};
  const ctx=vm.createContext({window:win,document:{getElementById:node,querySelector:()=>node('brand'),addEventListener(e,fn){events.set('document:'+e,fn)}},Math});
  vm.runInContext(await readFile(new URL('../js/quick-actions.js',import.meta.url),'utf8'),ctx);
@@ -192,7 +196,30 @@ test('quick contact menu, scroll-to-top, and real contact links work without net
  events.get('document:keydown')({key:'Escape',preventDefault(){}});assert.equal(menu.hidden,true);assert.equal(toggle.focused,true);
  events.get('quickContactToggle:click')();events.get('document:click')({target:node('outside')});assert.equal(menu.hidden,true);
  events.get('quickContactToggle:click')();events.get('whatsapp:click')();assert.equal(menu.hidden,true);
- win.scrollY=700;events.get('window:scroll')();assert.equal(top.hidden,false);
+ win.scrollY=700;events.get('window:scroll')();assert.equal(top.hidden,false);assert.equal(docked,false);
+ footerTop=600;events.get('window:scroll')();assert.equal(docked,true);footerTop=2000;events.get('window:scroll')();assert.equal(docked,false);
  events.get('backToTop:click')();assert.equal(scrolled.top,0);assert.equal(scrolled.behavior,'smooth');
  reduce=true;events.get('backToTop:click')();assert.equal(scrolled.behavior,'instant');assert.equal(node('brand').focused,true);
+});
+
+test('Places API is opt-in, rejects cross-origin requests and only sends address queries to Google',async()=>{
+ const oldEnabled=process.env.CTS_PLACES_ENABLED,oldKey=process.env.GOOGLE_PLACES_API_KEY,oldFetch=globalThis.fetch;
+ const url='https://example.test/api/places';
+ const make=(input='Trierer Straße',origin='https://example.test')=>new Request(url,{method:'POST',headers:{origin,'Content-Type':'application/json'},body:JSON.stringify({input,lang:'de'})});
+ try{
+  process.env.CTS_PLACES_ENABLED='false';delete process.env.GOOGLE_PLACES_API_KEY;
+  assert.deepEqual(await (await places(new Request(url))).json(),{enabled:false});
+  assert.equal((await places(make())).status,503);
+  process.env.CTS_PLACES_ENABLED='true';process.env.GOOGLE_PLACES_API_KEY='mock-key';
+  assert.equal((await places(make('Trierer Straße','https://other.example'))).status,403);
+  assert.equal((await places(make('ab'))).status,400);
+  globalThis.fetch=async (target,options)=>{
+   assert.equal(target,'https://places.googleapis.com/v1/places:autocomplete');
+   assert.equal(options.headers['X-Goog-Api-Key'],'mock-key');
+   assert.equal(options.headers['X-Goog-FieldMask'],'suggestions.placePrediction.text.text');
+   const body=JSON.parse(options.body);assert.equal(body.input,'Trierer Straße');assert.equal(body.languageCode,'de');assert.equal(body.locationBias.circle.radius,50000);
+   return Response.json({suggestions:[{placePrediction:{text:{text:'Trierer Straße, Saarbrücken'}}}]});
+  };
+  const result=await places(make());assert.equal(result.status,200);assert.deepEqual(await result.json(),{suggestions:['Trierer Straße, Saarbrücken']});
+ }finally{globalThis.fetch=oldFetch;if(oldEnabled===undefined)delete process.env.CTS_PLACES_ENABLED;else process.env.CTS_PLACES_ENABLED=oldEnabled;if(oldKey===undefined)delete process.env.GOOGLE_PLACES_API_KEY;else process.env.GOOGLE_PLACES_API_KEY=oldKey}
 });

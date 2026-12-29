@@ -129,3 +129,15 @@ Apartment Club is a booking shortcut, not an illustrated partner business. The a
 
 ### Quick contact and page navigation
 The fixed contact control exposes WhatsApp, phone and email on both desktop and mobile. Its popup closes on selection, outside click or Escape. No external service is contacted until the customer selects its link. A back-to-top button appears after scrolling, and honors the user's reduced-motion preference.
+
+### Optional Google Places address suggestions
+Local destinations work without a key. Google Places (New) is disabled by default and requires a separate billing-enabled, API-restricted server key. Enable the Places API (New), set a daily quota/budget alerts, restrict the key to that API and use appropriate server IP restrictions where available. Never put the key into JavaScript or Git. In Netlify configure `GOOGLE_PLACES_API_KEY` and `CTS_PLACES_ENABLED=true` only after reviewing the privacy notice and Google terms. Mac local testing (zsh):
+```sh
+read -s "GOOGLE_PLACES_API_KEY?Google Places API key: "
+export GOOGLE_PLACES_API_KEY
+export CTS_PLACES_ENABLED=true
+npm run dev
+```
+Google receives address queries only when the customer enables suggestions. The preview does not submit bookings. Google integration is a paid external service; manual entry remains available.
+
+Fleet background: [Alte Brücke Saarbrücken](https://commons.wikimedia.org/wiki/File:20201019_Alte_Br%C3%BCcke_Saarbr%C3%BCcken.jpg), Flocci Nivis, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped by browser with color overlay.

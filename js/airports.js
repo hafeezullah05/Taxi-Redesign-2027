@@ -37,7 +37,10 @@
     const changed=selected!==code;selected=code;
     if(changed)photo.src='images/airports/'+d.photo+'.jpg';
     photo.alt=({de:'Reale Aufnahme: ',en:'Real airport photograph: ',fr:'Photo réelle : '}[language()]||'')+d.subtitle;
-    byId('airportCode').textContent=code;
+    byId('airportCode').textContent=returning?'SB':code;
+    byId('passOrigin').textContent=returning?code:'SB';
+    byId('passOriginName').textContent=returning?d.name+' Airport':'Saarbrücken';
+    byId('passDestinationName').textContent=returning?'Saarbrücken':d.name+' Airport';
     byId('airportSceneCode').textContent=code;
     byId('airportSceneLocation').textContent=d.location;
     byId('airportRoadStart').textContent=returning?code:'SAARBRÜCKEN';
