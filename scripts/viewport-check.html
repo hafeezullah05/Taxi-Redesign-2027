@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>City Taxi layout checks</title>
+<style>body{font:15px system-ui;background:#eee;color:#15231f;margin:12px}iframe{display:block;border:0;margin:0 auto}pre{white-space:pre-wrap}header{display:flex;align-items:center;gap:12px;padding:4px 0 12px}button,select{padding:9px}</style>
+<header><button id="run">Run all checks</button><select id="size" aria-label="Screen size"></select><select id="lang" aria-label="Language"><option>en</option><option>de</option><option>fr</option><option>tr</option><option>ar</option></select><select id="section" aria-label="Section"><option>home</option><option>journey</option><option>services</option><option>airports</option><option>booking</option><option>fares</option><option>rates</option><option>payment</option><option>reviews</option><option>faq</option><option>contact</option></select></header>
+<pre id="output" role="status"></pre>
+<iframe title="Local layout review" id="site"></iframe>
+<script>
+const sizes=[[320,568],[360,800],[375,667],[390,844],[393,873],[402,874],[412,915],[430,932],[440,956],[520,780],[600,960],[768,1024],[820,1180],[834,1194],[844,390],[932,430],[960,768],[1024,1366],[1180,820],[1280,800],[1440,900],[1920,1080]];
+const $=id=>document.getElementById(id),frame=$('site'),log=$('output');
+sizes.forEach(([w,h],i)=>$('size').add(new Option(w+' × '+h,i,false,w===390)));
+function resize([w,h]){frame.width=w;frame.height=h}
+function load(lang,section){return new Promise(resolve=>{frame.onload=()=>resolve(frame.contentDocument);frame.src=(lang==='de'?'/':'/'+lang+'/')+'?review='+Date.now()+'#'+section})}
+async function view(){resize(sizes[$('size').value]);await load($('lang').value,$('section').value)}
+for(const id of ['lang','size','section'])$(id).onchange=view;
+view();
+$('run').onclick=async()=>{
+ const problems=new Map();let count=0;
+ const record=(key,tag)=>{if(!problems.has(key))problems.set(key,[]);problems.get(key).push(tag)};
+ const controls=[...document.querySelectorAll('header>*')];controls.forEach(x=>x.disabled=true);
+ try{
+ const languages=['en','de','fr','tr','ar'];
+ for(const lang of languages){
+  const doc=await load(lang,'rates');
+  if(doc.documentElement.lang!==lang||doc.getElementById('submitBooking').disabled)throw Error('Missing language or JS startup: '+lang);
+  const el=id=>doc.getElementById(id);
+  for(const dimensions of sizes){
+   resize(dimensions);
+   await new Promise(requestAnimationFrame);
+   const tag=lang+' '+dimensions[0],root=doc.documentElement;
+   if(el('ratesPanel').hidden)throw Error('Missing tariff table');
+   for(const cell of doc.querySelectorAll('.rate-table th,.rate-table td')){
+    if(cell.scrollWidth>cell.clientWidth+1)record('Rate text overflow '+cell.textContent,tag);
+   }
+   if(root.scrollWidth>root.clientWidth+1)record('Page overflow',tag);
+   for(const node of doc.querySelectorAll('h1,h2,h3,.contact-list a,.driver-invite,.footer-bottom,.faq-list summary,button,.mobile-book,.nav,.stage-footer,.booking-card,.service-plan,.payment-method,.airport-detail,.footer-column,.fare-card,.form-grid,.journey-places,.fare-total,.mobile-actions,.stage-type,.section-heading,.hero-actions,.review-actions,.review-board,.hero-nova')){
+    if(!node.classList.contains('sr-only')&&node.clientWidth&&node.scrollWidth>node.clientWidth+2)record('Clipped '+(node.id||node.className||node.tagName)+' '+node.textContent.trim().slice(0,14),tag);
+   }
+   for(const [a,b] of [['.stage-type','.stage-footer'],['.stage-top','.stage-type'],['.nav .brand','.nav-actions']]){
+    const first=doc.querySelector(a).getBoundingClientRect(),second=doc.querySelector(b).getBoundingClientRect();
+    if(first.bottom>second.top+1&&second.bottom>first.top+1&&first.right>second.left+1&&second.right>first.left+1)record('Overlap '+a+' '+b,tag);
+   }
+   const actions=doc.querySelector('.mobile-actions').getBoundingClientRect();
+   const header=doc.querySelector('.site-header').getBoundingClientRect();
+   if(actions.top<header.bottom&&actions.bottom>header.bottom+2)record('Actions overflow header',tag);
+   if(doc.querySelectorAll('h1').length!==1||!el('estimatePanel')||!el('ratesPanel'))record('Missing labels',tag);
+   for(const [button,popup] of [['quickContactToggle','quickContactMenu'],['languageSummary','languageMenu']]){
+    el(button).click();
+    const target=button==='languageSummary'?doc.querySelector('.language-list'):el(popup);
+    // RTL scrollbars can put the viewport origin to the right of x=0.
+    const rect=target.getBoundingClientRect(),bounds=root.getBoundingClientRect();
+    if(!rect.width||rect.left < bounds.left-1||rect.right>bounds.right+1||rect.top < -1||rect.bottom>root.clientHeight+1)record('Menu outside viewport '+popup,tag);
+    el(button).click();
+   }
+   count++;log.textContent='Checking '+count+' of '+sizes.length*languages.length;
+  }
+ }
+ log.textContent='Finished '+count+' viewport and language combinations. '+problems.size+' issue types.\n'+[...problems].map(([key,v])=>key+' — '+v.join(', ')).join('\n');
+ }catch(e){log.textContent='Error: '+e.message}finally{controls.forEach(x=>x.disabled=false);await view()}
+};
+</script></html>

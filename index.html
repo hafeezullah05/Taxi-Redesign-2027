@@ -1,81 +1,203 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>City Taxi Saarbrücken — Deine Fahrt. Ganz entspannt.</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taxi Saarbrücken 24/7 | City Taxi – Stadt &amp; Flughafen</title>
 <meta name="description" content="City Taxi Saarbrücken. Taxi rund um die Uhr, Flughafentransfers, Krankenfahrten und Geschäftsfahrten. Jetzt anfragen oder direkt anrufen.">
 <meta name="theme-color" content="#f5f3ed">
 <link rel="icon" href="images/logo png.png" type="image/png">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://citytaxisaarbrucken.de/">
-<link rel="alternate" hreflang="de" href="https://citytaxisaarbrucken.de/?lang=de">
-<link rel="alternate" hreflang="en" href="https://citytaxisaarbrucken.de/?lang=en">
-<link rel="alternate" hreflang="fr" href="https://citytaxisaarbrucken.de/?lang=fr">
+<link rel="alternate" hreflang="de" href="https://citytaxisaarbrucken.de/">
+<link rel="alternate" hreflang="en" href="https://citytaxisaarbrucken.de/en/">
+<link rel="alternate" hreflang="fr" href="https://citytaxisaarbrucken.de/fr/">
+<link rel="preload" as="image" href="images/hero-saar-bridge-mobile.jpg" media="(max-width: 650px)">
+<link rel="preload" as="image" href="images/hero-saar-bridge.jpg" media="(min-width: 650.01px)">
 <link rel="stylesheet" href="css/redesign.css">
 <link rel="stylesheet" href="css/2027.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TaxiService","name":"City Taxi Saarbrücken","url":"https://citytaxisaarbrucken.de/","telephone":"+4915560777077","openingHours":"Mo-Su 00:00-24:00","address":{"@type":"PostalAddress","streetAddress":"Jakob Str. 2","addressLocality":"Saarbrücken","postalCode":"66115","addressCountry":"DE"},"areaServed":"Saarbrücken","paymentAccepted":"Cash, Card, Contactless, PayPal"}</script>
+<link rel="stylesheet" href="css/experience.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LocalBusiness","@id":"https://citytaxisaarbrucken.de/#business","name":"City Taxi Saarbrücken","url":"https://citytaxisaarbrucken.de/","telephone":"+4915560777077","email":"citytaxisaarbruecken@gmail.com","image":"https://citytaxisaarbrucken.de/images/benz-e-class.avif","address":{"@type":"PostalAddress","streetAddress":"Jakob Str. 2","addressLocality":"Saarbrücken","postalCode":"66115","addressCountry":"DE"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"},"paymentAccepted":"Cash, Card, Contactless, PayPal"},{"@type":"TaxiService","@id":"https://citytaxisaarbrucken.de/#taxi","name":"City Taxi Saarbrücken","provider":{"@id":"https://citytaxisaarbrucken.de/#business"},"areaServed":{"@type":"City","name":"Saarbrücken"},"serviceType":["Taxi","Airport transfer","Business travel"]},{"@type":"WebSite","@id":"https://citytaxisaarbrucken.de/#website","name":"City Taxi Saarbrücken","url":"https://citytaxisaarbrucken.de/","publisher":{"@id":"https://citytaxisaarbrucken.de/#business"},"inLanguage":["de","en","fr","tr","ar"]}]}</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="announcement"><span class="live-dot"></span><span data-i="notice">24/7 für dich unterwegs · Saarbrücken & Umgebung</span><a href="tel:+4915560777077" data-i="noticeCall">Jetzt anrufen ↗</a></div>
+<a class="skip" href="#main" data-i="skipContent">Zum Inhalt springen</a>
+
 <header class="site-header">
  <div class="shell nav">
-  <a class="brand" href="#home" aria-label="City Taxi Saarbrücken Startseite"><span class="brand-mark"><img src="images/logo%20png.png" alt=""></span><span class="brand-word">CITY TAXI <small>SAARBRÜCKEN</small></span></a>
-  <nav class="desktop-nav" aria-label="Main navigation"><a href="#services" data-i="navServices">Leistungen</a><a href="#fleet" data-i="navFleet">Fahrzeuge</a><a href="#fares" data-i="navFares">Tarife</a><a href="#contact" data-i="navContact">Kontakt</a></nav>
-  <div class="nav-actions"><div class="lang-switch" aria-label="Language"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div><a class="nav-book" href="#booking" data-i="navBook">Fahrt buchen <span>↗</span></a><button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><span></span><span></span></button></div>
+  <a class="brand" dir="ltr" href="#home" data-i-label="homeName" aria-label="City Taxi Saarbrücken Startseite"><span class="brand-mark"><img src="images/logo%20png.png" alt=""></span><span class="brand-word">CITY TAXI <small>SAARBRÜCKEN</small></span></a>
+  <nav class="desktop-nav" data-i-label="mainNavLabel" aria-label="Hauptnavigation"><a href="#journey" data-i="navCity">Stadtfahrten</a><a href="#services" data-i="navServices">Leistungen</a><a href="#airports" data-i="navAirport">Flughäfen</a><a href="#fares" data-i="navFares">Tarife</a></nav>
+  <div class="nav-actions"><details class="language-menu" id="languageMenu">
+   <summary id="languageSummary"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg><span class="sr-only" data-i="languageLabel">Sprache</span> <b id="langCode">DE</b><svg aria-hidden="true" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m1 1 5 5 5-5"/></svg></summary>
+   <div class="language-list">
+    <a href="/" data-lang="de" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+    <a href="/en/" data-lang="en" lang="en" hreflang="en">English</a>
+    <a href="/fr/" data-lang="fr" lang="fr" hreflang="fr">Français</a>
+    <a href="/tr/" data-lang="tr" lang="tr" hreflang="tr">Türkçe</a>
+    <a href="/ar/" data-lang="ar" lang="ar" hreflang="ar">العربية</a>
+   </div>
+  </details><button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav" data-i-label="openMenu" aria-label="Menü öffnen"><span></span><span></span></button></div>
+<div class="mobile-actions" role="group" data-i-label="mobileActions" aria-label="Taxi Aktionen">
+  <div class="quick-contact" id="quickContact">
+   <button id="quickContactToggle" class="quick-contact-toggle" type="button" aria-expanded="false" aria-controls="quickContactMenu" data-i-label="quickContact" aria-label="Kontakt">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.6-5.6 18 18 0 0 1-2.8-8A2 2 0 0 1 5.5 3h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 2l-1.3 1.3a14 14 0 0 0 5.6 5.6l1.3-1.3a2 2 0 0 1 2-.6l3 .5a2 2 0 0 1 1 1.7Z"/></svg>
+    <span data-i="quickContact">Kontakt</span><span class="quick-chevron" aria-hidden="true">⌃</span>
+   </button>
+   <div id="quickContactMenu" class="quick-contact-menu" hidden>
+    <a class="quick-contact-link quick-whatsapp" href="https://wa.me/4915560777077" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.6 8.6 0 0 1-8.6 8.6 8.5 8.5 0 0 1-4-1L3 20.7l1.4-4.9a8.6 8.6 0 1 1 16.1-4.2Z"/><path d="M8.2 8.3c.4 3.8 3.5 6.7 7.3 7l1-1.8-2.4-1.2-1 1c-1.4-.7-2.2-1.6-2.9-2.9l1-1-1.2-2.3Z"/></svg><span>WhatsApp</span><span class="quick-arrow" aria-hidden="true">↗</span></a>
+    <a class="quick-contact-link quick-call" href="tel:+4915560777077"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A18 18 0 0 1 3.5 5.3 2 2 0 0 1 5.5 3h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 2l-1.3 1.3a14 14 0 0 0 5.6 5.6l1.3-1.3a2 2 0 0 1 2-.6l3 .5a2 2 0 0 1 1 1.7Z"/></svg><span data-i="floatingCall">Anrufen</span><span class="quick-arrow" aria-hidden="true">↗</span></a>
+    <a class="quick-contact-link quick-email" href="mailto:citytaxisaarbruecken@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i="quickEmail">E-Mail</span><span class="quick-arrow" aria-hidden="true">↗</span></a>
+   </div>
+  </div>
+  <a class="mobile-action mobile-book" href="#booking"><span data-i="navBook">Fahrt anfragen</span></a>
+  <button type="button" class="nova-launch" id="novaLaunch" aria-haspopup="dialog" aria-expanded="false" aria-controls="novaPanel"><span class="nova-orb" aria-hidden="true">✦</span><span><strong>Nova</strong><small data-i="novaShort">KI-Chat</small></span></button>
+<button type="button" class="back-to-top" id="backToTop" data-i-label="backTop" aria-label="Nach oben" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>
  </div>
- <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation" hidden><a href="#services" data-i="navServices">Leistungen</a><a href="#fleet" data-i="navFleet">Fahrzeuge</a><a href="#fares" data-i="navFares">Tarife</a><a href="#booking" data-i="navBook">Fahrt buchen</a><a href="#contact" data-i="navContact">Kontakt</a></nav>
+ <nav id="mobileNav" class="mobile-nav" data-i-label="mainNavLabel" aria-label="Hauptnavigation" hidden><a href="#journey" data-i="navCity">Stadtfahrten</a><a href="#services" data-i="navServices">Leistungen</a><a href="#airports" data-i="navAirport">Flughäfen</a><a href="#fares" data-i="navFares">Tarife</a><a href="#booking" data-i="navBook">Fahrt buchen</a><a href="#contact" data-i="navContact">Kontakt</a></nav>
 </header>
-<main id="main">
+<aside id="cookieBanner" class="cookie-banner" aria-labelledby="cookieTitle" hidden>
+ <div id="cookieContent" class="cookie-content">
+  <div class="cookie-intro">
+   <h2 id="cookieTitle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5z"/><path d="m8.5 11.5 2.3 2.3 4.7-5"/></svg><span data-i="cookieTitle">Cookies &amp; Datenschutz</span></h2>
+   <p data-i="cookieText">Wir verwenden keine Tracking-Cookies. Nur mit deiner Zustimmung erhält Google für Adressvorschläge deinen Suchtext und die Sprache. Du kannst Adressen jederzeit selbst eingeben.</p>
+   <small><span data-i="cookieNote">Wir speichern nur deine Auswahl für bis zu 180 Tage in diesem Browser. Änderungen sind unten unter „Cookie-Einstellungen“ möglich.</span> <a href="privacy.html" data-i="privacy">Datenschutz</a></small>
+   <details class="privacy-data">
+    <summary data-i="cookieDetails">Welche Daten werden verarbeitet?</summary>
+    <strong data-i="cookieEssential">Notwendiger Browserspeicher</strong><p data-i="cookieStored">Bei beiden Optionen speichert dein Browser unter „citytaxi.privacy“ nur die Entscheidung zu Google-Adressvorschlägen (ja oder nein), die Version und das Ablaufdatum. Dieser Eintrag enthält keine Kennung, Kontakt-, Fahrt- oder Zahlungsdaten.</p>
+    <strong data-i="cookieOther">Website und Fahrtanfrage</strong><p data-i="cookieCollected">Beim Aufruf der Live-Website kann der Hoster IP-Adresse, Zeitpunkt, URL und Browserdaten verarbeiten. Für eine Fahrtanfrage übermitteln wir deinen Namen, Telefonnummer, Start, Ziel, Abholzeit, Personenzahl, Sprache und freiwillige Angaben wie E-Mail, Fahrzeugwunsch und Hinweise. Die lokale Vorschau sendet keine Fahrtanfragen.</p>
+   </details>
+   <strong id="cookieCurrent" hidden></strong>
+  </div>
+  <div class="cookie-actions">
+   <button id="cookieReject" type="button" data-i="cookieReject">Nur notwendige</button>
+   <button id="cookieAllow" type="button" data-i="cookieAllow">Google Maps erlauben</button>
+  </div>
+ </div>
+</aside>
+<p class="sr-only" role="status" id="cookieFeedback"></p>
+<dialog id="cookieDialog" aria-labelledby="cookieTitle">
+ <button type="button" id="cookieClose" data-i-label="cookieClose" aria-label="Schließen">×</button>
+</dialog>
+<main id="main" tabindex="-1">
 <section class="hero shell" id="home">
- <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span><span data-i="heroKicker">DEIN TAXI IN SAARBRÜCKEN</span></div><h1 data-i="heroTitle">Unterwegs.<br><em>Ohne Umwege.</em></h1><p class="hero-intro" data-i="heroDesc">Vom Stadtzentrum zum Flughafen. Vom Termin nach Hause. Wir bringen dich entspannt ans Ziel – zu jeder Uhrzeit.</p><div class="hero-actions"><a class="button button-dark" href="#booking"><span data-i="heroBook">Fahrt anfragen</span><span class="arrow">↗</span></a><a class="button button-text" href="tel:+4915560777077"><span data-i="heroCall">Direkt anrufen</span><span>↗</span></a></div><div class="hero-bottom"><span class="hero-bottom-icon">✳</span><span data-i="heroFooter">LOKAL. ZUVERLÄSSIG. RUND UM DIE UHR.</span></div></div>
- <div class="hero-art" id="fleetStage" aria-label="City Taxi fleet">
-  <div class="hero-art-background"></div>
-  <div class="stage-top"><span class="stage-location"><span></span> SAARBRÜCKEN · DE</span><button type="button" class="motion-button" id="motionToggle" aria-pressed="false" aria-label="Animation pausieren">Ⅱ <span data-i="pauseMotion">Pause</span></button></div>
-  <div class="stage-type"><span data-i="fleetStage">UNSERE FLOTTE</span><strong id="stageName">Mercedes-Benz<br>E-Klasse</strong></div>
-  <div class="vehicle-slide active" data-car="0"><span class="branded-car branded-car--benz"><img class="car-photo" src="images/benz-e-class.avif" alt="Mercedes-Benz E-Klasse"><span class="car-decal" aria-hidden="true"><img src="images/logo%20png.png" alt=""></span></span></div>
+ <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span><span data-i="heroKicker">DEIN TAXI IN SAARBRÜCKEN</span></div><h1 data-i="heroTitle">Taxi Saarbrücken.<br><em>Rund um die Uhr.</em></h1><p class="hero-intro" data-i="heroDesc">Vom Stadtzentrum zum Flughafen. Vom Termin nach Hause. Wir bringen dich entspannt ans Ziel – zu jeder Uhrzeit.</p><div class="hero-actions"><a class="button button-dark" href="#booking"><span data-i="heroBook">Fahrt anfragen</span><span aria-hidden="true" class="arrow">↗</span></a><a class="button button-text" href="tel:+4915560777077"><span data-i="heroCall">Direkt anrufen</span><span aria-hidden="true">↗</span></a></div><button type="button" class="hero-nova" id="heroNova" aria-haspopup="dialog" aria-expanded="false" aria-controls="novaPanel">
+    <span class="nova-mark" aria-hidden="true">✦</span>
+    <span><strong data-i="novaAction">Mit Nova planen</strong><small data-i="novaPitch">Die KI fragt Schritt für Schritt. Unser Team bestätigt die Fahrt.</small></span>
+    <span class="nova-go" aria-hidden="true">↗</span>
+   </button><div class="hero-bottom"><a class="hero-airport" href="#airports"><span data-i="heroAirport">Flughafentransfers & Preise ansehen</span> <span aria-hidden="true">↗</span></a></div></div>
+ <div class="hero-art" id="fleetStage" role="group" data-i-label="fleetStage" aria-label="Unsere Flotte">
+  <div class="hero-art-background" id="fleet"></div>
+  <div class="stage-top"><span class="stage-location"><span></span> <b data-i="fleetStage">UNSERE FLOTTE</b></span><button type="button" class="motion-button" id="motionToggle" aria-pressed="false" aria-label="Animation pausieren">Ⅱ <span data-i="pauseMotion">Pause</span></button></div>
+  <div class="stage-type">
+   <div id="benzCaption"><span data-i="fleetComfort">KOMFORT</span><h2>Mercedes-Benz E-Klasse</h2><p id="benzCapacity" data-i="fleetSedan">Limousine · bis zu 4 Personen</p></div>
+   <div id="touranCaption" hidden><span data-i="fleetSpace">MEHR PLATZ</span><h2>Volkswagen Touran</h2><p id="touranCapacity" data-i="fleetVan">Großraum · Kapazität auf Anfrage</p></div>
+  </div>
+  <div class="vehicle-slide active" data-car="0"><span class="branded-car branded-car--benz"><img class="car-photo" src="images/benz-e-class.avif" alt="Mercedes-Benz E-Klasse" fetchpriority="high" decoding="async"><span class="car-decal" aria-hidden="true"><img src="images/logo%20png.png" alt=""></span></span></div>
   <div class="vehicle-slide" data-car="1" aria-hidden="true"><span class="branded-car branded-car--touran"><img class="car-photo" src="images/VW-Touran.webp" alt="Volkswagen Touran"><span class="car-decal" aria-hidden="true"><img src="images/logo%20png.png" alt=""></span></span></div>
-  <div class="stage-footer"><div class="vehicle-tabs" aria-label="Fahrzeuge"><button type="button" data-vehicle="0" aria-pressed="true">E-Klasse</button><button type="button" data-vehicle="1" aria-pressed="false">Touran</button></div><span class="stage-number">24<span>/7</span></span></div>
+  <div class="stage-footer"><div class="vehicle-tabs" role="group" data-i-label="navFleet" aria-label="Fahrzeuge"><button type="button" data-vehicle="0" aria-controls="benzCaption" aria-describedby="benzCapacity" aria-pressed="true">E-Klasse</button><button type="button" data-vehicle="1" aria-controls="touranCaption" aria-describedby="touranCapacity" aria-pressed="false">Touran</button></div><button id="requestCar" type="button" class="car-request"><span data-i="carRequest">Fahrzeug wählen</span> <span aria-hidden="true">↗</span></button></div>
  </div>
 </section>
-<section class="journey shell" aria-labelledby="journeyTitle"><div class="journey-copy"><p class="kicker" data-i="journeyKicker">DEIN TAXI. DEIN MOMENT.</p><h2 id="journeyTitle" data-i="journeyTitle">Von hier.<br><em>Bis dorthin.</em></h2><p data-i="journeyDesc">Einsteigen, zurücklehnen und entspannt ankommen.</p><button class="journey-replay" type="button" id="replayJourney" data-i="replay">Animation erneut abspielen ↻</button></div><div class="journey-visual"><div class="journey-scene"><canvas id="journeyCanvas" width="1000" height="460" aria-hidden="true"></canvas><div class="journey-location"><span class="journey-location-dot"></span><span>Ludwigskirche <small>Saarbrücken · Saarland</small></span></div><div class="journey-model" id="journeyModel">Mercedes-Benz E-Klasse</div></div><div class="journey-steps" aria-label="Animierter Fahrtablauf"><span data-step="0" class="active" data-i="arrive">Ankommen</span><span data-step="1" data-i="pickupStep">Einsteigen</span><span data-step="2" data-i="depart">Losfahren</span></div></div></section>
-<div class="trust-band"><div class="shell trust-inner"><span data-i="trustOne">24/7 erreichbar</span><span class="star">✳</span><span data-i="trustTwo">Kartenzahlung möglich</span><span class="star">✳</span><span data-i="trustThree">Lizenzierter Taxiservice</span><span class="star">✳</span><span data-i="trustFour">Saarbrücken & darüber hinaus</span></div></div>
-<section class="section shell" id="services"><div class="section-heading"><div><p class="kicker" data-i="servicesKicker">WAS WIR FÜR DICH TUN</p><h2 data-i="servicesTitle">Die richtige Fahrt.<br><em>Für jeden Anlass.</em></h2></div><p class="section-subtitle" data-i="servicesDesc">Ob fünf Minuten durch die Stadt oder ein früher Flug – wir sind für dich unterwegs.</p></div><div class="services-grid">
- <article class="service-card featured"><div class="service-illustration"><img src="images/airport.png" alt="" loading="lazy"></div><div><h3 data-i="serviceAirport">Flughafentransfer</h3><p data-i="serviceAirportDesc">Stressfrei zum Flughafen und zurück. Auch für frühe Flüge.</p></div></article>
- <article class="service-card"><div class="line-icon">↗</div><div><h3 data-i="serviceCity">Stadtfahrten</h3><p data-i="serviceCityDesc">Schnell und bequem durch Saarbrücken.</p></div></article>
- <article class="service-card"><div class="line-icon">✳</div><div><h3 data-i="serviceBusiness">Geschäftsfahrten</h3><p data-i="serviceBusinessDesc">Pünktlich zum Meeting. Rechnung auf Wunsch.</p></div></article>
- <article class="service-card"><div class="line-icon">＋</div><div><h3 data-i="serviceMedical">Krankenfahrten</h3><p data-i="serviceMedicalDesc">Zuverlässig zu medizinischen Terminen.</p></div></article>
- <article class="service-card"><div class="line-icon">⌁</div><div><h3 data-i="serviceSchool">Schulfahrten</h3><p data-i="serviceSchoolDesc">Verlässliche Fahrten zur Schule und zurück.</p></div></article>
- </div></section>
-<section class="dark-section" id="booking"><div class="shell booking-layout"><div class="booking-copy"><p class="kicker light" data-i="bookingKicker">DEIN WEG BEGINNT HIER</p><h2 data-i="bookingTitle">Einsteigen.<br><em>Losfahren.</em></h2><p data-i="bookingDesc">Sende uns deine Fahrtdaten. Wir melden uns, um deine Buchung zu bestätigen.</p><div class="booking-alternate"><span data-i="bookingUrgent">Lieber sofort sprechen?</span><a href="tel:+4915560777077">+49 155 607 770 77 ↗</a><a href="https://wa.me/4915560777077" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div></div>
-<div class="booking-card"><div class="form-head"><span data-i="formTitle">Fahrt anfragen</span><span>✳</span></div><form id="bookingForm" method="post"><noscript><p>Bitte aktiviere JavaScript oder ruf uns an: +49 155 607 770 77.</p></noscript><div class="form-grid"><div class="field"><label for="name" data-i="fieldName">Name</label><input id="name" name="name" autocomplete="name" maxlength="100" required placeholder="Dein Name"></div><div class="field"><label for="phone" data-i="fieldPhone">Telefon</label><input id="phone" name="phone" autocomplete="tel" type="tel" maxlength="40" required placeholder="+49 ..."></div><div class="field span-2"><label for="pickup" data-i="fieldPickup">Abholadresse</label><input id="pickup" name="pickup" maxlength="240" required placeholder="Straße, Hausnummer, Ort"></div><div class="field span-2"><label for="dropoff" data-i="fieldDropoff">Zieladresse</label><input id="dropoff" name="dropoff" maxlength="240" required placeholder="Wohin geht's?"></div><div class="field"><label for="datetime" data-i="fieldWhen">Datum & Uhrzeit</label><input id="datetime" name="datetime" type="datetime-local" required></div><div class="field"><label for="passengers" data-i="fieldPassengers">Personen</label><input id="passengers" name="passengers" type="number" value="1" min="1" max="8" required></div><div class="field span-2"><label for="vehicle" data-i="fieldVehicle">Fahrzeug</label><select id="vehicle" name="vehicle"><option value="" data-i="anyVehicle">Keine Präferenz</option><option value="VW Touran" data-i="touranOption">VW Touran · Kapazität auf Anfrage</option><option value="Mercedes-Benz E-Klasse 200" data-i="benzOption">Mercedes E-Klasse · bis zu 4 Personen</option></select></div><div class="field span-2"><label for="notes" data-i="fieldNotes">Hinweise (optional)</label><textarea id="notes" name="notes" maxlength="400" rows="2" placeholder="Flugnummer, Gepäck, Kindersitz …"></textarea></div></div><p class="form-note"><span data-i="dataNotice">Wir verwenden deine Angaben zur Bearbeitung der Anfrage. Keine sensiblen Gesundheitsdaten eingeben.</span> <a href="privacy.html" data-i="privacy">Datenschutz</a>.</p><button id="submitBooking" disabled class="button button-dark submit" type="submit"><span data-i="submit">Anfrage senden</span><span>↗</span></button><p class="form-note" data-i="bookingNote">Dies ist eine Anfrage, keine bestätigte Buchung.</p><p id="bookingStatus" aria-live="polite" role="status"></p></form></div></div></section>
-<section class="section shell" id="fleet"><div class="section-heading"><div><p class="kicker" data-i="fleetKicker">UNSERE FAHRZEUGE</p><h2 data-i="fleetTitle">Deine Fahrt.<br><em>Dein Komfort.</em></h2></div><p class="section-subtitle" data-i="fleetDesc">Ob allein mit leichtem Gepäck oder gemeinsam in der Gruppe.</p></div><div class="fleet-grid"><article class="fleet-card"><div class="fleet-image"><span class="fleet-label" data-i="fleetComfort">KOMFORT</span><span class="branded-car branded-car--benz"><img class="car-photo" src="images/benz-e-class.avif" alt="Mercedes-Benz E-Klasse 200" loading="lazy"><span class="car-decal" aria-hidden="true"><img src="images/logo%20png.png" alt=""></span></span></div><div class="fleet-info"><div><h3>Mercedes-Benz E-Klasse</h3><p data-i="fleetSedan">Limousine · bis zu 4 Personen</p></div></div></article><article class="fleet-card"><div class="fleet-image"><span class="fleet-label" data-i="fleetSpace">MEHR PLATZ</span><span class="branded-car branded-car--touran"><img class="car-photo" src="images/VW-Touran.webp" alt="Volkswagen Touran" loading="lazy"><span class="car-decal" aria-hidden="true"><img src="images/logo%20png.png" alt=""></span></span></div><div class="fleet-info"><div><h3>Volkswagen Touran</h3><p data-i="fleetVan">Großraum · Kapazität auf Anfrage</p></div></div></article></div></section>
+<section class="journey shell" id="journey" aria-labelledby="journeyTitle">
+ <div class="journey-copy"><p class="kicker" data-i="journeyKicker">DEIN TAXI. DEIN MOMENT.</p><h2 id="journeyTitle" data-i="journeyTitle">Von hier.<br><em>Bis dorthin.</em></h2><p data-i="journeyDesc">Wähle einen Ort für deine Fahrt durch Saarbrücken.</p><div class="journey-places" role="group" data-i-label="landmarkChoose" aria-label="Orte in Saarbrücken"><button type="button" data-landmark-select="0" aria-pressed="true" class="active">Ludwigskirche</button><button type="button" data-landmark-select="1" aria-pressed="false">St. Johanner Markt</button><button type="button" data-landmark-select="2" aria-pressed="false">Alte Brücke</button><button type="button" data-landmark-select="3" aria-pressed="false">Schloss</button><button type="button" data-landmark-select="4" aria-pressed="false">Hauptbahnhof</button><button type="button" data-landmark-select="5" aria-pressed="false">Europa-Galerie</button><button type="button" data-landmark-select="6" aria-pressed="false">Burbach</button><button type="button" class="nightlife-book" data-place="Apartment Club, Bahnhofstraße 37, Saarbrücken">Apartment Club ↗</button></div><button class="journey-replay" type="button" id="replayJourney" data-i="replay">Animation erneut abspielen ↻</button></div>
+ <div class="journey-visual" id="cityJourney">
+  <div class="journey-scene">
+   <img class="journey-landmark active" loading="lazy" decoding="async" data-landmark-photo="0" src="images/ludwig-night.jpg" alt="Ludwigskirche">
+   <img class="journey-landmark" decoding="async" data-landmark-photo="1" data-src="/images/landmarks/market.jpg" alt="St. Johanner Markt" loading="lazy" aria-hidden="true">
+   <img class="journey-landmark" decoding="async" data-landmark-photo="2" data-src="/images/landmarks/bridge.jpg" alt="Alte Brücke" loading="lazy" aria-hidden="true">
+   <img class="journey-landmark" decoding="async" data-landmark-photo="3" data-src="/images/landmarks/castle.jpg" alt="Saarbrücker Schloss" loading="lazy" aria-hidden="true">
+   <img class="journey-landmark" decoding="async" data-landmark-photo="4" data-src="/images/landmarks/hbf.jpg" alt="Saarbrücken Hauptbahnhof" loading="lazy" aria-hidden="true">
+   <img class="journey-landmark" decoding="async" data-landmark-photo="5" data-src="/images/landmarks/europa.jpg" alt="Europa-Galerie Saarbrücken" loading="lazy" aria-hidden="true">
+   <img class="journey-landmark" decoding="async" data-landmark-photo="6" data-src="/images/landmarks/burbach.jpg" alt="Bahnhof Saarbrücken-Burbach" loading="lazy" aria-hidden="true">
+   <div class="journey-photo-shade" aria-hidden="true"></div>
+   <div class="journey-photo-top"><div class="journey-location"><span class="journey-location-dot"></span><span> Saarbrücken · Saarland</span></div><button type="button" class="airport-motion" id="journeyMotion" aria-pressed="false" aria-label="Animation pausieren">Ⅱ <span data-i="pauseMotion">Pause</span></button></div>
+   <div class="journey-photo-bottom"><strong id="journeyLandmarkName">Ludwigskirche</strong></div>
+  </div>
+  <div class="city-route">
+   <div class="city-road" aria-hidden="true"><div class="airport-road-lane"></div><span class="city-pickup-point"></span><div class="airport-journey-car journey-car"><span class="branded-car branded-car--touran"><img class="car-photo" src="images/VW-Touran.webp" alt=""><span class="car-decal" aria-hidden="true"><img src="images/logo%20png.png" alt=""></span><span class="airport-wheel airport-wheel--front"></span><span class="airport-wheel airport-wheel--rear"></span></span></div></div>
+   <div class="journey-steps" role="group" data-i-label="journeyLabel" aria-label="Illustrative Fahrt"><span data-step="0" data-i="arrive">Ankommen</span><span data-step="1" data-i="pickupStep">Einsteigen</span><span data-step="2" data-i="depart">Losfahren</span></div>
+  </div>
+  <button type="button" aria-describedby="journeyLandmarkName" class="journey-book" id="journeyBook"><span data-i="rideHere">Fahrt zu diesem Ort anfragen</span><span aria-hidden="true">↗</span></button>
+ </div>
+</section>
+<section class="section shell service-explorer-section" id="services" aria-labelledby="servicesHeading">
+ <div class="section-heading"><div><p class="kicker" data-i="servicesKicker">WAS WIR FÜR DICH TUN</p><h2 id="servicesHeading" data-i="servicesTitle">Die richtige Fahrt.<br><em>Für jeden Anlass.</em></h2></div><p class="section-subtitle" data-i="servicesDesc">Wähle deine Fahrt, passe sie an und übernimm deine Auswahl in die Buchungsanfrage.</p></div>
+ <div class="service-explorer" id="serviceExplorer">
+  <div class="service-picker" role="group" data-i-label="serviceChoose" aria-label="Fahrtart auswählen">
+   <button type="button" class="service-choice active" data-service="city" aria-pressed="true" aria-controls="serviceDetail"><span class="service-choice-icon" aria-hidden="true">⌖</span><span><strong data-i="serviceCity">Stadtfahrten</strong><small data-i="serviceCityShort">Saarbrücken & Umgebung</small></span><span aria-hidden="true" class="service-choice-arrow">→</span></button>
+   <button type="button" class="service-choice" data-service="airport" aria-pressed="false" aria-controls="serviceDetail"><span class="service-choice-icon" aria-hidden="true">✈</span><span><strong data-i="serviceAirport">Flughafentransfer</strong><small data-i="serviceAirportShort">Ankunft & Abflug</small></span><span aria-hidden="true" class="service-choice-arrow">→</span></button>
+   <button type="button" class="service-choice" data-service="business" aria-pressed="false" aria-controls="serviceDetail"><span class="service-choice-icon" aria-hidden="true">▤</span><span><strong data-i="serviceBusiness">Geschäftsfahrten</strong><small data-i="serviceBusinessShort">Termine & Meetings</small></span><span aria-hidden="true" class="service-choice-arrow">→</span></button>
+   <button type="button" class="service-choice" data-service="medical" aria-pressed="false" aria-controls="serviceDetail"><span class="service-choice-icon" aria-hidden="true">＋</span><span><strong data-i="serviceMedical">Krankenfahrten</strong><small data-i="serviceMedicalShort">Fahrten zu Terminen</small></span><span aria-hidden="true" class="service-choice-arrow">→</span></button>
+   <button type="button" class="service-choice" data-service="school" aria-pressed="false" aria-controls="serviceDetail"><span class="service-choice-icon" aria-hidden="true">⌂</span><span><strong data-i="serviceSchool">Schulfahrten</strong><small data-i="serviceSchoolShort">Einmalig oder regelmäßig</small></span><span aria-hidden="true" class="service-choice-arrow">→</span></button>
+  </div>
+  <div class="service-detail" role="group" id="serviceDetail" aria-labelledby="serviceDetailTitle">
+   <div class="service-scene" id="serviceScene">
+    <img id="servicePhoto" src="images/landmarks/market.jpg" alt="" loading="lazy" decoding="async">
+    <div class="service-scene-shade" aria-hidden="true"></div>
+    <div class="service-scene-caption"><span class="service-scene-dot" aria-hidden="true"></span><span id="serviceSceneLabel">SAARBRÜCKEN · ST. JOHANNER MARKT</span></div>
+   </div>
+   <div class="service-plan">
+    <div class="service-plan-heading"><h3 id="serviceDetailTitle" data-i="serviceCity">Stadtfahrten</h3><p id="serviceDetailDesc" data-i="serviceCityDesc">Schnell und bequem durch Saarbrücken.</p></div>
+    <div class="service-options" id="serviceCityOptions">
+     <label for="serviceCityDestination" data-i="serviceDestination">Wohin geht's?</label>
+     <select id="serviceCityDestination"><option value="" data-i="serviceOwnDestination">Eigenes Ziel eingeben</option><option value="Saarbrücken Hauptbahnhof">Saarbrücken Hbf</option><option value="Europa-Galerie, Trierer Straße 1, Saarbrücken">Europa-Galerie</option><option value="St. Johanner Markt, Saarbrücken">St. Johanner Markt</option><option value="Saarbrücken-Burbach">Burbach</option><option value="Apartment Club, Bahnhofstraße 37, Saarbrücken">Apartment Club</option><option value="Universität des Saarlandes, Saarbrücken" data-i="serviceUniversity">Universität des Saarlandes</option></select>
+     <p class="service-option-help" data-i="serviceCityHelp">Wähle einen beliebten Ort oder gib deine eigene Adresse in der Buchung ein.</p>
+    </div>
+    <div class="service-options" id="serviceAirportOptions" hidden>
+     <label for="serviceAirportDestination" data-i="serviceChooseAirport">Flughafen</label>
+     <select id="serviceAirportDestination"><option value="SCN">SCN · Saarbrücken</option><option value="LUX">LUX · Luxembourg</option><option value="FRA">FRA · Frankfurt Main</option><option value="HHN">HHN · Frankfurt-Hahn</option><option value="ETZ">ETZ · Metz-Nancy</option></select>
+     <label for="serviceAirportDirection" data-i="airportDirection">Fahrtrichtung</label>
+     <select id="serviceAirportDirection"><option value="to" data-i="airportTo">Zum Flughafen</option><option value="from" data-i="airportReturn">Vom Flughafen</option></select>
+     <div class="service-airport-facts"><span id="serviceAirportKm">≈ 13 km</span><span id="serviceAirportTime">≈ 20 min</span><strong id="serviceAirportPrice">≈ 45 €</strong></div><p class="service-option-help" data-i="serviceAirportEstimate">Unverbindliche Schätzung je einfacher Fahrt.</p><a class="service-compare" id="serviceCompare" href="#airports" data-i="serviceCompare">Fahrzeiten & Preisübersicht ansehen ↗</a>
+    </div>
+    <div class="service-options" id="serviceBusinessOptions" hidden>
+     <label class="service-checkbox"><input type="checkbox" id="serviceReceipt"><span data-i="serviceReceiptOption">Ich möchte einen Beleg.</span></label>
+     <p class="service-option-help" data-i="serviceBusinessHelp">Teile Abholort und Termin mit. Weitere Wünsche kannst du in der Anfrage ergänzen.</p>
+    </div>
+    <div class="service-options" id="serviceMedicalOptions" hidden>
+     <label for="serviceMedicalReturn" data-i="serviceTripType">Fahrtart</label><select id="serviceMedicalReturn"><option value="oneway" data-i="serviceOneWay">Einfache Fahrt</option><option value="return" data-i="serviceReturn">Hin- und Rückfahrt anfragen</option></select>
+     <p class="service-option-help" data-i="serviceMedicalHelp">Keine Gesundheitsdaten eingeben. Besondere Anforderungen bitte telefonisch klären.</p>
+     <a class="service-compare" href="tel:+4915560777077" data-i="serviceDiscuss">Besondere Anforderungen besprechen ↗</a>
+    </div>
+    <div class="service-options" id="serviceSchoolOptions" hidden>
+     <label for="serviceSchoolFrequency" data-i="serviceTripType">Fahrtart</label><select id="serviceSchoolFrequency"><option value="once" data-i="serviceOnce">Einmalige Fahrt</option><option value="recurring" data-i="serviceRecurring">Regelmäßige Fahrten anfragen</option></select>
+     <p class="service-option-help" data-i="serviceSchoolHelp">Ein Elternteil oder eine erziehungsberechtigte Person sollte die Anfrage stellen. Details und Verfügbarkeit bestätigen wir vorab.</p>
+    </div>
+    <p id="serviceConflict" class="service-conflict" role="status" hidden></p>
+    <button id="serviceContinue" class="button button-dark service-continue" type="button"><span id="serviceContinueLabel" data-i="serviceContinue">Zur Buchungsanfrage</span><span aria-hidden="true">↗</span></button>
+    <button id="serviceKeep" class="service-keep" type="button" hidden data-i="serviceKeep">Vorhandene Adresse behalten</button>
+    <p class="service-option-help service-confirmation" data-i="serviceNoSubmit">Deine Auswahl wird ins Formular übernommen – noch keine Buchung.</p>
+    <p class="sr-only" id="serviceStatus" role="status" aria-live="polite"></p>
+   </div>
+  </div>
+ </div>
+</section>
 <section class="section shell airport-section" id="airports" aria-labelledby="airportHeading">
  <div class="section-heading"><div><p class="kicker" data-i="airportKicker">FLUGHAFENTRANSFER</p><h2 id="airportHeading" data-i="airportTitle">Dein Flug.<br><em>Dein Anschluss.</em></h2></div><p class="section-subtitle" data-i="airportDesc">Direkt ab Saarbrücken, mit Gepäck und ohne Umsteigen. Entdecke dein Reiseziel und plane deine Fahrt.</p></div>
  <div class="airport-experience">
   <div class="airport-stage">
    <div class="airport-photo-panel">
     <div class="airport-visual">
-     <img id="airportPhoto" class="airport-photo" src="images/airports/scn.jpg" alt="Luftaufnahme des Flughafens Saarbrücken" loading="lazy" decoding="async">
+     <img id="airportPhoto" class="airport-photo" src="images/airports/scn.jpg" alt="Flughafen Saarbrücken, Terminal in Ensheim" loading="lazy" decoding="async">
      <div class="airport-photo-shade" aria-hidden="true"></div>
      <div class="airport-photo-top"><span class="airport-location"><span></span><span id="airportSceneLocation">SAARBRÜCKEN · DE</span></span><button type="button" class="airport-motion" id="airportMotion" aria-pressed="false" aria-label="Animation pausieren">Ⅱ <span data-i="pauseMotion">Pause</span></button></div>
-     <div class="airport-photo-bottom"><div class="airport-photo-code" id="airportSceneCode" aria-hidden="true">SCN</div><p class="airport-photo-credit"><span data-i="airportPhotoCredit">Foto</span>: <a id="airportPhotoSource" href="https://commons.wikimedia.org/wiki/File:Aerial_image_of_the_Saarbr%C3%BCcken_airport.jpg" target="_blank" rel="noopener noreferrer">Carsten Steger</a> · <a id="airportPhotoLicense" href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p></div>
+     <div class="airport-photo-bottom"><div class="airport-photo-code" id="airportSceneCode" aria-hidden="true">SCN</div></div>
     </div>
     <div class="airport-journey" aria-hidden="true">
-     <div class="airport-journey-labels"><span>SAARBRÜCKEN</span><span class="airport-route-end"><span id="airportRoadCode">SCN</span><span class="airport-route-takeoff">✈</span></span></div>
+     <div class="airport-journey-labels"><span id="airportRoadStart">SAARBRÜCKEN</span><span class="airport-route-end"><span id="airportRoadCode">SCN</span><span class="airport-route-takeoff">✈</span></span></div>
      <div class="airport-road"><div class="airport-road-lane"></div><div class="airport-journey-car"><span class="branded-car branded-car--touran"><img class="car-photo" src="images/VW-Touran.webp" alt=""><span class="car-decal" aria-hidden="true"><img src="images/logo%20png.png" alt=""></span><span class="airport-wheel airport-wheel--front"></span><span class="airport-wheel airport-wheel--rear"></span></span></div></div>
-     <div class="airport-route-progress"><span class="airport-route-fill"></span><span class="airport-route-plane">✈</span></div>
+     <div class="airport-route-progress"><span class="airport-route-fill"></span><span class="airport-route-plane">✈</span></div><div class="airport-reveal"><div class="airport-reveal-grid"><div><span data-i="airportDistance">Strecke</span><strong id="airportRevealDistance">≈ 13 km</strong></div><div><span data-i="airportDrive">Fahrzeit</span><strong id="airportRevealTime">≈ 20 min</strong></div><div><span data-i="airportRevealFare">Fahrpreis ca.</span><strong id="airportRevealPrice">≈ 45 €</strong></div></div></div>
     </div>
    </div>
    <div class="airport-detail">
-    <span class="airport-detail-code" id="airportCode">SCN</span>
-    <p class="airport-detail-from" data-i="airportFrom">Ab Saarbrücken</p>
-    <h3 id="airportName">Saarbrücken</h3>
+    <div class="transfer-pass-top"><span data-i="transferPass">DEIN TRANSFER-PASS</span><span class="transfer-pass-brand">CITY TAXI <span aria-hidden="true">✦</span></span></div>
+    <div class="airport-direction" role="group" data-i-label="airportDirection" aria-label="Fahrtrichtung"><button type="button" id="airportTo" aria-pressed="true" class="selected" data-i="airportTo">Zum Flughafen</button><button type="button" id="airportFrom" aria-pressed="false" data-i="airportReturn">Vom Flughafen</button></div>
+    <div class="transfer-pass-route"><div><span class="pass-label" data-i="passFrom">VON</span><strong id="passOrigin">SB</strong><small id="passOriginName">Saarbrücken</small></div><div class="pass-route-icon" aria-hidden="true">→</div><div><span class="pass-label" data-i="passTo">NACH</span><strong id="airportCode">SCN</strong><small id="passDestinationName">Saarbrücken Airport</small></div></div>
+    <h3 id="airportName" class="sr-only">Saarbrücken</h3>
     <p class="airport-detail-sub" id="airportSubtitle">Flughafen Saarbrücken · Ensheim</p>
     <div class="airport-detail-metrics"><div><span data-i="airportDistance">Strecke</span><strong id="airportDistance">≈ 13 km</strong></div><div><span data-i="airportDrive">Fahrzeit</span><strong id="airportTime">≈ 20 min</strong></div></div>
+    <div class="transfer-pass-tear" aria-hidden="true"></div>
     <div class="airport-detail-price"><span data-i="airportEstimate">Unverbindliche Schätzung</span><strong id="airportPrice">≈ 45 €</strong></div>
     <button class="button button-dark airport-book" id="airportBook" type="button"><span data-i="airportBook">Transfer anfragen</span><span aria-hidden="true">↗</span></button>
-    <p class="airport-scene-caption" data-i="airportSceneCaption">Reale Flughafenaufnahme mit illustrativer Animation. Keine Live-Flugverfolgung.</p>
+
+
    </div>
   </div>
   <div class="airport-destinations" role="group" data-i-label="airportChoose" aria-label="Flughafen auswählen">
@@ -89,12 +211,211 @@
  </div>
  <p class="airport-note" data-i="airportNote">Orientierungswerte ab Saarbrücken-Zentrum, einfache Fahrt, ohne Wartezeit/Zuschläge. Für Ziele außerhalb des Pflichtfahrgebiets dienen die Beträge nur als rechnerischer Planungswert; vereinbare den tatsächlichen Preis vorab. Fahrzeiten sind abhängig vom Verkehr.</p>
 </section>
-<section class="fare-section" id="fares"><div class="shell fare-layout"><div><p class="kicker" data-i="fareKicker">KLAR UND TRANSPARENT</p><h2 data-i="fareTitle">Gute Fahrt.<br><em>Klare Tarife.</em></h2><p class="fare-intro" data-i="fareDesc">Die Fahrtkosten richten sich nach dem geltenden Taxitarif. Unser Rechner gibt dir eine unverbindliche Orientierung.</p><p class="fare-caveat" data-i="fareCaveat">Der tatsächliche Fahrpreis richtet sich nach dem jeweils gültigen Tarif und ggf. vereinbarten Preisen.</p></div><div class="fare-card"><div class="fare-top"><span data-i="fareEstimate">FAHRPREIS SCHÄTZEN · 2027</span><span>€</span></div><div class="fare-choice"><button id="day" type="button" class="selected" data-i="fareDay">Tag</button><button id="night" type="button" data-i="fareNight">Nacht / Sonn- & Feiertag</button></div><div class="fare-line"><label for="distance" data-i="fareDistance">Entfernung</label><strong id="distanceValue">10 km</strong></div><input id="distance" type="range" min="0" max="100" step="0.5" value="10"><div class="range-ends"><span>0 km</span><span>100 km</span></div><div class="fare-line waiting"><label for="waiting" data-i="waitLabel">Wartezeit (Min.)</label><input id="waiting" type="number" min="0" max="180" value="0" step="1"></div><label class="check"><input type="checkbox" id="largeVehicle"><span data-i="fareLarge">Großraumzuschlag ab 5 Personen (+11 €)</span></label><div class="fare-total"><div><small data-i="fareResult">GESCHÄTZTER FAHRPREIS</small><strong id="estimatedFare">37,20 €</strong></div><span>↗</span></div><small class="fineprint" data-i="fareFineprint">Unverbindliche Schätzung. Kein Festpreisangebot.</small><a class="fare-source" href="https://www.lvs-saar.de/fileadmin/user_upload/Taxitarif_im_Pflichtfahrgebiet_Saarland_ab_1._Januar_2027.pdf" data-i="fareSource">Taxitarif Saarland ab 01.01.2027 ↗</a></div></div></section>
-<section class="callout"><div class="shell callout-inner"><div><p class="kicker" data-i="contactKicker">WIR SIND DA</p><h2 data-i="contactTitle">Du musst nur<br><em>noch einsteigen.</em></h2></div><div><p data-i="contactDesc">Rund um die Uhr erreichbar. Ein Anruf genügt.</p><a class="callout-phone" href="tel:+4915560777077">+49 155 607 770 77 ↗</a></div></div></section>
+<section class="dark-section" id="booking" aria-labelledby="bookHeading"><div class="shell booking-layout">
+ <div class="booking-copy"><p class="kicker light" data-i="bookingKicker">DEIN WEG BEGINNT HIER</p><h2 id="bookHeading" data-i="bookingTitle">Deine Fahrt.<br><em>Deine Wahl.</em></h2><p data-i="bookingDesc">Plane deine Fahrt online. Wir melden uns, um die Anfrage zu bestätigen.</p>
+  <div class="booking-options">
+   <a class="booking-option urgent" href="tel:+4915560777077"><span><strong data-i="nowTitle">Taxi jetzt?</strong><small data-i="nowDesc">Anrufen für die aktuelle Verfügbarkeit.</small></span><span aria-hidden="true">↗</span></a>
+   <button class="booking-option" type="button" id="bookingNova" aria-haspopup="dialog" aria-expanded="false" aria-controls="novaPanel"><span><strong data-i="novaTitleBooking">Mit Nova planen</strong><small data-i="novaDescBooking">Unser KI-Assistent hilft dir bei der Anfrage.</small></span><span aria-hidden="true">↗</span></button>
+   <a class="booking-option" href="https://wa.me/4915560777077" target="_blank" rel="noopener noreferrer"><span><strong>WhatsApp</strong><small data-i="waDesc">Direkt mit uns Kontakt aufnehmen.</small></span><span aria-hidden="true">↗</span></a>
+  </div>
+ </div>
+ <div class="booking-card"><div class="form-head"><span data-i="formTitle">Fahrt anfragen</span></div>
+  <p id="vehicleSummary" role="status" hidden></p>
+  <form id="bookingForm" method="post" aria-labelledby="bookHeading"><noscript><p data-i="noScript">Bitte aktiviere JavaScript oder ruf uns an: +49 155 607 770 77.</p></noscript>
+   <div class="form-grid">
+    <h3 class="form-section-title span-2" data-i="tripDetails">Deine Strecke</h3>
+    <div class="span-2 places-consent"><label><input id="placesConsent" type="checkbox" autocomplete="off" aria-describedby="placesInfo"> <span data-i="placesConsent">Google Maps Adressvorschläge nutzen (optional)</span></label><p id="placesInfo" data-i="placesNotice">Bei Aktivierung gehen Eingabe und Sprache an Google. Deine Wahl wird bis zu 180 Tage gespeichert. Du kannst sie hier jederzeit ändern.</p><p id="placesAvailability" role="status"></p></div>
+    <div class="field span-2"><label id="pickupLabel" for="pickup" data-i="fieldPickup">Abholadresse</label><div class="address-field"><input role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pickupSuggestions" autocomplete="off" id="pickup" aria-describedby="vehicleSummary" name="pickup" maxlength="240" required placeholder="Straße, Hausnummer, Ort"><div class="places-popup" id="pickupPopup" hidden><ul role="listbox" aria-labelledby="pickupLabel" id="pickupSuggestions"></ul><p class="places-attribution" id="pickupAttribution"></p></div></div><p class="sr-only" id="pickupSuggestStatus" role="status"></p></div>
+    <div class="field span-2"><label id="dropoffLabel" for="dropoff" data-i="fieldDropoff">Zieladresse</label><div class="address-field"><input role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dropoffSuggestions" autocomplete="off" id="dropoff" name="dropoff" maxlength="240" required placeholder="Wohin geht's?"><div class="places-popup" id="dropoffPopup" hidden><ul role="listbox" aria-labelledby="dropoffLabel" id="dropoffSuggestions"></ul><p class="places-attribution" id="dropoffAttribution"></p></div></div><p class="sr-only" id="dropoffSuggestStatus" role="status"></p></div>
+    <div class="field span-2 popular-destinations"><span data-i="popularPlaces">Beliebte Orte · ins Ziel übernehmen</span><div class="place-chips"><button type="button" data-place="Saarbrücken Hauptbahnhof">Hbf</button><button type="button" data-place="Europa-Galerie, Trierer Straße 1, Saarbrücken">Europa-Galerie</button><button type="button" data-place="Apartment Club, Bahnhofstraße 37, Saarbrücken">Apartment Club</button><button type="button" data-place="Saarbrücken-Burbach">Burbach</button><button type="button" data-place="Universität des Saarlandes, Saarbrücken" data-i="serviceUniversity">Universität des Saarlandes</button></div><p class="sr-only" id="placeStatus" aria-live="polite"></p></div>
+    <div class="field"><label for="datetime" data-i="fieldWhen">Datum & Uhrzeit</label><input id="datetime" name="datetime" type="datetime-local" required aria-describedby="timezoneNote"></div>
+    <div class="field"><label for="passengers" data-i="fieldPassengers">Personen</label><input id="passengers" name="passengers" type="number" inputmode="numeric" value="1" min="1" max="8" required></div>
+    <p class="form-timezone span-2" id="timezoneNote" data-i="timezone">Ortszeit Saarbrücken · größere Gruppen auf Anfrage.</p>
+    <h3 class="form-section-title span-2 contact-fields-title" data-i="contactDetails">Dein Kontakt</h3>
+    <div class="field"><label for="name" data-i="fieldName">Name</label><input id="name" name="name" autocomplete="name" maxlength="100" required placeholder="Dein Name"></div>
+    <div class="field"><label for="phone" data-i="fieldPhone">Telefon</label><input id="phone" dir="ltr" name="phone" autocomplete="tel" type="tel" inputmode="tel" maxlength="40" required placeholder="+49 ..."></div>
+    <div class="field span-2 receipt-field" id="receiptField"><label for="email" data-i="emailLabel">E-Mail für Eingangsbestätigung (optional)</label><input id="email" dir="ltr" name="email" autocomplete="email" type="email" inputmode="email" maxlength="254" aria-describedby="receiptHint"><small id="receiptHint" data-i="emailHint">Die Fahrt bestätigen wir separat.</small></div>
+    <details class="booking-extras span-2" id="bookingExtras"><summary data-i="extraDetails">Fahrzeug, Gepäck & weitere Wünsche (optional)</summary><div class="booking-extra-fields">
+     <div class="field"><label for="vehicle" data-i="fieldVehicle">Fahrzeug</label><select id="vehicle" name="vehicle"><option value="" data-i="anyVehicle">Keine Präferenz</option><option value="VW Touran" data-i="touranOption">VW Touran · Kapazität auf Anfrage</option><option value="Mercedes-Benz E-Klasse 200" data-i="benzOption">Mercedes E-Klasse · bis zu 4 Personen</option></select></div>
+     <div class="field"><label for="notes" data-i="fieldNotes">Hinweise (optional)</label><textarea id="notes" name="notes" maxlength="400" rows="2" placeholder="Flugnummer, Gepäck, Kindersitz …"></textarea></div>
+    </div></details>
+   </div>
+   <p class="form-note"><span data-i="dataNotice">Wir verwenden deine Angaben zur Bearbeitung der Anfrage. Keine sensiblen Gesundheitsdaten eingeben.</span> <a href="privacy.html" data-i="privacy">Datenschutz</a>.</p>
+   <button id="submitBooking" disabled class="button button-dark submit" type="submit"><span data-i="submit">Anfrage senden</span><span aria-hidden="true">↗</span></button><p class="form-note" data-i="bookingNote">Dies ist eine Anfrage, keine bestätigte Buchung.</p><p id="bookingStatus" aria-live="polite" role="status"></p>
+  </form>
+ </div>
+</div></section>
+<section class="fare-section" id="fares" aria-labelledby="fareHeading">
+ <div class="shell fare-layout">
+  <div class="fare-copy">
+   <p class="kicker" data-i="fareKicker">TAXITARIF SAARLAND · 2027</p>
+   <h2 id="fareHeading" data-i="fareTitle">Gute Fahrt.<br><em>Klare Tarife.</em></h2>
+   <p class="fare-intro" data-i="fareDesc">Gib deine Strecke ein oder vergleiche die Tarife für Tag und Nacht.</p>
+   <p class="fare-caveat" data-i="fareLongTrip">Außerhalb des Pflichtfahrgebiets bitte den Fahrpreis vorab vereinbaren.</p>
+   <a class="fare-source" href="https://www.lvs-saar.de/fileadmin/user_upload/Taxitarif_im_Pflichtfahrgebiet_Saarland_ab_1._Januar_2027.pdf" data-i="fareSource">Taxitarif Saarland ab 01.01.2027 ↗</a>
+  </div>
+  <div class="fare-card">
+   <div class="fare-tabs" id="rates" role="tablist" data-i-label="fareNavigation" aria-label="Fahrpreis und Tarife">
+    <button id="estimateTab" role="tab" aria-selected="true" aria-controls="estimatePanel" type="button" data-i="estimateTab">Preis schätzen</button>
+    <button id="ratesTab" role="tab" aria-selected="false" aria-controls="ratesPanel" tabindex="-1" type="button" data-i="ratesTab">Tarife 2027</button>
+   </div>
+   <div id="estimatePanel" role="tabpanel" aria-labelledby="estimateTab">
+    <div class="fare-choice" role="group" data-i-label="tariffPeriod" aria-label="Tarifzeit"><button id="day" type="button" class="selected" data-i="fareDay">Tag</button><button id="night" type="button" data-i="fareNight">Nacht / Sonn- & Feiertag</button></div><div class="fare-line"><label for="distanceKm" data-i="fareDistance">Entfernung</label><div class="fare-distance-entry"><input id="distanceKm" required type="number" min="0" step="any" inputmode="decimal" value="10" aria-describedby="distanceHelp distanceError"><span aria-hidden="true">km</span></div></div><input id="distance" type="range" min="0" max="300" step="0.5" value="10" data-i-label="fareDistanceSlider" aria-label="Entfernung in Kilometern"><div class="range-ends"><span>0 km</span><span id="distanceMax">300 km</span></div><p id="distanceHelp" class="fare-distance-help" data-i="distanceHelp">Regler für kurze Fahrten nutzen oder jede gewünschte Entfernung eingeben.</p><p id="distanceError" class="fare-distance-error" role="status" hidden></p><div class="fare-line waiting"><label for="waiting" data-i="waitLabel">Wartezeit (Min.)</label><input id="waiting" required aria-describedby="waitError" type="number" min="0" max="180" value="0" step="1"></div><p class="fare-distance-error" id="waitError" role="status" hidden></p><label class="check"><input type="checkbox" id="largeVehicle"><span data-i="fareLarge">Großraumzuschlag ab 5 Personen (+11 €)</span></label>
+    <div class="fare-total"><div><small data-i="fareResult">GESCHÄTZTER FAHRPREIS</small><strong id="estimatedFare" role="status" aria-atomic="true">37,20 €</strong></div>
+     <a class="fare-book" href="#booking"><span data-i="navBook">Fahrt anfragen</span><span aria-hidden="true">↗</span></a>
+    </div>
+    <details id="fareBreakdown"><summary data-i="fareBreakdown">Preisberechnung</summary><dl id="fareParts"></dl></details>
+    <small class="fineprint" data-i="fareFineprint">Unverbindliche Schätzung. Kein Festpreisangebot.</small>
+   </div>
+   <div id="ratesPanel" role="tabpanel" aria-labelledby="ratesTab" tabindex="0" hidden>
+    <table class="rate-table">
+     <caption data-i="rateCaption">Saarland · ab 1. Januar 2027</caption>
+     <thead><tr><th scope="col" data-i="rateItem">Tarif</th><th scope="col" data-i="fareDay">Tag</th><th scope="col" data-i="rateNight">Nacht</th></tr></thead>
+     <tbody>
+      <tr><th scope="row" data-i="rateBase">Grundpreis</th><td data-rate="base"></td><td data-rate="base"></td></tr>
+      <tr><th scope="row" data-i="rateFirst">Erste 3 km · pro km</th><td data-rate="first"></td><td data-rate="first"></td></tr>
+      <tr><th scope="row" data-i="rateMiddle">Über 3 bis 10 km · pro km</th><td data-rate="middle"></td><td data-rate="night"></td></tr>
+      <tr><th scope="row" data-i="rateLong">Über 10 km · pro km</th><td data-rate="long"></td><td data-rate="night"></td></tr>
+      <tr><th scope="row" data-i="rateWait">Wartezeit · pro Stunde</th><td data-rate="wait"></td><td data-rate="wait"></td></tr>
+      <tr><th scope="row" data-i="rateExtra">Großraumzuschlag</th><td data-rate="extra"></td><td data-rate="extra"></td></tr>
+     </tbody>
+    </table>
+    <p class="time-note" data-i="nightHours">Nachttarif von 22 bis 6 Uhr, an Sonn- und Feiertagen ganztägig.</p>
+    <p class="rate-note" data-i="extraRule">Bei Bestellung eines Großraumtaxis kann ab fünf Fahrgästen ein Zuschlag anfallen.</p>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="payment-section shell" id="payment" aria-labelledby="paymentTitle">
+ <div class="payment-panel">
+  <div class="payment-intro">
+   <p class="kicker" data-i="paymentKicker">ZAHLUNGSARTEN</p>
+   <h2 id="paymentTitle"><span data-i="paymentTitle">So kannst du zahlen.</span></h2>
+   <div class="payment-assurances">
+    <div><span class="payment-check" aria-hidden="true">✓</span><span><strong data-i="paymentNoCard">Keine Kartendaten online nötig</strong><small data-i="paymentNoCardDesc">Für deine Fahrtanfrage werden keine Zahlungsdaten abgefragt.</small></span></div>
+    <div><span class="payment-check" aria-hidden="true">✓</span><span><strong data-i="paymentReceipt">Beleg auf Wunsch</strong><small data-i="paymentReceiptDesc">Praktisch für Geschäftsreisen und deine Unterlagen.</small></span></div>
+   </div>
+  </div>
+  <div class="payment-options">
+   <ul class="payment-grid" data-i-label="paymentKicker" aria-label="Zahlungsarten">
+    <li class="payment-method">
+     <span class="payment-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="28" height="20" rx="3"/><path d="M6 11h1m18 10h1M20 11a5 6 0 1 0 0 10m-11-7h8m-8 4h7"/></svg></span>
+     <div><h3 data-i="paymentCash">Bargeld</h3><p data-i="paymentCashDesc">In Euro beim Fahrer</p></div>
+    </li>
+    <li class="payment-method">
+     <span class="payment-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="28" height="20" rx="3"/><path d="M2 12h28M7 21h6m10 0h2"/></svg></span>
+     <div><h3 data-i="paymentCard">Kartenzahlung</h3><p data-i="paymentCardDesc">Am Kartenterminal im Taxi</p></div>
+    </li>
+    <li class="payment-method">
+     <span class="payment-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13q2 3 0 6m5-9q4 6 0 12m5-15q6 9 0 18M21 4q8 12 0 24"/></svg></span>
+     <div><h3 data-i="paymentContactless">Kontaktlos</h3><p data-i="paymentTapDesc">Karte ans Lesegerät halten</p></div>
+    </li>
+    <li class="payment-method">
+     <span class="payment-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9q0-2 3-3l16-3v6"/><path d="M29 15h-7a3 3 0 0 0 0 6h7M23 18h1"/></svg></span>
+     <div><h3 translate="no">PayPal</h3><p data-i="paymentPaypalDesc">Bei der Fahrtanfrage angeben</p></div>
+    </li>
+    <li class="payment-method">
+     <span class="payment-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h26v6a3 3 0 0 0 0 6v6H3v-6a3 3 0 0 0 0-6ZM21 7v3m0 4v4m0 4v3M8 14h8m-8 4h5"/></svg></span>
+     <div><h3 data-i="paymentDB">DB-Gutscheine</h3><p data-i="paymentDBDesc">Bei berechtigten Anschlussfahrten bitte vorab angeben.</p></div>
+    </li>
+   </ul>
+   <p class="payment-help"><span data-i="paymentQuestion">Fragen zu deiner Zahlungsart?</span> <a href="tel:+4915560777077" data-i="paymentAsk">Ruf uns an ↗</a></p>
+  </div>
+ </div>
+</section>
+<section id="reviews" class="shell review-section" aria-labelledby="reviewsTitle">
+ <div class="review-copy">
+  <p class="kicker" data-i="reviewsLabel">Bewertungen</p>
+  <h2 id="reviewsTitle" data-i="reviewsTitle">Was Fahrgäste sagen.</h2>
+  <p data-i="reviewsIntro">Lies die Erfahrungen anderer auf Google oder erzähl von deiner Fahrt mit uns.</p>
+  <div class="review-actions">
+   <a class="review-read" href="https://www.google.com/search?q=City+Taxi+Saarbr%C3%BCcken+Reviews&amp;tbm=lcl&amp;rldimm=13072678545120459337#lkt=LocalPoiReviews" target="_blank" rel="noopener noreferrer" data-i="reviewsRead">Auf Google lesen ↗</a>
+   <a href="https://share.google/eDlqIjHdvF2Ti9vQv" target="_blank" rel="noopener noreferrer" data-i="reviewsWrite">Fahrt bewerten ↗</a>
+  </div>
+  <div id="reviewOptIn" hidden>
+   <p id="reviewInfo" data-i="reviewsInfo">Einmalig laden. Google erhält die Sprache und beim Abruf der Profilbilder deine IP-Adresse.</p>
+   <button id="reviewLoad" type="button" aria-controls="reviewPanel" aria-expanded="false" aria-describedby="reviewInfo" data-i="reviewsLoad">Bewertungen hier laden</button>
+   <p role="status" id="reviewStatus"></p>
+  </div>
+ </div>
+ <div class="review-board">
+  <a id="reviewMap" href="https://www.google.com/maps?cid=13072678545120459337" target="_blank" rel="noopener noreferrer" dir="ltr">
+   <svg viewBox="0 0 540 290" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+    <g stroke="#365849" stroke-width="1.6">
+     <path d="M-50 210 134 26 320 210 454 76 571 193M2 255 220 37 344 161 502 3M85 294 242 137 378 273 553 98M187 295 250 232 328 310M373 315 551 137M95 0 267 172M-5 126 197-76M52 302 226 128M29-10 200 161M10-10 200 180M-30 70 229 329M172-10 340 158M425 309 370 254M325 316 559 82M238-24 365 103 307 161M352-30 553 171M479-20 558 59M293-8 504 203M312 294 500 106M251 318 548 21"/>
+     <path stroke-width="4" d="M-20 299 299-20M143-8 292 141 365 68 547 250M60-10 375 305M-21 217 201-5M194 318 531-19"/>
+    </g>
+    <path d="M-20 275Q140 255 223 160T401 70Q502 71 577-16" stroke="#132f27" stroke-width="36"/>
+    <path d="M-20 275Q140 255 223 160T401 70Q502 71 577-16" stroke="#527c72" stroke-width="19"/>
+    <path d="M123 281 88 246M232 208 178 154M328 55 382 109M434 39 471 76" stroke="#89a99b" stroke-width="6"/>
+    <path d="M90 140 157 207 251 113 292 154 380 66" pathLength="1" class="review-trail" stroke="#d7f56c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="90" cy="140" r="8" fill="#17392e" stroke="#fffefa" stroke-width="5"/>
+    <circle cx="380" cy="66" r="8" fill="#d7f56c"/>
+    <g class="review-bubble">
+     <path d="M213 40h74a18 18 0 0 1 18 18v41a18 18 0 0 1-18 18h-22l-20 17v-17h-32a18 18 0 0 1-18-18V58a18 18 0 0 1 18-18Z" fill="#fffefa"/>
+     <path d="M225 95V80q0-18 20-20v9q-10 2-10 10h10v16zm30 0V80q0-18 20-20v9q-10 2-10 10h10v16z" fill="#17392e"/>
+    </g>
+   </svg>
+   <span><b>City Taxi Saarbrücken</b><span translate="no">Google Maps ↗</span></span>
+  </a>
+  <div id="reviewPanel" hidden>
+   <div class="review-bar"><span class="maps-credit" translate="no" dir="ltr">Google Maps</span>
+    <div id="reviewControls">
+     <button id="reviewPrevious" type="button" data-i-label="reviewsPrev" aria-label="Vorherige Bewertung">←</button>
+     <span id="reviewPage" dir="ltr"></span>
+     <button id="reviewNext" type="button" data-i-label="reviewsNext" aria-label="Nächste Bewertung">→</button>
+    </div>
+   </div>
+   <div id="reviewContent" aria-live="polite" aria-atomic="true"></div>
+   <div class="review-policy"><span data-i="reviewsOrder">Bis zu fünf Rezensionen nach Google-Relevanz. Wir prüfen nicht, ob die Verfasser mit uns gefahren sind.</span> <a data-i="reviewsPolicy" href="https://support.google.com/contributionpolicy/answer/7400114" target="_blank" rel="noopener noreferrer">Google-Richtlinien ↗</a></div>
+  </div>
+ </div>
+</section>
+<section class="section shell faq-section" id="faq" aria-labelledby="faqTitle"><div class="section-heading"><div><p class="kicker" data-i="faqKicker">VOR DEINER FAHRT</p><h2 id="faqTitle" data-i="faqTitle">Häufige Fragen</h2></div></div>
+ <div class="faq-list">
+  <details><summary data-i="faqNowQ">Ich brauche sofort ein Taxi. Was soll ich tun?</summary><p data-i="faqNowA">Ruf uns direkt an. So erfährst du, ob ein Fahrzeug verfügbar ist. Online-Anfragen müssen erst bestätigt werden.</p><a href="tel:+4915560777077" dir="ltr">+49 155 607 770 77 ↗</a></details>
+  <details><summary data-i="faqConfirmQ">Ist meine Fahrt nach dem Absenden gebucht?</summary><p data-i="faqConfirmA">Wir prüfen zuerst, ob ein passendes Taxi frei ist. Erst wenn wir dir die Abholung persönlich zusagen, ist die Fahrt gebucht. Eine automatische Eingangsbestätigung reicht dafür nicht aus.</p><a href="#booking" data-i="navBook">Fahrt anfragen</a></details>
+  <details><summary data-i="faqCostQ">Was kostet meine Fahrt?</summary><p data-i="faqCostA">Die Kosten hängen von Strecke, Zeit, gültigem Tarif und möglichen Zuschlägen ab. Der Rechner dient als unverbindliche Orientierung.</p><a href="#fares" data-i="faqFareLink">Zum Tarifrechner ↗</a></details>
+  <details><summary data-i="faqAirportQ">Holt ihr mich auch am Flughafen ab?</summary><p data-i="faqAirportA">Ja, Flughafentransfers sind auf Anfrage in beide Richtungen möglich. Gib Flugnummer, Gepäck und gewünschte Abholzeit an.</p><a href="#airports" data-i="airportLink">Flughäfen ansehen ↗</a></details>
+  <details><summary data-i="faqGroupQ">Was ist mit mehreren Personen, Kindersitzen oder Sonderwünschen?</summary><p data-i="faqGroupA">Gib deine Wünsche bei der Anfrage an oder ruf uns vorher an, damit wir ein geeignetes Fahrzeug bestätigen können. Bitte keine sensiblen Gesundheitsdaten angeben.</p></details>
+  <details><summary data-i="faqPayQ">Kann ich mit Karte bezahlen?</summary><p data-i="faqPayA">Bar, Karte, kontaktlos und PayPal sind möglich. DB-Gutscheine bitte bei der Anfrage angeben.</p><a href="#payment" data-i="paymentLink">Zahlungsarten ansehen ↗</a></details>
+  <details><summary data-i="faqChangeQ">Wie ändere oder storniere ich meine Fahrt?</summary><p data-i="faqChangeA">Ruf uns möglichst früh an. Halte den Namen, die Abholzeit und die Abholadresse bereit. Bitte sende keine zweite Anfrage für dieselbe Fahrt.</p><a href="tel:+4915560777077" dir="ltr">+49 155 607 770 77 ↗</a></details>
+  <details><summary data-i="faqLostQ">Ich habe etwas im Taxi vergessen.</summary><p data-i="faqLostA">Ruf uns an und beschreibe den Gegenstand sowie Datum und Strecke deiner Fahrt, damit wir beim Fahrer nachfragen können.</p><a href="tel:+4915560777077" dir="ltr">+49 155 607 770 77 ↗</a></details>
+ </div>
+</section>
+<section class="callout" id="contact" aria-labelledby="contactHeading">
+ <div class="shell callout-inner">
+  <div><p class="kicker" data-i="contactKicker">KONTAKT</p><h2 id="contactHeading" data-i="contactTitle">Du musst nur<br><em>noch einsteigen.</em></h2></div>
+  <div class="contact-list">
+   <a href="tel:+4915560777077"><span><small data-i="contactCall">Direkt anrufen · rund um die Uhr</small><strong>+49 155 607 770 77</strong></span><span aria-hidden="true">↗</span></a>
+   <a href="mailto:citytaxisaarbruecken@gmail.com"><span><small data-i="contactMail">Persönliche Anfragen</small><strong>citytaxisaarbruecken@gmail.com</strong></span><span aria-hidden="true">↗</span></a>
+   <a href="https://wa.me/4915560777077" target="_blank" rel="noopener noreferrer"><span><small data-i="contactChat">Nachricht schreiben</small><strong>WhatsApp</strong></span><span aria-hidden="true">↗</span></a>
+  </div>
+ </div>
+</section>
 </main>
-<footer id="contact"><div class="shell footer-main"><div class="footer-brand"><span class="brand-mark"><img src="images/logo%20png.png" alt=""></span><h3>CITY TAXI<br>SAARBRÜCKEN<span class="footer-dot">.</span></h3><p data-i="footerLine">Dein Weg. Unser Service. 24/7.</p></div><div class="footer-column"><strong data-i="footerExplore">ENTDECKEN</strong><a href="#services" data-i="navServices">Leistungen</a><a href="#fleet" data-i="navFleet">Fahrzeuge</a><a href="#fares" data-i="navFares">Tarife</a><a href="#booking" data-i="navBook">Fahrt buchen</a></div><div class="footer-column"><strong data-i="footerReach">KONTAKT</strong><a href="tel:+4915560777077">+49 155 607 770 77</a><a href="mailto:citytaxisaarbruecken@gmail.com">citytaxisaarbruecken@gmail.com</a><a href="https://wa.me/4915560777077" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><span>Jakob Str. 2 · 66115 Saarbrücken</span></div></div><div class="shell footer-bottom"><span>© <span id="year"></span> City Taxi Saarbrücken</span><div><a href="imprint.html" data-i="imprint">Impressum</a><a href="privacy.html" data-i="privacy">Datenschutz</a><a href="find-us.html" data-i="location">Standort</a></div></div></footer>
-<a class="floating-phone" href="tel:+4915560777077" aria-label="Taxi anrufen">☎ <span data-i="floatingCall">Anrufen</span></a>
-<button type="button" class="nova-launch" id="novaLaunch" aria-expanded="false" aria-controls="novaPanel"><span class="nova-orb" aria-hidden="true">✦</span><span><strong>Nova</strong><small data-i="novaLaunch">Fahrt planen</small></span></button>
-<aside id="novaPanel" class="nova-panel" aria-labelledby="novaTitle" hidden><div class="nova-head"><span class="nova-orb" aria-hidden="true">✦</span><div><h2 id="novaTitle">Nova</h2><span data-i="novaSub">KI-Fahrtassistent</span></div><button id="novaClose" type="button" aria-label="Chat schließen">×</button></div><div id="novaConsent" class="nova-consent"><h3 data-i="novaWelcome">Wohin geht's?</h3><p data-i="novaPrivacy">Nova ist ein KI-Assistent. Bei Nutzung des KI-Chats werden deine Nachrichten an Anthropic übermittelt. Bitte keine sensiblen Daten eingeben.</p><a href="privacy.html" data-i="privacy">Datenschutz</a><button type="button" id="novaStart" data-i="novaStart">Chat starten</button><a href="#booking" id="novaFormLink" data-i="manualInstead">Lieber das Formular nutzen</a></div><div id="novaBody" hidden><div class="nova-messages" id="novaMessages" role="log" aria-live="polite" aria-label="Chatverlauf"></div><div id="novaReview" class="nova-review" hidden></div><form id="novaForm" method="post"><label for="novaInput" class="sr-only" data-i="novaMessage">Nachricht</label><input id="novaInput" maxlength="600" autocomplete="off" required placeholder="Nachricht …"><button type="submit" aria-label="Senden">↑</button></form><div class="nova-foot"><button type="button" id="novaReset" data-i="novaReset">Chat löschen</button><span data-i="novaNoConfirm">Keine automatische Buchungsbestätigung</span></div></div></aside>
-<script src="js/config.js" defer></script><script src="js/tariff.js" defer></script><script src="js/redesign.js" defer></script><script src="js/motion.js" defer></script><script src="js/airports.js" defer></script><script src="js/nova.js" defer></script>
+<footer>
+ <div class="shell footer-main">
+  <div class="footer-brand"><span class="brand-mark"><img src="images/logo%20png.png" alt=""></span><h3>CITY TAXI<br>SAARBRÜCKEN<span class="footer-dot">.</span></h3><p data-i="footerLine">Dein Weg. Unser Service. 24/7.</p></div>
+  <div class="footer-column"><strong data-i="footerExplore">ENTDECKEN</strong><a href="#journey" data-i="navCity">Stadtfahrten</a><a href="#services" data-i="navServices">Leistungen</a><a href="#airports" data-i="navAirport">Flughäfen</a><a href="#fares" data-i="navFares">Tarife</a><a href="#booking" data-i="navBook">Fahrt buchen</a><a href="#reviews" data-i="reviewsLabel">Bewertungen</a><a href="#faq" data-i="faqTitle">Häufige Fragen</a></div>
+  <div class="footer-column driver-invite" id="jobs">
+   <strong data-i="joinTitle">BEI UNS FAHREN</strong>
+   <p data-i="joinCopy">Du fährst professionell, kennst Saarbrücken und gehst gern auf Menschen zu? Wir freuen uns auf deine Bewerbung als Taxifahrer (m/w/d).</p>
+   <a class="apply" href="mailto:citytaxisaarbruecken@gmail.com?subject=Bewerbung%20als%20Taxifahrer%20%28m%2Fw%2Fd%29" data-i="joinApply">Per E-Mail bewerben ↗</a>
+   <address dir="ltr">City Taxi Saarbrücken<br>Jakob Str. 2 · 66115 Saarbrücken</address>
+  </div>
+ </div>
+ <div class="shell footer-bottom"><span>© <span id="year"></span> City Taxi Saarbrücken</span><div><a href="imprint.html" data-i="imprint">Impressum</a><a href="privacy.html" data-i="privacy">Datenschutz</a><button id="cookieSettings" type="button" aria-haspopup="dialog" aria-controls="cookieDialog" data-i="cookieSettings" hidden>Cookie-Einstellungen</button><a href="sources.html" data-i="sources">Bildnachweise &amp; Quellen</a><a href="find-us.html" data-i="location">Standort</a></div></div>
+</footer>
+<dialog id="addressDecision" aria-labelledby="changeHeading">
+ <h2 id="changeHeading" data-i="changeAddress">Diese Adresse ersetzen?</h2>
+ <p id="proposedAddress"></p>
+ <form method="dialog"><button value="keep" class="keep" data-i="keepAddress" autofocus>Behalten</button><button value="replace" data-i="replaceAddress">Ersetzen</button></form>
+</dialog>
+<aside role="dialog" id="novaPanel" class="nova-panel" aria-labelledby="novaTitle" hidden><div class="nova-head"><span class="nova-orb" aria-hidden="true">✦</span><div><h2 id="novaTitle">Nova</h2><span data-i="novaSub">KI-Fahrtassistent</span></div><button id="novaClose" type="button" aria-label="Chat schließen">×</button></div><div id="novaConsent" class="nova-consent"><h3 data-i="novaWelcome">Wohin geht's?</h3><p id="novaPrivacy" data-i="novaPrivacy">Nova ist ein KI-Assistent. Bei Nutzung des KI-Chats werden deine Nachrichten an Anthropic übermittelt. Bitte keine sensiblen Daten eingeben.</p><a href="privacy.html" data-i="privacy">Datenschutz</a>
+ <p class="nova-example" id="novaExample" data-i="novaExample" hidden>Zum Beispiel „Morgen um 6 vom Hauptbahnhof zum Flughafen.“</p>
+ <strong data-i="novaAssure">Du prüfst die Anfrage vor dem Senden. Wir bestätigen persönlich.</strong>
+ <button type="button" id="novaStart" data-i="novaStart">Chat starten</button><a href="#booking" id="novaFormLink" data-i="manualInstead">Lieber das Formular nutzen</a>
+ <a href="tel:+4915560777077" data-i="contactCall">Anrufen · 24/7</a></div><div id="novaBody" hidden><div class="nova-messages" id="novaMessages" role="log" aria-live="polite" data-i-label="chatHistory" aria-label="Chatverlauf"></div><div id="novaReview" class="nova-review" hidden></div><form id="novaForm" method="post"><label for="novaInput" class="sr-only" data-i="novaMessage">Nachricht</label><input id="novaInput" dir="auto" maxlength="600" autocomplete="off" required placeholder="Nachricht …"><button type="submit" aria-label="Senden">↑</button></form><div class="nova-shortcuts"><a id="novaFares" href="#fares" data-i="faqFareLink">Zum Tarifrechner ↗</a><a href="tel:+4915560777077" data-i="heroCall">Direkt anrufen</a></div><div class="nova-foot"><button type="button" id="novaReset" data-i="novaReset">Chat löschen</button><span data-i="novaNoConfirm">Keine automatische Buchungsbestätigung</span></div></div></aside>
+<script src="js/config.js" defer></script><script src="js/tariff.js" defer></script><script src="js/booking-rules.js" defer></script><script src="js/redesign.js" defer></script><script src="js/fares.js" defer></script><script src="js/motion.js" defer></script><script src="js/airports.js" defer></script><script src="js/nova.js" defer></script><script src="js/quick-actions.js" defer></script><script src="js/places.js" defer></script><script src="js/services.js" defer></script><script src="js/consent.js" defer></script><script src="js/reviews.js" defer></script>
 </body></html>

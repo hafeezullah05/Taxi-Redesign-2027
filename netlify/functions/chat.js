@@ -1,3 +1,5 @@
+import '../../js/booking-rules.js';
+import {json,sameOrigin,boundedJson} from '../lib/security.js';
 const SITE_CONTEXT = `
 COMPANY: City Taxi Saarbrücken — a licensed taxi company in Saarbrücken, Germany.
 ADDRESS: Jakob Str. 2, 66115 Saarbrücken, Germany.
@@ -56,7 +58,7 @@ REVIEWS: Direct customers to the operator for review questions.
 OTHER PAGES: Imprint and Data Protection (privacy) pages are linked in the footer. The "Find Us" page has the business address and an optional external map link.
 `.trim();
 
-const LANGUAGE_NAMES = { en: 'English', de: 'German', fr: 'French' };
+const LANGUAGE_NAMES = { en: 'English', de: 'German', fr: 'French', tr: 'Turkish', ar: 'Arabic' };
 
 const SYSTEM_PROMPT_TEMPLATE = (langName) => `You are Nova, the friendly AI customer support assistant for City Taxi Saarbrücken, embedded as a chat widget on their website. If asked your name, say you're Nova.
 
@@ -71,7 +73,7 @@ BOOKING A RIDE: If a customer wants to book a ride, help them complete the booki
 - Phone number
 - Pickup location
 - Drop-off location
-- Requested date & time
+- Requested date & time (Europe/Berlin; clarify exact date and time, return YYYY-MM-DDTHH:mm)
 - Number of passengers
 - Preferred vehicle: VW Touran (capacity must be confirmed) or Mercedes-Benz E-Klasse 200 (up to 4 passengers, executive) — ask if not obvious from passenger count, but don't push if they have no preference
 - Notes (optional) — flight number, luggage, child seat, or anything else relevant
@@ -94,7 +96,7 @@ const BOOKING_TOOL = {
       phone: { type: 'string', description: 'Customer contact phone number' },
       pickup: { type: 'string', description: 'Pickup address or location' },
       dropoff: { type: 'string', description: 'Drop-off address or destination' },
-      datetime: { type: 'string', description: 'Requested pickup date and time, as stated by the customer' },
+      datetime: { type: 'string', description: 'Requested pickup date and time in Europe/Berlin local time, normalized to YYYY-MM-DDTHH:mm. Ask for clarification if ambiguous.' },
       passengers: { type: 'string', description: 'Number of passengers' },
       vehicle: { type: 'string', description: 'Preferred vehicle: "VW Touran" or "Mercedes-Benz E-Klasse 200". Omit if the customer has no preference.' },
       notes: { type: 'string', description: 'Optional notes — flight number, luggage, child seat, or anything else relevant. Omit if none.' }
@@ -104,14 +106,18 @@ const BOOKING_TOOL = {
 };
 
 const BOOKING_MISSING_TEXT = {
-  en: (fields) => `I still need a bit more information before I can send this booking: ${fields.join(', ')}.`,
-  de: (fields) => `Ich benötige noch ein paar Angaben, bevor ich die Buchung senden kann: ${fields.join(', ')}.`,
-  fr: (fields) => `Il me manque encore quelques informations avant de pouvoir envoyer cette réservation : ${fields.join(', ')}.`
+  en: (fields) => `I still need a bit more information before I can prepare your request: ${fields.join(', ')}.`,
+  de: (fields) => `Ich benötige noch ein paar Angaben, bevor ich deine Anfrage vorbereiten kann: ${fields.join(', ')}.`,
+  tr: (fields) => 'Talebinizi hazırlamak için gereken bilgiler: '+fields.join(', ')+'.',
+  ar: (fields) => 'لإعداد طلبك أحتاج إلى '+fields.join('، ')+'.',
+  fr: (fields) => `Il me manque encore quelques informations avant de pouvoir préparer votre demande : ${fields.join(', ')}.`
 };
 
 const FIELD_LABELS = {
   en: { name: 'name', phone: 'phone number', pickup: 'pickup location', dropoff: 'drop-off location', datetime: 'date & time', passengers: 'number of passengers' },
   de: { name: 'Name', phone: 'Telefonnummer', pickup: 'Abholort', dropoff: 'Zielort', datetime: 'Datum & Uhrzeit', passengers: 'Personenzahl' },
+  tr: { name: 'adınız', phone: 'telefon', pickup: 'alınacağınız adres', dropoff: 'varış noktası', datetime: 'tarih ve saat', passengers: 'yolcu sayısı' },
+  ar: { name: 'الاسم', phone: 'رقم الهاتف', pickup: 'عنوان الانطلاق', dropoff: 'الوجهة', datetime: 'التاريخ والوقت', passengers: 'عدد الركاب' },
   fr: { name: 'nom', phone: 'téléphone', pickup: 'lieu de prise en charge', dropoff: 'destination', datetime: 'date et heure', passengers: 'nombre de passagers' }
 };
 
@@ -130,47 +136,25 @@ const validateBooking = (input, lang) => {
 };
 
 export default async (req) => {
-  if (req.method !== 'POST') {
-    return new Response(JSON.stringify({ error: 'Method not allowed' }), {
-      status: 405,
-      headers: { 'Content-Type': 'application/json' }
-    });
-  }
+  if(req.method!=='POST')return json({error:'Method not allowed'},405,{Allow:'POST'});
+  if(process.env.CTS_LIVE_ENABLED!=='true')return json({error:'Live chat disabled'},503);
+  if(!sameOrigin(req))return json({error:'Forbidden'},403);
+  const parsed=await boundedJson(req,24576);
+  if(parsed.error)return parsed.error;
+  const body=parsed.data;
+  if(typeof body.message!=='string'||!body.message.trim()||body.message.length>600)return json({error:'Invalid message'},400);
+  if(!Object.hasOwn(LANGUAGE_NAMES,body.lang))return json({error:'Invalid language'},400);
+  const message=body.message.trim(),lang=body.lang,history=body.history??[];
+  if(!Array.isArray(history)||history.length>18||history.some(m=>!m||!['user','assistant'].includes(m.role)||typeof m.content!=='string'||m.content.length>1000))return json({error:'Invalid history'},400);
 
-  let body;
-  try {
-    body = await req.json();
-  } catch {
-    return new Response(JSON.stringify({ error: 'Invalid request body' }), {
-      status: 400,
-      headers: { 'Content-Type': 'application/json' }
-    });
-  }
-
-  const message = typeof body?.message === 'string' ? body.message.trim().slice(0, 600) : '';
-  const lang = LANGUAGE_NAMES[body?.lang] ? body.lang : 'en';
-  const history = Array.isArray(body?.history) ? body.history : [];
-
-  if (!message) {
-    return new Response(JSON.stringify({ error: 'Message is required' }), {
-      status: 400,
-      headers: { 'Content-Type': 'application/json' }
-    });
-  }
-
-  if (process.env.CTS_LIVE_ENABLED !== 'true') return new Response(JSON.stringify({error:'Live chat disabled'}), {status:503,headers:{'Content-Type':'application/json'}});
   const rawApiKey = process.env.ANTHROPIC_Secret_API_KEY;
   const apiKey = typeof rawApiKey === 'string' ? rawApiKey.trim() : '';
   if (!apiKey) {
-    console.error('ANTHROPIC_Secret_API_KEY is not set');
-    return new Response(JSON.stringify({ error: 'Server not configured' }), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json' }
-    });
+    return json({error:'Chat unavailable'},503);
   }
 
   const messages = history
-    .slice(-6)
+    .slice(-18)
     .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
     .map((m) => ({ role: m.role, content: m.content.slice(0, 1000) }));
   messages.push({ role: 'user', content: message });
@@ -183,6 +167,7 @@ export default async (req) => {
         'x-api-key': apiKey,
         'anthropic-version': '2023-06-01'
       },
+      signal: AbortSignal.timeout(12000),
       body: JSON.stringify({
         model: process.env.ANTHROPIC_MODEL || 'claude-haiku-4-5-20251001',
         max_tokens: 400,
@@ -192,53 +177,30 @@ export default async (req) => {
       })
     });
 
-    if (!upstream.ok) {
-      await upstream.text();
-      console.error('Anthropic API error', upstream.status);
-      return new Response(JSON.stringify({ error: 'Upstream error' }), {
-        status: 502,
-        headers: { 'Content-Type': 'application/json' }
-      });
-    }
-
-    const data = await upstream.json();
-    const toolUse = data?.content?.find((block) => block.type === 'tool_use' && block.name === 'submit_booking');
-    const textReply = data?.content?.find((block) => block.type === 'text')?.text || '';
-
-    if (toolUse) {
-      const missing = validateBooking(toolUse.input, lang);
-      if (missing.length > 0) {
-        const reply = (BOOKING_MISSING_TEXT[lang] || BOOKING_MISSING_TEXT.en)(missing);
-        return new Response(JSON.stringify({ reply }), {
-          status: 200,
-          headers: { 'Content-Type': 'application/json' }
-        });
+    if(!upstream.ok)return json({error:'Upstream error'},502);
+    const data=await upstream.json(),content=Array.isArray(data?.content)?data.content:[];
+    const toolUse=content.find(block=>block?.type==='tool_use'&&block.name==='submit_booking');
+    const textReply=content.find(block=>block?.type==='text')?.text;
+    if(toolUse){
+      const missing=validateBooking(toolUse.input,lang);
+      if(missing.length)return json({reply:(BOOKING_MISSING_TEXT[lang]||BOOKING_MISSING_TEXT.en)(missing)});
+      const input=toolUse.input,limits={name:100,phone:40,pickup:240,dropoff:240,datetime:16,passengers:1,vehicle:40,notes:400};
+      const booking={};
+      for(const [key,limit] of Object.entries(limits)){
+       if(input[key]===undefined&&['vehicle','notes'].includes(key))continue;
+       if(typeof input[key]!=='string'||input[key].length>limit||/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(input[key]))return json({error:'Invalid booking draft'},502);
+       booking[key]=input[key].trim();
       }
-
-      // Complete and valid — hand the structured booking back to the browser to submit.
-      // FormSubmit sits behind Cloudflare bot-detection that blocks server-to-server
-      // requests from datacenter IPs (like Netlify Functions); a real visitor's browser
-      // submits it directly instead, same as the site's manual booking form already does.
-      return new Response(JSON.stringify({ booking: toolUse.input }), {
-        status: 200,
-        headers: { 'Content-Type': 'application/json' }
-      });
+      if(!CityBooking.validated(booking))return json({error:'Invalid booking draft'},502);
+      // The model cannot submit a ride; only an allow-listed, bounded draft is returned.
+      return json({booking});
     }
-
-    return new Response(JSON.stringify({ reply: textReply }), {
-      status: 200,
-      headers: { 'Content-Type': 'application/json' }
-    });
-  } catch (err) {
-    console.error('Chat function error');
-    return new Response(JSON.stringify({ error: 'Server error' }), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json' }
-    });
-  }
+    return json({reply:typeof textReply==='string'?textReply.slice(0,1000):''});
+  }catch{return json({error:'Chat unavailable'},502)}
 };
 
 export const config = {
-  path: '/api/chat'
+  path: '/api/chat',
+  rateLimit:{windowLimit:20,windowSize:60,aggregateBy:['ip','domain']}
 };
 
