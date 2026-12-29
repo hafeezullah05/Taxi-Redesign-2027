@@ -6,13 +6,13 @@
  const names={city:'serviceCity',airport:'serviceAirport',business:'serviceBusiness',medical:'serviceMedical',school:'serviceSchool'};
  const airportNames={SCN:'Saarbrücken Airport (SCN)',LUX:'Luxembourg Airport (LUX)',FRA:'Frankfurt Main Airport (FRA)',HHN:'Frankfurt-Hahn Airport (HHN)',ETZ:'Metz-Nancy Airport (ETZ)'};
  const scenes={
-  city:{photo:'images/landmarks/market.jpg',label:'SAARBRÜCKEN · ST. JOHANNER MARKT',author:'AnRo0002',source:'https://commons.wikimedia.org/wiki/File:20130829St_Johanner_Markt.jpg',license:'CC0',licenseUrl:'https://creativecommons.org/publicdomain/zero/1.0/'},
-  airport:{photo:'images/airports/scn.jpg',label:'SAARBRÜCKEN · SCN',author:'Carsten Steger',source:'https://commons.wikimedia.org/wiki/File:Aerial_image_of_the_Saarbr%C3%BCcken_airport.jpg',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
-  business:{photo:'images/services/business.jpg',label:'serviceIllustrative'},
-  medical:{photo:'images/services/medical.jpg',label:'serviceIllustrative'},
-  school:{photo:'images/services/school.jpg',label:'serviceIllustrative'}
+  city:{photo:'/images/landmarks/market.jpg',label:'SAARBRÜCKEN · ST. JOHANNER MARKT'},
+  airport:{photo:'/images/airports/scn.jpg',label:'SAARBRÜCKEN · SCN'},
+  business:{photo:'/images/services/business.jpg',label:'serviceIllustrative'},
+  medical:{photo:'/images/services/medical.jpg',label:'serviceIllustrative'},
+  school:{photo:'/images/services/school.jpg',label:'serviceIllustrative'}
  };
- let selected='city', pending=null,shownPhoto='images/landmarks/market.jpg';
+ let selected='city', pending=null,shownPhoto='/images/landmarks/market.jpg';
  function clearConflict(){
   pending=null;$('serviceConflict').hidden=true;$('serviceKeep').hidden=true;$('serviceContinueLabel').textContent=t('serviceContinue');
  }
@@ -21,7 +21,7 @@
   const airport=selected==='airport'?window.CTS.airports?.[$('serviceAirportDestination').value]:null;
   let d=scenes[selected];
   if(airport){
-   d={...airport,photo:'images/airports/'+airport.photo+'.jpg',label:airport.location+' · '+$('serviceAirportDestination').value,source:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(airport.source)};
+   d={...airport,photo:'/images/airports/'+airport.photo+'.jpg',label:airport.location+' · '+$('serviceAirportDestination').value};
    const h=Math.floor(airport.minutes/60),m=airport.minutes%60;
    $('serviceAirportKm').textContent='≈ '+airport.km+' km';
    $('serviceAirportTime').textContent='≈ '+(h?h+' h'+(m?' '+m+' min':''):m+' min');
@@ -29,9 +29,7 @@
   }
   scene.dataset.scene=selected;
   if(shownPhoto!==d.photo){shownPhoto=d.photo;photo.src=d.photo;scene.classList.remove('scene-change');void scene.offsetWidth;scene.classList.add('scene-change');}
-  $('serviceSceneLabel').textContent=d.author?d.label:t(d.label);
-  $('serviceSceneCredit').hidden=!d.author;
-  if(d.author){$('serviceCreditAuthor').textContent=d.author;$('serviceCreditAuthor').href=d.source;$('serviceCreditLicense').textContent=d.license;$('serviceCreditLicense').href=d.licenseUrl;}
+  $('serviceSceneLabel').textContent=d.label==='serviceIllustrative'?t(d.label):d.label;
  }
  function select(key,announce=true){
   if(!Object.hasOwn(names,key))return;
@@ -71,7 +69,7 @@
   clearConflict();
   location.hash='booking';
   const next=['pickup','dropoff','datetime','name','phone'].find(id=>!$(id).value.trim())||'pickup';
-  $(next).focus({preventScroll:true});
+  $(next).focus();
   $('bookingStatus').classList.remove('error');
   $('bookingStatus').textContent=data.note&&!$('notes').value.includes(data.note)?t('serviceNotesFull'):t('serviceReady');
  }

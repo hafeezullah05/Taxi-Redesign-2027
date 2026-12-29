@@ -1,12 +1,22 @@
-// Optional owner nudge: never accepts personal data or arbitrary message text.
-export default async (req) => {
- const reply = (success,status=200) => Response.json({success},{status});
- if(req.method!=='POST') return reply(false,405);
- if(process.env.CTS_LIVE_ENABLED!=='true'||process.env.CTS_NOTIFY_ENABLED!=='true') return reply(false,503);
- // Require a shared server-side authorization token; client never receives it.
- if(!process.env.CTS_NOTIFY_TOKEN || req.headers.get('authorization') !== 'Bearer '+process.env.CTS_NOTIFY_TOKEN) return reply(false,401);
- const phone=process.env.CALLMEBOT_PHONE, key=process.env.CALLMEBOT_APIKEY;
- if(!phone||!key)return reply(false,503);
- try{const url=new URL('https://api.callmebot.com/whatsapp.php');url.searchParams.set('phone',phone);url.searchParams.set('apikey',key);url.searchParams.set('text','New booking request. Check email.');const result=await fetch(url,{signal:AbortSignal.timeout(8000)});return reply(result.ok)}catch{return reply(false,502)}
-};
-export const config={path:'/api/notify'};
+import {timingSafeEqual} from 'node:crypto';
+import {json,boundedJson} from '../lib/security.js';
+import {dispatch,production} from '../lib/dispatch.js';
+import '../../js/booking-rules.js';
+
+// Optional, authenticated Google Form submission. Never re-send the primary booking.
+export default async function notify(req){
+ const fail=status=>json({success:false},status);
+ if(req.method!=='POST')return fail(405);
+ const env=process.env;
+ if(!production(env,req)||env.CTS_LIVE_ENABLED!=='true'||env.CTS_GOOGLE_FORM_ENABLED!=='true')return fail(503);
+ const secret=env.CTS_NOTIFY_TOKEN||'', auth=Buffer.from(req.headers.get('authorization')||'');
+ const expected=Buffer.from('Bearer '+secret);
+ if(secret.length<32||auth.length!==expected.length||!timingSafeEqual(auth,expected))return fail(401);
+ const {data,error}=await boundedJson(req,8192);
+ if(error)return error;
+ if(!CityBooking.validated(data)||!/^GF-[A-F0-9]{16}$/.test(data.reference||''))return fail(400);
+ const outcomes=await dispatch(data,data.reference);
+ const success=!!Object.keys(outcomes).length&&Object.values(outcomes).every(Boolean);
+ return json({success,outcomes},success?200:502);
+}
+export const config={path:'/api/notify',rateLimit:{windowLimit:10,windowSize:60,aggregateBy:['ip','domain']}};

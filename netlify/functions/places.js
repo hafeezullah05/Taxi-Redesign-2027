@@ -1,17 +1,13 @@
-const response=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+import {json as response,sameOrigin,boundedJson} from '../lib/security.js';
 export default async function places(req){
  const enabled=process.env.CTS_PLACES_ENABLED==='true'&&Boolean(process.env.GOOGLE_PLACES_API_KEY);
  if(req.method==='GET')return response({enabled});
  if(req.method!=='POST')return response({error:'Method not allowed'},405);
  if(!enabled)return response({error:'Unavailable'},503);
- if(req.headers.get('origin')!==new URL(req.url).origin)return response({error:'Forbidden'},403);
- if(!req.headers.get('content-type')?.startsWith('application/json'))return response({error:'Invalid request'},415);
- let body;
- try{
-  const reader=req.body.getReader(); let size=0; const chunks=[];
-  for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>2048){await reader.cancel();return response({error:'Request too large'},413)}chunks.push(value)}
-  body=JSON.parse(Buffer.concat(chunks).toString('utf8'));
- }catch{return response({error:'Invalid request'},400)}
+ if(!sameOrigin(req))return response({error:'Forbidden'},403);
+ const parsed=await boundedJson(req,2048);
+ if(parsed.error)return parsed.error;
+ const body=parsed.data;
  const input=typeof body?.input==='string'?body.input.trim():'',lang=body?.lang;
  if(input.length<3||input.length>160||!['de','en','fr'].includes(lang))return response({error:'Invalid request'},400);
  try{

@@ -34,6 +34,9 @@
   input.addEventListener('blur',close);
   return {close};
  });
+ byId('bookingForm').addEventListener('reset',()=>{
+  revision++;enabled=false;fields.forEach(f=>f.close());status.textContent='';
+ });
  consent.addEventListener('change',async()=>{
   const request=++revision;enabled=false;fields.forEach(f=>f.close());status.textContent='';
   if(!consent.checked)return;
